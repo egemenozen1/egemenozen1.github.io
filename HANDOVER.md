@@ -15,7 +15,7 @@ Updated 2026-11-30 (Master Audit Phase 3, CH-04/CH-08/CH-28).
 ## Open work
 - Owner: review the accuracy branch; push, PR, merge and the `deploy.yml` run each need approval. The skills strip ("For teams hiring") and the tools list stay as they are until the owner updates skill levels (F3).
 - Story canvas animation still draws six specialist nodes (visual abstraction, no text claim).
-- Branch and worktree cleanup proposal: Master Audit CH-28 (`C:\dev\MASTER_AUDIT\03_IMPLEMENTATION\`); nothing is deleted without approval.
+- Branch and worktree cleanup proposal: the owner's audit records (CH-28); nothing is deleted without approval.
 
 ## Next step
 Owner review of `audit/accuracy-2026-11-30`, then the normal release gate.
