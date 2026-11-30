@@ -1,7 +1,7 @@
 export const site = {
   name: 'Egemen Özen',
-  title: 'Egemen Özen — AI Engineering, Automation & Data Analytics',
-  description: 'Berlin-based AI engineer and data analyst. Agent systems, automation and data products that show their evidence: EGO AI Studio, Ictavo and FutureMe AI.',
+  title: 'Egemen Özen — AI Engineering, Data Intelligence & Developer Tools',
+  description: 'Berlin-based AI engineer and data analyst. Agent systems, automation, data products and open-source developer tools that show their evidence.',
   github: 'https://github.com/egemenozen1',
   linkedin: 'https://www.linkedin.com/in/egemen-ozen', // From the owner's CV.
   email: 'egemen.oezen@gmail.com', // Confirmed by the owner for public portfolio contact.
@@ -11,6 +11,7 @@ export const site = {
 export const nav = [
   { href: '/#story', label: 'Story' },
   { href: '/#work', label: 'Work' },
+  { href: '/#open-source', label: 'Open Source' },
   { href: '/#lab', label: 'Lab' },
   { href: '/#studio', label: 'Hire / Automate' },
 ] as const;

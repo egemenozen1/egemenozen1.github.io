@@ -13,6 +13,7 @@ const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.da
 const get = (id: string) => all.find((p) => p.id === id)!;
 const tft = get('pytorch-forecasting-tft');
 const smalls = [get('recommendation-systems'), get('antidepressant-binding-mechanisms')];
+const openTools = all.flatMap((p) => (p.data.tool ? [{ ...p, tool: p.data.tool }] : []));
 
 const name = [['E', 'g', 'e', 'm', 'e', 'n'], ['Ö', 'z', 'e', 'n', '.']];
 let ci = 0;
@@ -51,7 +52,7 @@ const rules = [
       {name.map((ln) => <span class="ln" aria-hidden="true">{ln.map((c) => <span class="ch" style={`--i:${ci++}`}>{c}</span>)}</span>)}
     </h1>
     <div class="intro-foot">
-      <p class="lede">Bioengineer turned AI engineer. I build agent workflows, automations and data products — and I treat every model like an experiment: with a control, a baseline and a written limit.</p>
+      <p class="lede">Bioengineer turned AI engineer. I build agent workflows, automations, developer tools and data products — and I treat every model like an experiment: with a control, a baseline and a written limit.</p>
       <div class="meta"><span><b>MSc</b> Data Analytics · Berlin</span><span><b>BSc</b> Genetics &amp; Bioengineering · Istanbul</span><span><b>TR · EN C1 · DE C1</b></span></div>
       <a class="scroll-cue" href="#story"><i aria-hidden="true">↓</i>Follow the thread</a>
     </div>
@@ -111,6 +112,31 @@ const rules = [
         );
       })}
     </div>
+  </section>
+
+  <section class="section wrap" id="open-source" data-theme-section="bone" aria-labelledby="tools-title">
+    <h2 class="sec-title has-lede" id="tools-title" data-reveal><small>Open-source developer tools</small>Small tools, <em>in the open.</em></h2>
+    <p class="sec-lede" data-reveal>Command-line tools I released under the MIT license. They run on your machine, send no telemetry, add no runtime dependencies and say what they cannot check.</p>
+    <ul class="tool-grid" role="list">
+      {openTools.map(({ id, data, tool }, i) => (
+        <li class="tool-card" data-reveal style={`--d:${i * 100}ms`}>
+          {data.cover && <div class="tool-shot"><Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 30vw" quality={76} loading="lazy" /></div>}
+          <div class="tool-body">
+            <p class="eyebrow">v{tool.version} · {tool.runtime}</p>
+            <h3 style={`view-transition-name: t-${id}`}><a href={`/projects/${id}/`}>{data.title}</a></h3>
+            <p>{data.thesis}</p>
+            <p class="tool-cmd"><code>{tool.command}</code></p>
+            <ul class="tool-points" role="list">{tool.highlights.map((text) => <li>{text}</li>)}</ul>
+            <div class="tool-links">
+              <a href={`/projects/${id}/`} aria-label={`${data.title} case study`}>Case study →</a>
+              <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} source on GitHub`}>GitHub ↗</a>
+              <a href={tool.packageUrl} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} package on npm`}>npm ↗</a>
+              <a href={tool.releaseUrl} target="_blank" rel="noopener noreferrer" aria-label={`${data.title} release ${tool.version} notes`}>Release ↗</a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="section wrap" id="lab" data-theme-section="bone" aria-labelledby="lab-title">
