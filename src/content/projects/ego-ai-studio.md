@@ -12,7 +12,7 @@ disciplines: ["AI Engineering", "AI Automation", "Product Development"]
 technologies: ["Claude Code subagents", "Node.js", "Claude Code hooks", "Obsidian knowledge layer", "Notion", "Local Control Center"]
 evidence:
   - state: verified
-    text: "All nine specialists were invoked on real assignments between 17 and 30 November 2026 (122 recorded calls); tool use, output and flaws were recorded in the mission log."
+    text: "All nine specialists were invoked on real assignments between 17 and 30 November 2026: 100 recorded specialist calls, most for independent review and research, with two specialists used only once or twice. Tool use, output and flaws were recorded in the mission log."
   - state: verified
     text: "36 offline test files, 467 tests, run in isolation from real data (30 November 2026). An earlier recorded coordination run passed 118 tests across seven suites."
   - state: by-design
@@ -36,9 +36,9 @@ In one recorded coordination test, run with the earlier six-specialist roster, t
 
 The office reads a curated Obsidian vault as its long-term memory and writes its own notes to a dedicated folder. Revenue and project operations — leads, qualification, estimates, proposals, milestones — run as modules with a locked, atomic, backed-up JSON store. A local Control Center shows today's work, the business pipeline, projects and knowledge in one place.
 
-## Why it matters for client work
+## Why it matters for automation work
 
-The same patterns — narrow agent roles, explicit gates, human approval for irreversible actions, recorded evidence — are what I bring to client automations. An agent is only added where it adds value; plain sequential work stays in a workflow tool such as n8n.
+The same patterns — narrow agent roles, explicit gates, human approval for irreversible actions, recorded evidence — are how I would approach automation work for others; I have not delivered a client project yet. An agent is only added where it adds value; plain sequential work stays in a workflow tool such as n8n.
 
 ## Limits
 
