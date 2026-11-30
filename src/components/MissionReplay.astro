@@ -33,7 +33,7 @@ const steps = [
       <div class="mission-wire" aria-hidden="true"></div>
       <div class="node node-director" data-node="director"><small>Director</small><b>Main session</b></div>
     </div>
-    <ul class="crew" role="list" aria-label="Six specialist agents">
+    <ul class="crew" role="list" aria-label="Six specialist agents (roster at the time of this run)">
       {crew.map((c) => <li class="node" data-node={c.id}><small>{c.role}</small><b>{c.name}</b></li>)}
     </ul>
     <div class="node node-gate" data-node="gate"><div><small>Human gate</small><b>Send · publish · buy · push</b></div><span class="gate-lock" aria-hidden="true">owner only</span></div>
@@ -41,7 +41,7 @@ const steps = [
   <ol class="mission-log" role="list" aria-label="Mission log">
     {steps.map((s, i) => <li class={s.tone} data-step={s.at}><span>{`step ${String(i + 1).padStart(2, '0')}`}</span><span>{s.who.padEnd(8, ' ')} {s.text}</span></li>)}
   </ol>
-  <p class="instrument-note">Condensed replay of a recorded run. Specialists never call each other — every hand-off goes through the Director. Three of six specialists were needed for this objective.</p>
+  <p class="instrument-note">Condensed replay of a recorded run. Specialists never call each other — every hand-off goes through the Director. Three of six specialists were needed for this objective. Recorded with the earlier six-specialist roster; the office now runs nine.</p>
 </div>
 
 <script>

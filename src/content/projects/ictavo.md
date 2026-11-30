@@ -2,20 +2,20 @@
 title: "Ictavo"
 category: "Data product / market intelligence"
 thesis: "The signal behind the noise: each screen answers one question in one big sentence — what happened this week, what changed for you, why it may have happened, and what is ahead."
-summary: "A market app that replays the week hour by hour, splits changes in your holdings into price, exchange-rate and transaction effects, and tests possible causes one by one — without advice or forecasts. The public demo runs it in your browser with invented data."
+summary: "A market app that replays the week hour by hour, splits changes in your holdings into price, exchange-rate and transaction effects, and tests possible causes one by one — without advice or forecasts. The public demo runs it in your browser with live public market data and a sample portfolio."
 year: "2026"
 role: "Product direction, data rules and full-stack build, with AI-assisted development"
-status: "Public demo with invented data · private source"
+status: "Public demo with live public data · private source"
 liveUrl: "https://ictavo.pages.dev/"
 order: 2
 flagship: true
 disciplines: ["Data Analytics", "Product Development", "AI Engineering"]
-technologies: ["React", "TypeScript", "Python", "FastAPI", "SQLite", "Motion", "Lenis", "Pyodide (WebAssembly)", "Cloudflare Pages", "CoinGecko, ECB, Fed & GDELT data"]
+technologies: ["React", "TypeScript", "Python", "FastAPI", "SQLite", "Motion", "Lenis", "Pyodide (WebAssembly)", "Cloudflare Pages, Functions & Workers KV", "CoinGecko, ECB, Fed, SEC & GDELT data"]
 evidence:
   - state: verified
     text: "164 backend tests, 11 demo-engine tests, 14 local and 9 demo browser journeys pass on synthetic data, locally and in CI (27 November 2026)."
   - state: live
-    text: "The public demo runs the same interface and Python calculations in the browser, with no server. Every price, exchange rate, release, headline and sample holding in it is invented."
+    text: "The public demo runs the same interface and Python calculations in the browser. Since 27 November 2026 it shows live public market data (crypto prices, ECB rates and series, central-bank and official releases, headlines) through a Cloudflare function and a scheduled cache, each value with its source and age; the sample holdings are invented."
   - state: limit
     text: "No investment advice, price forecasts or trading. The explanation thresholds are product judgement and are not backtested."
   - state: by-design
@@ -25,7 +25,7 @@ evidence:
   - state: limit
     text: "The optional AI narrative is off by default and no successful model answer has been verified yet; the rules-based reading is used."
   - state: private
-    text: "The source is private. Live market data stays out of the public demo until display and redistribution rights are cleared."
+    text: "The source is private. Provider terms were reviewed from public documents; written confirmation from a data provider and a legal review of the terms and privacy pages are still open."
 cover: "../../assets/work/ictavo-week.png"
 coverAlt: "The week screen in Ictavo: the headline “A heavy week. 59 of 73 fell.” above an hourly line of the typical asset over seven days, with a replay slider. Sample portfolio with invented holdings."
 coverCaption: "The week, replayable hour by hour. Sample portfolio, invented holdings."
@@ -50,4 +50,4 @@ In the local app, market data comes from CoinGecko, the ECB, the Federal Reserve
 
 ## Limits
 
-The full application is local and single-user. The public demo has invented data, no accounts and no AI, keeps records in one browser and downloads about 11 MB on the first visit. In the local app, live data covers crypto and official macro sources; stocks, ETFs and gold can be recorded but have no live feed. Portfolio returns are not computed because cash flows are outside the ledger. Real holdings in the new screens, a screen reader and a physical phone have not been tested.
+The full application is local and single-user. The public demo has live public data but a sample portfolio, no accounts and no AI, keeps records in one browser and downloads about 11 MB on the first visit. When a source is unavailable it shows the last answer with its age, or a stated gap, never an invented value. In the local app, live data covers crypto and official macro sources; stocks, ETFs and gold can be recorded but have no live feed. Portfolio returns are not computed because cash flows are outside the ledger. Real holdings in the new screens, a screen reader and a physical phone have not been tested.
