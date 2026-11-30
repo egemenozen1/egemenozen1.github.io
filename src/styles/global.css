@@ -154,6 +154,28 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .ego-net .wide { grid-column: 1 / -1; display: flex; justify-content: space-between; }
 .ego-net .gate { border-style: dashed; border-color: #ffd84d; color: #ffd84d; }
 
+/* ---------- Open-source developer tools ---------- */
+.sec-title.has-lede { margin-bottom: clamp(20px, 2.4vw, 32px); }
+.sec-lede { max-width: 34em; margin-bottom: clamp(32px, 4.4vw, 60px); font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.4; font-weight: 500; }
+.tool-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.tool-card { display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--fg); border-radius: 22px; overflow: hidden; }
+.tool-shot { aspect-ratio: 16 / 9; border-bottom: 2px solid var(--fg); }
+.tool-shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.tool-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: clamp(18px, 2vw, 28px); }
+.tool-body h3 { font-size: clamp(1.7rem, 2.3vw, 2.2rem); line-height: 1; letter-spacing: -0.04em; }
+.tool-body h3 a { text-decoration: none; }
+.tool-body h3 a:hover { color: var(--acc); }
+.tool-cmd { padding: 10px 14px; border-radius: 10px; background: var(--night); color: var(--moon); font-size: 0.76rem; overflow-wrap: anywhere; }
+.tool-cmd code { font-family: var(--mono); user-select: all; }
+.tool-points { list-style: none; display: grid; font-size: 0.93rem; color: var(--sub); }
+.tool-points li { padding-block: 8px; border-top: 1px solid var(--line-2); }
+.tool-links { display: flex; flex-wrap: wrap; gap: 4px clamp(11px, 1.3vw, 18px); margin-top: auto; font-size: 0.93rem; font-weight: 650; }
+.tool-links a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; border-bottom: 2px solid var(--acc); }
+.tool-links a:hover { color: var(--acc); }
+
+.case-cmd { display: inline-block; max-width: 100%; margin-top: 22px; }
+.case-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
 /* ---------- Lab & toolkit ---------- */
 .lab-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; }
 .lab-side { display: grid; gap: 24px; }
@@ -248,6 +270,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   .step { min-height: 75vh; padding-block: 6vh 10vh; position: relative; z-index: 1; justify-content: flex-start; }
   .pcard { grid-template-columns: 1fr; position: relative; top: auto; min-height: 0; }
   .lab-row, .doors { grid-template-columns: 1fr; }
+  .tool-grid { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
   .intro-foot { grid-template-columns: 1fr; }
   .rule { grid-template-columns: 1fr; gap: 8px; }
   .facts-strip { grid-template-columns: 1fr 1fr; }

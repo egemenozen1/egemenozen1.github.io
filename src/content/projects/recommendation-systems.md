@@ -6,7 +6,7 @@ summary: "Master's thesis research on recommendation approaches, SQL data manage
 year: "2024"
 role: "Author · MSc Data Analytics thesis"
 status: "Public repository · research"
-order: 5
+order: 8
 flagship: false
 disciplines: ["Data Analytics"]
 technologies: ["SQL", "Recommender systems", "Collaborative filtering", "Research"]

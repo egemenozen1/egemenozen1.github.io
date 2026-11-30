@@ -2,8 +2,18 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
-const discipline = z.enum(['AI Engineering', 'AI Automation', 'Data Analytics', 'Product Development']);
+const discipline = z.enum(['AI Engineering', 'AI Automation', 'Data Analytics', 'Product Development', 'Developer Tooling']);
 const publicUrl = z.url({ protocol: /^https$/ });
+
+// Released open-source tools: shown in their own homepage section, with install and release links.
+const tool = z.object({
+  version: z.string().regex(/^\d+\.\d+\.\d+$/),
+  command: z.string(),
+  runtime: z.string(),
+  packageUrl: publicUrl,
+  releaseUrl: publicUrl,
+  highlights: z.array(z.string()).length(3),
+});
 
 // Evidence states shown in the ledger. Every claim on a project page carries one.
 const evidence = z.object({
@@ -31,6 +41,7 @@ const projects = defineCollection({
     cover: image().optional(),
     coverAlt: z.string().optional(),
     coverCaption: z.string().optional(),
+    tool: tool.optional(),
   }),
 });
 export const collections = { projects };
