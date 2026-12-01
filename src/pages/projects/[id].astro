@@ -23,6 +23,9 @@ const evidence = isForecast
   ? [...d.evidence, { state: 'limit' as const, text: `${forecast.persistenceResult}. Single-site experiment; training was not re-run for this portfolio.` }]
   : d.evidence;
 const long = d.title.length > 34;
+const plates: Record<string, [string, string]> = { 'ego-ai-studio': ['#111113', '#f2f2f0'], ictavo: ['#0b1630', '#eaf0fa'], 'futureme-ai': ['#ffb079', '#0f0d1a'] };
+const plate = plates[project.id];
+const kind = d.tool ? 'Tool' : d.flagship ? 'Plate' : 'Experiment';
 const back = d.tool ? { href: '/#open-source', label: 'Open-source developer tools' }
   : d.flagship ? { href: '/#work', label: 'What I’ve built' } : { href: '/#lab', label: 'From the lab' };
 ---
@@ -30,7 +33,7 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
   <article>
     <header class="wrap case-hero">
       <a class="crumb eyebrow" href={back.href}>← {back.label}</a>
-      <p class="eyebrow">{d.category} · {d.year}</p>
+      <p class="eyebrow marker case-marker"><b>{kind} · Case study</b>{d.category} · {d.year}</p>
       <h1 class:list={['case-title', { long, 'recommendation-title': project.id === 'recommendation-systems' }]} style={`view-transition-name: t-${project.id}`}>{d.title}</h1>
       <p class="case-thesis">{d.thesis}</p>
       {d.tool && <p class="tool-cmd case-cmd"><code>{d.tool.command}</code></p>}
@@ -48,15 +51,17 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
       </dl>
     </header>
 
+    <div class:list={['case-band', { 'has-plate': plate }]} style={plate ? `--c-bg:${plate[0]};--c-fg:${plate[1]}` : undefined}>
     <div class="wrap">
       {project.id === 'ego-ai-studio' && <div class="case-stage"><MissionReplay /></div>}
       {isForecast && <div class="case-stage card"><HorizonExplorer /></div>}
       {d.cover && (
         <figure class="case-cover">
-          <div class="frame"><Image src={d.cover} alt={d.coverAlt ?? ''} widths={[720, 1080, 1440, 2000]} sizes="(max-width: 1480px) 100vw, 1360px" quality={80} loading="eager" /></div>
+          <div class="mount"><div class="frame"><Image src={d.cover} alt={d.coverAlt ?? ''} widths={[720, 1080, 1440, 2000]} sizes="(max-width: 1480px) 100vw, 1360px" quality={80} loading="eager" /></div></div>
           {d.coverCaption && <figcaption>{d.coverCaption}</figcaption>}
         </figure>
       )}
+    </div>
     </div>
 
     <div class="wrap case-layout">
@@ -72,11 +77,11 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
         {project.id === 'futureme-ai' && (
           <>
             <figure class="case-cover">
-              <div class="frame"><Image src={fmExample} alt="The fictional worked example: a fork with the chosen road and scored predictions, the four stages ticked, and “What actually happened?”." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div>
+              <div class="mount"><div class="frame"><Image src={fmExample} alt="The fictional worked example: a fork with the chosen road and scored predictions, the four stages ticked, and “What actually happened?”." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div></div>
               <figcaption>The worked example after scoring. Fictional data.</figcaption>
             </figure>
             <figure class="case-cover">
-              <div class="frame"><Image src={fmRecord} alt="Track record of the fictional example: Brier score 0.30 marked as too early to read, said versus happened 70% against 67%, an honesty curve and estimates versus reality." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div>
+              <div class="mount"><div class="frame"><Image src={fmRecord} alt="Track record of the fictional example: Brier score 0.30 marked as too early to read, said versus happened 70% against 67%, an honesty curve and estimates versus reality." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div></div>
               <figcaption>Track record: the score says when it is too early to read. Fictional data.</figcaption>
             </figure>
           </>
@@ -84,11 +89,11 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
         {project.id === 'ictavo' && (
           <>
             <figure class="case-cover">
-              <div class="frame"><Image src={mpWhy} alt="The Why? screen: “Why did Chainlink rise?” with its 7-day change against Bitcoin and the typical asset, and the first suspected cause stamped Doesn't fit." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div>
+              <div class="mount"><div class="frame"><Image src={mpWhy} alt="The Why? screen: “Why did Chainlink rise?” with its 7-day change against Bitcoin and the typical asset, and the first suspected cause stamped Doesn't fit." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div></div>
               <figcaption>Why?: explanations tested one by one. Sample portfolio.</figcaption>
             </figure>
             <figure class="case-cover">
-              <div class="frame"><Image src={mpInsights} alt="What the week hid: cards with the holdings change against the market, the worst and best hours, and assets that moved against the crowd." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div>
+              <div class="mount"><div class="frame"><Image src={mpInsights} alt="What the week hid: cards with the holdings change against the market, the worst and best hours, and assets that moved against the crowd." widths={[720, 1080, 1440]} sizes="(max-width: 1080px) 100vw, 60vw" quality={78} loading="lazy" /></div></div>
               <figcaption>What the week hid: measured facts, each linking to the evidence.</figcaption>
             </figure>
           </>
@@ -98,8 +103,8 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
 
     <nav class="wrap next-case" aria-label="Next project">
       <a href={`/projects/${next.id}/`}>
-        <span class="eyebrow">Next · {next.data.category}</span>
-        <span class="t">{next.data.title} →</span>
+        <span class="eyebrow">Next case · {next.data.category}</span>
+        <span class="t">{next.data.title}<i aria-hidden="true">→</i></span>
       </a>
     </nav>
   </article>

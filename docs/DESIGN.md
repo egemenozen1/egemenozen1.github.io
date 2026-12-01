@@ -11,6 +11,12 @@ Canonical design reference for this site (Master Audit CH-11, 2026-11-30). Produ
 - Figure captions carry the language through the page: Fig. 01 (hero specimen), Fig. 02–04 (project media), Fig. 05 (finale). Captions restate what the media shows; they never add claims.
 - Placement is CSS: `--cx`, `--cy`, `--scale` on `.intro .specimen` / `.contact .specimen` per breakpoint.
 - Fallbacks: an SVG still at the same placement when WebGL is missing, software-only (`failIfMajorPerformanceCaveat`), Save-Data is on, or the context is lost; one static frame with reduced motion; the canvas renders only while on screen, at most 30 fps, with adaptive resolution (one timed frame, then long-frame detection). Measured: about 5 ms per frame at 1440×900 on Intel UHD integrated graphics.
+- Phase II (owner approved the direction, 2026-12-01): the language runs through the whole site.
+  - Light: darkroom (hero) → chapter gels (story: deep green, ultramarine, near-black) → daylight (work, tools, lab, toolkit; static film grain) → dusk (`html[data-theme='dusk']`: method and doors) → darkroom (finale). 404 sits on the stage.
+  - Section markers `§ 02 … § 06` with a hairline and a figure range; figures are numbered through the page (Fig. 01 hero, 02a–c story canvas, 03–05 plates, 06–08 tools, 09 forecast chart, 10 finale; case pages count their own Fig. 01…).
+  - Every figure sits in a `.mount` with registration marks; the slide tilts toward the pointer while the marks stay. Mounted figures open with a scroll-driven aperture (`clip-path`, CSS only, off with reduced motion or without `animation-timeline`).
+  - Flagship case studies open their media on the same colour plate as the homepage card; prose sections are numbered; the next case is a large arrow link.
+  - Lab, method and doors avoid boxes: hairline lists, a diptych with A/B labels where the unhovered door dims.
 - Three directions were weighed: (A) this optical bench, (B) a monochrome "baseline monument" built from the forecast error band (credible but low impact, close to the rejected lab-paper look), (C) a prism splitting light into the chapter colours (clichéd metaphor, weak reason for 3D). A won on originality and on meaning.
 
 ## Tokens (`src/styles/global.css`)
