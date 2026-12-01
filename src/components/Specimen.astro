@@ -70,11 +70,17 @@ vec3 normal(vec3 p){vec2 e=vec2(.0012,-.0012);
   return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
 bool sphere(vec3 ro,vec3 rd,float r,out float t0,out float t1){
   float b=dot(ro,rd),c=dot(ro,ro)-r*r,h=b*b-c; if(h<0.)return false; h=sqrt(h); t0=max(-b-h,0.); t1=-b+h; return t1>0.;}
+float glow;
 float march(vec3 ro,vec3 rd){
   float t0,t1; if(!sphere(ro,rd,1.3,t0,t1))return -1.;
   float t=t0;
-  for(int i=0;i<80;i++){float d=map(ro+rd*t); if(d<.001)return t; t+=d*.58; if(t>t1)break;}
+  for(int i=0;i<80;i++){float d=map(ro+rd*t); glow=min(glow,d); if(d<.001)return t; t+=d*.58; if(t>t1)break;}
   return -1.;}
+float halo(vec3 ro,vec3 rd){
+  float t0,t1; if(!sphere(ro,rd,1.6,t0,t1))return 9.;
+  float t=t0,m=9.;
+  for(int i=0;i<24;i++){vec3 p=M*(ro+rd*t); float d=length(vec2(length(p.xz)-R,p.y))-SR; m=min(m,d); t+=max(d,.03); if(t>t1)break;}
+  return m;}
 vec3 env(vec3 d){
   vec3 L=normalize(vec3(-.55+uPointer.x*.7,.85,.62-uPointer.y*.25));
   float k=max(dot(d,L),0.);
@@ -112,9 +118,18 @@ void main(){
   vec3 ro=vec3(0.,.75,8.);
   vec3 rd=normalize(vec3(uv,-3.3)); rd.yz=rot(-.09)*rd.yz;
   vec3 col=vec3(0.);
+  glow=9.;
   float t=march(ro,rd);
   float tf=rd.y<0.&&uFloor>.01?(FLOOR-ro.y)/rd.y:1e9;
-  if(t>0.&&t<tf){vec3 p=ro+rd*t; col=glass(p,rd)*mix(1.,.22,smoothstep(.9,-1.1,p.z));}
+  float aura=exp(-max(glow,0.)*70.)*.06;
+  if(t>0.&&t<tf){vec3 p=ro+rd*t; col=glass(p,rd)*mix(1.,.22,smoothstep(.9,-1.1,p.z)); aura=0.;}
+  else if(tf<1e8){
+    vec3 fp=ro+rd*tf;
+    float fade=exp(-dot(fp.xz,fp.xz)*.18);
+    float m=max(halo(fp,vec3(0.,1.,0.)),0.);
+    col+=mix(uTint,vec3(1.,.86,.7),.45)*exp(-m*8.)*.008*fade*uFloor;
+  }
+  col+=mix(uTint,vec3(1.,.9,.8),.3)*aura;
   col*=uExpose*uExpose*(3.-2.*uExpose);
   col=aces(col*1.15);
   col=pow(col,vec3(1./2.2));
