@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoryCanvas from '../components/StoryCanvas.astro';
 import HorizonExplorer from '../components/HorizonExplorer.astro';
+import Specimen from '../components/Specimen.astro';
 import { site } from '../config/site';
 import { forecast } from '../data/forecast';
 import mpShot from '../assets/work/ictavo-week.png';
@@ -33,6 +34,13 @@ const cards = [
   { p: get('futureme-ai'), bg: '#ffb079', fg: '#0f0d1a', media: 'fm' },
 ];
 
+// Figure captions continue the specimen's numbering (Fig. 01 is the hero object); each restates its media.
+const captions: Record<string, string> = {
+  ego: 'Office structure — owner, director, nine specialists, and a human gate on everything irreversible.',
+  mp: 'Ictavo, “The week” view — a sample portfolio with invented holdings.',
+  fm: 'FutureMe home — options forked into dated predictions.',
+};
+
 const tools = ['Python', 'Claude API', 'FastAPI', 'n8n', 'SQL', 'React', 'TypeScript', 'Gemini API', 'PyTorch Forecasting', 'Docker', 'pandas', 'GitHub Actions', 'R', 'SQLite', 'Claude Code agents'];
 const rules = [
   ['Function before effect.', 'Who uses it, and why — before any animation.', 'Like this page: static, no trackers, no cookies.'],
@@ -41,20 +49,24 @@ const rules = [
   ['People own the irreversible.', 'Agents research, draft, build and test. Humans send, publish, buy and push.', 'EGO AI Studio’s owner gate.'],
 ];
 ---
-<BaseLayout>
-  <section class="intro wrap" data-theme-section="bone" aria-labelledby="hero-title">
-    <div class="intro-top">
-      <p class="eyebrow">Portfolio · 2026 · Berlin</p>
-      <p class="eyebrow">AI Engineer &amp; Data Analyst</p>
-      <p class="eyebrow">Open to Applied AI roles &amp; EU projects</p>
-    </div>
-    <h1 class="kinetic" id="hero-title" data-kinetic aria-label="Egemen Özen">
-      {name.map((ln) => <span class="ln" aria-hidden="true">{ln.map((c) => <span class="ch" style={`--i:${ci++}`}>{c}</span>)}</span>)}
-    </h1>
-    <div class="intro-foot">
-      <p class="lede">Bioengineer turned AI engineer. I build agent workflows, automations, developer tools and data products — and I treat every model like an experiment: with a control, a baseline and a written limit.</p>
-      <div class="meta"><span><b>MSc</b> Data Analytics · Berlin</span><span><b>BSc</b> Genetics &amp; Bioengineering · Istanbul</span><span><b>TR · EN C1 · DE C1</b></span></div>
-      <a class="scroll-cue" href="#story"><i aria-hidden="true">↓</i>Follow the thread</a>
+<BaseLayout theme="stage">
+  <section class="intro" data-theme-section="stage" aria-labelledby="hero-title">
+    <Specimen variant="hero" />
+    <div class="wrap intro-inner">
+      <div class="intro-top">
+        <p class="eyebrow">Portfolio · 2026 · Berlin</p>
+        <p class="eyebrow">AI Engineer &amp; Data Analyst</p>
+        <p class="eyebrow"><i class="dot" aria-hidden="true"></i>Open to Applied AI roles &amp; EU projects</p>
+      </div>
+      <p class="fig-note"><span>Fig. 01 — Specimen</span>A plasmid: the closed DNA loop a bioengineer uses to carry a new instruction into a cell. Drawn live in your browser by one fragment shader.</p>
+      <h1 class="kinetic" id="hero-title" data-kinetic aria-label="Egemen Özen">
+        {name.map((ln) => <span class="ln" aria-hidden="true">{ln.map((c) => <span class="ch" style={`--i:${ci++}`}>{c}</span>)}</span>)}
+      </h1>
+      <div class="intro-foot">
+        <p class="lede">Bioengineer turned AI engineer. I build agent workflows, automations, developer tools and data products — and I treat every model like an experiment: with a control, a baseline and a written limit.</p>
+        <div class="meta"><span><b>MSc</b> Data Analytics · Berlin</span><span><b>BSc</b> Genetics &amp; Bioengineering · Istanbul</span><span><b>TR · EN C1 · DE C1</b></span></div>
+        <a class="scroll-cue" href="#story"><i aria-hidden="true">↓</i>Follow the thread</a>
+      </div>
     </div>
   </section>
 
@@ -81,7 +93,7 @@ const rules = [
         return (
           <article class="pcard" style={`--i:${i};--c-bg:${bg};--c-fg:${fg}`} data-pcard aria-labelledby={`card-${p.id}`}>
             <span class="dim" aria-hidden="true"></span>
-            <div>
+            <div class="pcard-text">
               <p class="num">0{i + 1} / {p.data.category} · {p.data.year}</p>
               <h3 id={`card-${p.id}`} style={`view-transition-name: t-${p.id}`}><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
               <p class="thesis">{p.data.thesis}</p>
@@ -96,8 +108,9 @@ const rules = [
                 {p.data.liveUrl && <a href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
               </div>
             </div>
+            <figure class="pcard-fig">
             {media === 'ego' && (
-              <div class="media ego" aria-label="EGO AI Studio office structure">
+              <div class="media ego" data-tilt aria-label="EGO AI Studio office structure">
                 <div class="ego-net">
                   <span class="wide">owner <b>Egemen</b></span>
                   <span class="wide">director <b>Main session</b></span>
@@ -106,8 +119,10 @@ const rules = [
                 </div>
               </div>
             )}
-            {media === 'mp' && <div class="media fit" style="--fit:#ffbea2"><Image src={mpShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="Ictavo: “A heavy week. 59 of 73 fell.” with an hourly market line. Sample portfolio." /></div>}
-            {media === 'fm' && <div class="media fit" style="--fit:#0f0d1a"><Image src={fmShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="FutureMe: “Decide today. Find out who was right.” with a fork diagram of options and dated predictions." /></div>}
+            {media === 'mp' && <div class="media fit" data-tilt style="--fit:#ffbea2"><Image src={mpShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="Ictavo: “A heavy week. 59 of 73 fell.” with an hourly market line. Sample portfolio." /></div>}
+            {media === 'fm' && <div class="media fit" data-tilt style="--fit:#0f0d1a"><Image src={fmShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="FutureMe: “Decide today. Find out who was right.” with a fork diagram of options and dated predictions." /></div>}
+              <figcaption class="fig-cap"><span>Fig. 0{i + 2}</span>{captions[media]}</figcaption>
+            </figure>
           </article>
         );
       })}
@@ -120,7 +135,8 @@ const rules = [
     <ul class="tool-grid" role="list">
       {openTools.map(({ id, data, tool }, i) => (
         <li class="tool-card" data-reveal style={`--d:${i * 100}ms`}>
-          {data.cover && <div class="tool-shot"><Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 30vw" quality={76} loading="lazy" /></div>}
+          <p class="tool-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          {data.cover && <div class="tool-shot" data-tilt><Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 30vw" quality={76} loading="lazy" /></div>}
           <div class="tool-body">
             <p class="eyebrow">v{tool.version} · {tool.runtime}</p>
             <h3 style={`view-transition-name: t-${id}`}><a href={`/projects/${id}/`}>{data.title}</a></h3>
@@ -212,13 +228,15 @@ const rules = [
     </dl>
   </section>
 
-  <section class="contact wrap" id="contact" data-theme-section="cobalt" aria-labelledby="contact-title">
-    <p class="eyebrow">Contact</p>
-    <h2 class="talk" id="contact-title" data-kinetic aria-label="Let’s talk."><span aria-hidden="true">{[...'Let’s talk.'].map((c) => c === ' ' ? ' ' : <span class="ch">{c}</span>)}</span></h2>
-    <div class="contact-row">
-      <p>For Applied AI, automation or data roles — or a process in your business that should run itself. I reply in English, German or Turkish.</p>
+  <section class="contact" id="contact" data-theme-section="stage" aria-labelledby="contact-title">
+    <Specimen variant="finale" />
+    <div class="wrap contact-inner">
+      <div class="contact-top">
+        <p class="eyebrow">Contact</p>
+        <p class="eyebrow">Fig. 05 — The loop, closed</p>
+      </div>
+      <h2 class="talk" id="contact-title" data-kinetic aria-label="Let’s talk."><span aria-hidden="true">{[...'Let’s talk.'].map((c) => c === ' ' ? ' ' : <span class="ch">{c}</span>)}</span></h2>
       <div class="reach">
-        <p class="eyebrow">Email</p>
         <p class="mail"><a href={`mailto:${site.email}`} data-mail>{site.email}</a></p>
         <div class="contact-actions">
           <button class="btn" type="button" data-copy={site.email} hidden>Copy email</button>
@@ -228,6 +246,7 @@ const rules = [
         <p class="copy-state" role="status" data-copy-state></p>
         <noscript><p class="copy-state">Select and copy the email address above, or open it in your mail app.</p></noscript>
       </div>
+      <p class="contact-note">For Applied AI, automation or data roles — or a process in your business that should run itself. I reply in English, German or Turkish.</p>
     </div>
   </section>
 </BaseLayout>
@@ -308,6 +327,32 @@ const rules = [
     });
     el.addEventListener('pointerleave', clear);
     kinetic.addEventListener('change', clear);
+  });
+
+  // Screens tilt toward the pointer and catch the light; fine pointers only, never with reduced motion.
+  const tilt = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+    let frame = 0, px = 0.5, py = 0.5;
+    const apply = () => {
+      frame = 0;
+      el.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    };
+    el.addEventListener('pointermove', (event) => {
+      if (!tilt.matches) return;
+      const rect = el.getBoundingClientRect();
+      px = (event.clientX - rect.left) / rect.width;
+      py = (event.clientY - rect.top) / rect.height;
+      el.dataset.lit = '';
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    el.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame); frame = 0;
+      delete el.dataset.lit;
+      for (const name of ['--rx', '--ry', '--mx', '--my']) el.style.removeProperty(name);
+    });
   });
 
   // Copy email: clipboard first; if that is blocked, select the address so Ctrl+C works.

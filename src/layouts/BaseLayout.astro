@@ -7,19 +7,19 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 import serifFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
-interface Props { title?: string; description?: string; noindex?: boolean; canonicalPath?: string; redirectTo?: string; }
-const { title = site.title, description = site.description, noindex = false, canonicalPath, redirectTo } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; canonicalPath?: string; redirectTo?: string; theme?: 'stage'; }
+const { title = site.title, description = site.description, noindex = false, canonicalPath, redirectTo, theme } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const motionBoot = "document.documentElement.classList.add('js');";
 Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(motionBoot).digest('base64')}`);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f1eee6" />
+    <meta name="theme-color" content={theme === 'stage' ? '#0a0a0b' : '#f1eee6'} />
     <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
