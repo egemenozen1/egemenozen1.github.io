@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoryCanvas from '../components/StoryCanvas.astro';
 import HorizonExplorer from '../components/HorizonExplorer.astro';
+import Specimen from '../components/Specimen.astro';
 import { site } from '../config/site';
 import { forecast } from '../data/forecast';
 import mpShot from '../assets/work/ictavo-week.png';
@@ -19,21 +20,33 @@ const name = [['E', 'g', 'e', 'm', 'e', 'n'], ['Ö', 'z', 'e', 'n', '.']];
 let ci = 0;
 
 const steps = [
-  { theme: 'lab', yr: '2017 — 2023 · Istanbul', h: 'It started in a genetics lab.', p: 'BSc Genetics & Bioengineering at Istanbul Bilgi University. Bioinformatics, statistics, genetic data in R — and one habit that stuck: before you believe a result, ask for the control group.',
+  { yr: '2017 — 2023 · Istanbul', h: 'It started in a genetics lab.', p: 'BSc Genetics & Bioengineering at Istanbul Bilgi University. Bioinformatics, statistics, genetic data in R — and one habit that stuck: before you believe a result, ask for the control group.',
     proof: [['senior design', 'molecular docking of ten compounds against two transporter structures'], ['the lesson', 'a computational score is not a clinical result — so the numbers stay out of the portfolio']] },
-  { theme: 'data', yr: '2023 — 2024 · Berlin', h: 'Then the strands became data.', p: 'MSc Data Analytics at BSBI Berlin. Machine learning, deep learning, NLP — and the discipline of measuring a model against something simpler before trusting it.',
+  { yr: '2023 — 2024 · Berlin', h: 'Then the strands became data.', p: 'MSc Data Analytics at BSBI Berlin. Machine learning, deep learning, NLP — and the discipline of measuring a model against something simpler before trusting it.',
     proof: [['tft experiment', '7.8% lower average error than persistence'], ['and the catch', `its 80% interval covered only 43.3% — ${forecast.persistenceResult.toLowerCase()}`], ['thesis', 'recommendation systems with SQL & AI for smaller businesses']] },
-  { theme: 'agents', yr: '2026 · now', h: 'Now the data has agents.', p: 'I build AI systems end to end. My own work runs through EGO AI Studio, a human-governed agent office I designed: one Director, nine specialists, quality gates and an owner on everything irreversible.',
+  { yr: '2026 · now', h: 'Now the data has agents.', p: 'I build AI systems end to end. My own work runs through EGO AI Studio, a human-governed agent office I designed: one Director, nine specialists, quality gates and an owner on everything irreversible.',
     proof: [['recorded run', 'research → engineering → QA · 118 tests passed · push held for the owner'], ['rule', 'specialists never call each other; every hand-off goes through the Director']] },
 ];
 
 const cards = [
-  { p: get('ego-ai-studio'), bg: '#111113', fg: '#f2f2f0', media: 'ego' },
-  { p: get('ictavo'), bg: '#0b1630', fg: '#eaf0fa', media: 'mp' },
-  { p: get('futureme-ai'), bg: '#ffb079', fg: '#0f0d1a', media: 'fm' },
+  { p: get('ego-ai-studio'), media: 'ego' },
+  { p: get('ictavo'), media: 'mp' },
+  { p: get('futureme-ai'), media: 'fm' },
 ];
+// Figure captions continue the page numbering (Fig. 01 is the specimen, 02a–c the story); each restates its media.
+const captions: Record<string, string> = {
+  ego: 'Office structure — owner, director, nine specialists, and a human gate on everything irreversible.',
+  mp: 'Ictavo, “The week” view — a sample portfolio with invented holdings.',
+  fm: 'FutureMe home — options forked into dated predictions.',
+};
 
-const tools = ['Python', 'Claude API', 'FastAPI', 'n8n', 'SQL', 'React', 'TypeScript', 'Gemini API', 'PyTorch Forecasting', 'Docker', 'pandas', 'GitHub Actions', 'R', 'SQLite', 'Claude Code agents'];
+// The same fifteen tools as before, grouped by what they are for.
+const kit = [
+  ['Languages', ['Python', 'TypeScript', 'SQL', 'R']],
+  ['Models & data', ['PyTorch Forecasting', 'pandas', 'SQLite']],
+  ['AI & agents', ['Claude API', 'Gemini API', 'Claude Code agents', 'n8n']],
+  ['Product & delivery', ['FastAPI', 'React', 'Docker', 'GitHub Actions']],
+] as const;
 const rules = [
   ['Function before effect.', 'Who uses it, and why — before any animation.', 'Like this page: static, no trackers, no cookies.'],
   ['Beat a baseline first.', 'A model earns its complexity against something simple.', 'TFT vs persistence, losses included.'],
@@ -42,85 +55,116 @@ const rules = [
 ];
 ---
 <BaseLayout>
-  <section class="intro wrap" data-theme-section="bone" aria-labelledby="hero-title">
-    <div class="intro-top">
-      <p class="eyebrow">Portfolio · 2026 · Berlin</p>
-      <p class="eyebrow">AI Engineer &amp; Data Analyst</p>
-      <p class="eyebrow">Open to Applied AI roles &amp; EU projects</p>
-    </div>
-    <h1 class="kinetic" id="hero-title" data-kinetic aria-label="Egemen Özen">
-      {name.map((ln) => <span class="ln" aria-hidden="true">{ln.map((c) => <span class="ch" style={`--i:${ci++}`}>{c}</span>)}</span>)}
-    </h1>
-    <div class="intro-foot">
-      <p class="lede">Bioengineer turned AI engineer. I build agent workflows, automations, developer tools and data products — and I treat every model like an experiment: with a control, a baseline and a written limit.</p>
-      <div class="meta"><span><b>MSc</b> Data Analytics · Berlin</span><span><b>BSc</b> Genetics &amp; Bioengineering · Istanbul</span><span><b>TR · EN C1 · DE C1</b></span></div>
-      <a class="scroll-cue" href="#story"><i aria-hidden="true">↓</i>Follow the thread</a>
+  <Specimen variant="bench" />
+
+  <section class="intro" data-bench aria-labelledby="hero-title">
+    <Specimen variant="still" id="hero" />
+    <div class="wrap intro-inner">
+      <div class="intro-top">
+        <p class="eyebrow">Portfolio · 2026 · Berlin</p>
+        <p class="eyebrow">AI Engineer &amp; Data Analyst</p>
+        <p class="eyebrow"><i class="dot" aria-hidden="true"></i>Open to Applied AI roles &amp; EU projects</p>
+      </div>
+      <p class="fig-note"><span>Fig. 01 — Specimen</span>A plasmid: the closed DNA loop a bioengineer uses to carry a new instruction into a cell. Drawn live in your browser by one fragment shader.</p>
+      <h1 class="kinetic" id="hero-title" aria-label="Egemen Özen">
+        {name.map((ln) => <span class="ln" aria-hidden="true">{ln.map((c) => <span class="ch" style={`--i:${ci++}`}>{c}</span>)}</span>)}
+      </h1>
+      <div class="intro-foot">
+        <p class="lede">Bioengineer turned AI engineer. I build agent workflows, automations, developer tools and data products — and I treat every model like an experiment: with a control, a baseline and a written limit.</p>
+        <div class="meta"><span><b>MSc</b> Data Analytics · Berlin</span><span><b>BSc</b> Genetics &amp; Bioengineering · Istanbul</span><span><b>TR · EN C1 · DE C1</b></span></div>
+        <a class="scroll-cue" href="#story"><i aria-hidden="true">↓</i>Follow the thread</a>
+      </div>
     </div>
   </section>
 
-  <section class="wrap story" id="story" aria-label="From DNA to agents: my path in three chapters">
-    <div class="story-steps" data-steps>
-      {steps.map((s, i) => (
-        <article class="step" data-theme-section={s.theme} aria-labelledby={`step-${i}`}>
-          <p class="yr">{String(i + 1).padStart(2, '0')} · {s.yr}</p>
-          <h2 id={`step-${i}`}>{s.h}</h2>
-          <p>{s.p}</p>
-          <ul class="proof" role="list">{s.proof.map(([k, v]) => <li><b>{k}</b> — {v}</li>)}</ul>
-        </article>
-      ))}
+  <section class="story" id="story" data-bench aria-label="From DNA to agents: my path in three chapters">
+    <div class="wrap">
+      <p class="eyebrow marker story-marker"><b>§ 01</b>Path<i>Fig. 02a–c</i></p>
+      <div class="story-grid">
+        <div class="story-steps" data-steps>
+          {steps.map((s, i) => (
+            <article class="step" data-step={i} aria-labelledby={`step-${i}`}>
+              <p class="yr"><b>Chapter {String(i + 1).padStart(2, '0')}</b>{s.yr}</p>
+              <h2 id={`step-${i}`}>{s.h}</h2>
+              <p class="step-p">{s.p}</p>
+              <ul class="proof" role="list">{s.proof.map(([k, v]) => <li><b>{k}</b>{v}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        <StoryCanvas />
+      </div>
     </div>
-    <StoryCanvas />
   </section>
 
-  <section class="section wrap" id="work" data-theme-section="bone" aria-labelledby="work-title">
-    <h2 class="sec-title" id="work-title" data-reveal><small>What I’ve built</small>Three systems, <em>three proofs.</em></h2>
-    <div class="stack">
-      {cards.map(({ p, bg, fg, media }, i) => {
-        const v = p.data.evidence.find((e) => e.state === 'verified' || e.state === 'live');
-        const lim = p.data.evidence.find((e) => e.state === 'limit' || e.state === 'private');
-        return (
-          <article class="pcard" style={`--i:${i};--c-bg:${bg};--c-fg:${fg}`} data-pcard aria-labelledby={`card-${p.id}`}>
-            <span class="dim" aria-hidden="true"></span>
-            <div>
-              <p class="num">0{i + 1} / {p.data.category} · {p.data.year}</p>
-              <h3 id={`card-${p.id}`} style={`view-transition-name: t-${p.id}`}><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
-              <p class="thesis">{p.data.thesis}</p>
-              <ul class="facts" role="list">
-                <li><span>Role</span>{p.data.role}</li>
-                <li><span>Stack</span>{p.data.technologies.slice(0, 5).join(' · ')}</li>
-                {v && <li><span>Proof</span>{v.text}</li>}
-                {lim && <li><span>Limit</span>{lim.text}</li>}
-              </ul>
-              <div class="acts">
-                <a href={`/projects/${p.id}/`}>Case study →</a>
-                {p.data.liveUrl && <a href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
-              </div>
-            </div>
-            {media === 'ego' && (
-              <div class="media ego" aria-label="EGO AI Studio office structure">
-                <div class="ego-net">
-                  <span class="wide">owner <b>Egemen</b></span>
-                  <span class="wide">director <b>Main session</b></span>
-                  {['Assistant', 'Research', 'Engineering', 'Data & Automation', 'Product & UX', 'Finance', 'Strategy', 'Career', 'QA & Security'].map((r) => <span>specialist<b>{r}</b></span>)}
-                  <span class="wide gate">human gate <b>send · publish · buy · push</b></span>
+  <section class="section work" id="work" data-bench aria-labelledby="work-title">
+    <div class="wrap work-head">
+      <h2 class="sec-title" id="work-title" data-reveal><small class="marker"><b>§ 02</b>What I’ve built<i>Plates · Fig. 03–05</i></small>Three systems, <em>three proofs.</em></h2>
+      <ol class="plate-index" role="list" data-reveal>
+        {cards.map(({ p }, i) => <li><a href={`/projects/${p.id}/`}><span>Plate 0{i + 1}</span><b>{p.data.title}</b><em>{p.data.category.split(' / ')[0]} · {p.data.year.split(' ')[0]}</em></a></li>)}
+      </ol>
+    </div>
+    <div class="work-scroller" data-work-scroller>
+    <div class="work-pin" data-work-pin>
+      <div class="work-rail wrap" aria-hidden="true"><span data-plate-count>Plate 01 / 03</span><i><b data-plate-bar></b></i><span>Scroll</span></div>
+      <div class="stack" data-track>
+        {cards.map(({ p, media }, i) => {
+          const v = p.data.evidence.find((e) => e.state === 'verified' || e.state === 'live');
+          const lim = p.data.evidence.find((e) => e.state === 'limit' || e.state === 'private');
+          return (
+            <article class="pcard" data-pcard aria-labelledby={`card-${p.id}`}>
+              <div class="pcard-text">
+                <p class="num"><b>Plate 0{i + 1}</b>{p.data.category} · {p.data.year}</p>
+                <h3 id={`card-${p.id}`} style={`view-transition-name: t-${p.id}`}><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+                <p class="thesis">{p.data.thesis}</p>
+                <ul class="facts" role="list">
+                  <li><span>Role</span>{p.data.role}</li>
+                  <li><span>Stack</span>{p.data.technologies.slice(0, 5).join(' · ')}</li>
+                  {v && <li><span>Proof</span>{v.text}</li>}
+                  {lim && <li><span>Limit</span>{lim.text}</li>}
+                </ul>
+                <div class="acts">
+                  <a class="btn" href={`/projects/${p.id}/`}>Case study →</a>
+                  {p.data.liveUrl && <a class="btn btn-ghost" href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
                 </div>
               </div>
-            )}
-            {media === 'mp' && <div class="media fit" style="--fit:#ffbea2"><Image src={mpShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="Ictavo: “A heavy week. 59 of 73 fell.” with an hourly market line. Sample portfolio." /></div>}
-            {media === 'fm' && <div class="media fit" style="--fit:#0f0d1a"><Image src={fmShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="FutureMe: “Decide today. Find out who was right.” with a fork diagram of options and dated predictions." /></div>}
-          </article>
-        );
-      })}
+              <figure class="pcard-fig">
+                <div class="mount">
+                  {media === 'ego' && (
+                    <div class="media ego" data-tilt aria-label="EGO AI Studio office structure">
+                      <div class="ego-net">
+                        <span class="wide">owner <b>Egemen</b></span>
+                        <span class="wide">director <b>Main session</b></span>
+                        {['Assistant', 'Research', 'Engineering', 'Data & Automation', 'Product & UX', 'Finance', 'Strategy', 'Career', 'QA & Security'].map((r) => <span>specialist<b>{r}</b></span>)}
+                        <span class="wide gate">human gate <b>send · publish · buy · push</b></span>
+                      </div>
+                    </div>
+                  )}
+                  {media === 'mp' && <div class="media fit" data-tilt style="--fit:#ffbea2"><Image src={mpShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="Ictavo: “A heavy week. 59 of 73 fell.” with an hourly market line. Sample portfolio." /></div>}
+                  {media === 'fm' && <div class="media fit" data-tilt style="--fit:#0f0d1a"><Image src={fmShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="FutureMe: “Decide today. Find out who was right.” with a fork diagram of options and dated predictions." /></div>}
+                </div>
+                <figcaption class="fig-cap"><span>Fig. 0{i + 3}</span>{captions[media]}</figcaption>
+              </figure>
+            </article>
+          );
+        })}
+      </div>
+    </div>
     </div>
   </section>
 
-  <section class="section wrap" id="open-source" data-theme-section="bone" aria-labelledby="tools-title">
-    <h2 class="sec-title has-lede" id="tools-title" data-reveal><small>Open-source developer tools</small>Small tools, <em>in the open.</em></h2>
+  <section class="section wrap" id="open-source" data-bench aria-labelledby="tools-title">
+    <h2 class="sec-title has-lede" id="tools-title" data-reveal><small class="marker"><b>§ 03</b>Open-source developer tools<i>Fig. 06–08</i></small>Small tools, <em>in the open.</em></h2>
     <p class="sec-lede" data-reveal>Command-line tools I released under the MIT license. They run on your machine, send no telemetry, add no runtime dependencies and say what they cannot check.</p>
     <ul class="tool-grid" role="list">
       {openTools.map(({ id, data, tool }, i) => (
         <li class="tool-card" data-reveal style={`--d:${i * 100}ms`}>
-          {data.cover && <div class="tool-shot"><Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 30vw" quality={76} loading="lazy" /></div>}
+          <p class="tool-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          {data.cover && (
+            <figure class="tool-fig">
+              <div class="mount"><div class="tool-shot" data-tilt><Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 40vw" quality={76} loading="lazy" /></div></div>
+              {data.coverCaption && <figcaption class="fig-cap"><span>Fig. 0{i + 6}</span>{data.coverCaption}</figcaption>}
+            </figure>
+          )}
           <div class="tool-body">
             <p class="eyebrow">v{tool.version} · {tool.runtime}</p>
             <h3 style={`view-transition-name: t-${id}`}><a href={`/projects/${id}/`}>{data.title}</a></h3>
@@ -139,50 +183,59 @@ const rules = [
     </ul>
   </section>
 
-  <section class="section wrap" id="lab" data-theme-section="bone" aria-labelledby="lab-title">
-    <h2 class="sec-title" id="lab-title" data-reveal><small>From the lab</small>Experiments, <em>failures included.</em></h2>
-    <div class="lab-row">
-      <article class="lab-card big" data-reveal>
-        <HorizonExplorer />
-        <div class="in">
-          <p class="eyebrow">{tft.data.category} · {tft.data.year}</p>
-          <h3 style="view-transition-name: t-pytorch-forecasting-tft"><a href={`/projects/${tft.id}/`}>{tft.data.thesis}</a></h3>
+  <section class="section paper" id="lab" data-bench aria-labelledby="lab-title">
+    <div class="wrap">
+      <h2 class="sec-title" id="lab-title" data-reveal><small class="marker"><b>§ 04</b>From the lab<i>Fig. 09 · printed sheet</i></small>Experiments, <em>failures included.</em></h2>
+      <div class="lab-row">
+        <article class="lab-card big" data-reveal>
+          <figure class="lab-fig">
+            <div class="mount"><HorizonExplorer /></div>
+            <figcaption class="fig-cap"><span>Fig. 09</span>Mean absolute error by forecast horizon, TFT against persistence; shaded hours are where the simple baseline wins.</figcaption>
+          </figure>
+          <div class="in">
+            <p class="lab-no" aria-hidden="true">Exp. 01</p>
+            <p class="eyebrow">{tft.data.category} · {tft.data.year}</p>
+            <h3 style="view-transition-name: t-pytorch-forecasting-tft"><a href={`/projects/${tft.id}/`}>{tft.data.thesis}</a></h3>
+          </div>
+        </article>
+        <div class="lab-side">
+          {smalls.map((p, i) => (
+            <article class="lab-card" data-reveal style={`--d:${(i + 1) * 100}ms`}>
+              <p class="lab-no" aria-hidden="true">Exp. 0{i + 2}</p>
+              <p class="eyebrow">{p.data.category} · {p.data.year}</p>
+              <h3 style={`view-transition-name: t-${p.id}`}><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+              <p>{p.data.thesis}</p>
+            </article>
+          ))}
         </div>
-      </article>
-      <div class="lab-side">
-        {smalls.map((p, i) => (
-          <article class="lab-card" data-reveal style={`--d:${(i + 1) * 100}ms`}>
-            <p class="eyebrow">{p.data.category} · {p.data.year}</p>
-            <h3 style={`view-transition-name: t-${p.id}`}><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
-            <p>{p.data.thesis}</p>
-          </article>
-        ))}
       </div>
     </div>
   </section>
 
-  <div class="marquee">
-    <button class="marquee-toggle" type="button" data-marquee-toggle aria-controls="toolkit" hidden>Pause toolkit</button>
-    <div class="marquee-window" id="toolkit" aria-label={`Toolkit: ${tools.join(', ')}`} role="img">
-      <div class="marquee-track" data-marquee aria-hidden="true">
-        {tools.map((t) => <span>{t}</span>)}
-        {tools.map((t) => <span data-marquee-clone>{t}</span>)}
-      </div>
+  <section class="section wrap instruments" id="toolkit" data-bench aria-labelledby="kit-title">
+    <h2 class="sec-title" id="kit-title" data-reveal><small class="marker"><b>§ 05</b>Instruments<i>15 tools</i></small>The toolkit, <em>calibrated.</em></h2>
+    <div class="kit" data-kit>
+      {kit.map(([group, items], g) => (
+        <div class="kit-col" data-reveal style={`--d:${g * 90}ms`}>
+          <p class="kit-head"><span>0{g + 1}</span>{group}</p>
+          <ul role="list">{items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      ))}
     </div>
-  </div>
+  </section>
 
-  <section class="section wrap" id="approach" data-theme-section="bone" aria-labelledby="rules-title">
-    <h2 class="sec-title" id="rules-title" data-reveal><small>How I work</small>Four rules, <em>no exceptions.</em></h2>
+  <section class="section wrap method" id="approach" data-bench aria-labelledby="rules-title">
+    <h2 class="sec-title" id="rules-title" data-reveal><small class="marker"><b>§ 06</b>How I work<i>Protocol</i></small>Four rules, <em>no exceptions.</em></h2>
     <ol class="rules" role="list">
       {rules.map(([h, p, proof]) => <li class="rule" data-reveal><h3>{h}</h3><p>{p} <b>{proof}</b></p></li>)}
     </ol>
   </section>
 
-  <section class="section wrap" id="studio" data-theme-section="bone" aria-labelledby="doors-title">
-    <h2 class="sec-title" id="doors-title" data-reveal><small>Two doors</small>Hire me, <em>or hand me a process.</em></h2>
+  <section class="section wrap doors-section" id="studio" data-bench aria-labelledby="doors-title">
+    <h2 class="sec-title" id="doors-title" data-reveal><small class="marker"><b>§ 07</b>Two doors<i>A · B</i></small>Hire me, <em>or hand me a process.</em></h2>
     <div class="doors" id="about">
       <article class="door hire" data-reveal>
-        <p class="eyebrow">For teams hiring</p>
+        <p class="door-label"><b>A</b>For teams hiring</p>
         <h3>An AI engineer with a scientist’s habits.</h3>
         <ul role="list">
           <li>Applied AI &amp; automation — agent roles, quality gates, Claude &amp; Gemini integrations, n8n</li>
@@ -193,7 +246,7 @@ const rules = [
         <a class="btn" href="#contact">Talk about a role →</a>
       </article>
       <article class="door biz" data-reveal style="--d:100ms">
-        <p class="eyebrow">For businesses · MITORIC</p>
+        <p class="door-label"><b>B</b>For businesses · MITORIC</p>
         <h3>Automation that keeps working after I leave.</h3>
         <ul role="list">
           <li>Document &amp; invoice automation — uncertain items go to a review list, not a guess</li>
@@ -212,13 +265,15 @@ const rules = [
     </dl>
   </section>
 
-  <section class="contact wrap" id="contact" data-theme-section="cobalt" aria-labelledby="contact-title">
-    <p class="eyebrow">Contact</p>
-    <h2 class="talk" id="contact-title" data-kinetic aria-label="Let’s talk."><span aria-hidden="true">{[...'Let’s talk.'].map((c) => c === ' ' ? ' ' : <span class="ch">{c}</span>)}</span></h2>
-    <div class="contact-row">
-      <p>For Applied AI, automation or data roles — or a process in your business that should run itself. I reply in English, German or Turkish.</p>
+  <section class="contact" id="contact" data-bench aria-labelledby="contact-title">
+    <Specimen variant="still" id="finale" />
+    <div class="wrap contact-inner">
+      <div class="contact-top">
+        <p class="eyebrow">Contact</p>
+        <p class="eyebrow">Fig. 10 — The loop, closed</p>
+      </div>
+      <h2 class="talk" id="contact-title" aria-label="Let’s talk." data-reveal><span aria-hidden="true">{[...'Let’s talk.'].map((c, i) => c === ' ' ? ' ' : <span class="ch" style={`--i:${i}`}>{c}</span>)}</span></h2>
       <div class="reach">
-        <p class="eyebrow">Email</p>
         <p class="mail"><a href={`mailto:${site.email}`} data-mail>{site.email}</a></p>
         <div class="contact-actions">
           <button class="btn" type="button" data-copy={site.email} hidden>Copy email</button>
@@ -228,86 +283,57 @@ const rules = [
         <p class="copy-state" role="status" data-copy-state></p>
         <noscript><p class="copy-state">Select and copy the email address above, or open it in your mail app.</p></noscript>
       </div>
+      <p class="contact-note">For Applied AI, automation or data roles — or a process in your business that should run itself. I reply in English, German or Turkish.</p>
     </div>
   </section>
 </BaseLayout>
 
 <script>
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const root = document.documentElement;
 
-  // Chapter colours: whichever section crosses the middle of the viewport sets the theme.
+  // The plate gallery script loads only on wide screens with motion allowed, when the work section approaches.
+  // Its layout is CSS (sticky frame, precomputed height), so loading it never shifts the page.
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) root.dataset.theme = (entry.target as HTMLElement).dataset.themeSection;
-      }
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    document.querySelectorAll('[data-theme-section]').forEach((section) => io.observe(section));
-
-    const track = document.querySelector<HTMLElement>('[data-marquee]');
-    const toggle = document.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
     const work = document.getElementById('work');
     const wide = matchMedia('(min-width: 1001px)');
-    const pending = new Set([work, track].filter((element): element is HTMLElement => !!element));
+    let loaded = false;
     const near = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || !motion.matches || !pending.has(entry.target as HTMLElement)) continue;
-        const target = entry.target as HTMLElement;
-        near.unobserve(target);
-        pending.delete(target);
-        void import('../scripts/home-motion').then(({ animateCards, animateMarquee }) => {
-          if (target === track) {
-            if (toggle) animateMarquee(track, toggle);
-          }
-          else animateCards(target);
-        }).catch(() => { /* Native scrolling and static content still work if the optional chunk fails. */ });
-      }
-    }, { rootMargin: '400px 0px' });
-    const watch = () => {
+      if (loaded || !entries.some((entry) => entry.isIntersecting) || !motion.matches || !wide.matches || !work) return;
+      loaded = true;
       near.disconnect();
-      if (motion.matches) for (const target of pending) {
-        if (target === track || wide.matches) near.observe(target);
-      }
-    };
+      void import('../scripts/home-motion').then(({ animateGallery }) => animateGallery(work))
+        .catch(() => work.classList.add('no-gallery'));
+    }, { rootMargin: '600px 0px' });
+    const watch = () => { near.disconnect(); if (!loaded && work && motion.matches && wide.matches) near.observe(work); };
     motion.addEventListener('change', watch);
     wide.addEventListener('change', watch);
     watch();
   }
 
-  // Measure all letters before changing font axes to avoid interleaving layout reads and writes.
-  const kinetic = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
-  document.querySelectorAll<HTMLElement>('[data-kinetic]').forEach((el) => {
-    const chars = [...el.querySelectorAll<HTMLElement>('.ch')];
-    let frame = 0;
-    let x = 0, y = 0;
-    const clear = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      for (const char of chars) {
-        char.style.removeProperty('--w');
-        char.style.removeProperty('--wd');
-      }
-    };
+  // Screens tilt toward the pointer and catch the light; fine pointers only, never with reduced motion.
+  const tilt = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+    let frame = 0, px = 0.5, py = 0.5;
     const apply = () => {
       frame = 0;
-      const proximity = chars.map((char) => {
-        const rect = char.getBoundingClientRect();
-        return Math.max(0, 1 - Math.hypot(x - rect.left - rect.width / 2, y - rect.top - rect.height / 2) / 420);
-      });
-      chars.forEach((char, i) => {
-        char.style.setProperty('--w', String(Math.round(800 - 500 * proximity[i])));
-        char.style.setProperty('--wd', String(Math.round(100 - 25 * proximity[i])));
-      });
+      el.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${((0.5 - py) * 5).toFixed(2)}deg`);
+      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
     };
     el.addEventListener('pointermove', (event) => {
-      if (!kinetic.matches) return;
-      x = event.clientX;
-      y = event.clientY;
+      if (!tilt.matches) return;
+      const rect = el.getBoundingClientRect();
+      px = (event.clientX - rect.left) / rect.width;
+      py = (event.clientY - rect.top) / rect.height;
+      el.dataset.lit = '';
       if (!frame) frame = requestAnimationFrame(apply);
     });
-    el.addEventListener('pointerleave', clear);
-    kinetic.addEventListener('change', clear);
+    el.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame); frame = 0;
+      delete el.dataset.lit;
+      for (const name of ['--rx', '--ry', '--mx', '--my']) el.style.removeProperty(name);
+    });
   });
 
   // Copy email: clipboard first; if that is blocked, select the address so Ctrl+C works.

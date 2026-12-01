@@ -1,65 +1,46 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// The three plates slide past the lens. Layout lives in CSS (a sticky frame inside a scroller whose height
+// equals the sideways travel), so this only maps scroll progress to a transform: no pinning, no reflow.
+export function animateGallery(section: HTMLElement) {
+  const scroller = section.querySelector<HTMLElement>('[data-work-scroller]');
+  const track = section.querySelector<HTMLElement>('[data-track]');
+  const count = section.querySelector('[data-plate-count]');
+  const bar = section.querySelector<HTMLElement>('[data-plate-bar]');
+  if (!scroller || !track) return;
+  const plates = [...track.querySelectorAll<HTMLElement>('[data-pcard]')];
+  const query = matchMedia('(min-width: 1001px) and (prefers-reduced-motion: no-preference)');
+  let top = 0, travel = 0, distance = 0, frame = 0, shown = -1;
 
-gsap.registerPlugin(ScrollTrigger);
+  const measure = () => {
+    top = scroller.getBoundingClientRect().top + scrollY;
+    travel = Math.max(1, scroller.offsetHeight - innerHeight);
+    distance = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+  };
+  const render = () => {
+    frame = 0;
+    if (!query.matches) { track.style.transform = ''; return; }
+    const progress = Math.min(1, Math.max(0, (scrollY - top) / travel));
+    track.style.transform = `translate3d(${(-progress * distance).toFixed(1)}px, 0, 0)`;
+    if (bar) bar.style.transform = `scaleX(${progress.toFixed(3)})`;
+    const index = Math.min(plates.length - 1, Math.round(progress * (plates.length - 1)));
+    if (index !== shown && count) { shown = index; count.textContent = `Plate 0${index + 1} / 0${plates.length}`; }
+    // Plates come into focus as they reach the middle of the frame.
+    const mid = innerWidth / 2, shift = progress * distance;
+    for (const plate of plates) {
+      const off = Math.min(1, Math.abs(plate.offsetLeft + plate.offsetWidth / 2 - shift - mid) / innerWidth);
+      plate.style.opacity = (1 - off * 0.7).toFixed(3);
+    }
+  };
+  const request = () => { if (!frame) frame = requestAnimationFrame(render); };
+  const refresh = () => { measure(); request(); };
 
-export function animateCards(section: Element) {
-  const media = gsap.matchMedia();
-  media.add('(min-width: 1001px) and (prefers-reduced-motion: no-preference)', () => {
-    const cards = [...section.querySelectorAll<HTMLElement>('[data-pcard]')];
-    cards.slice(0, -1).forEach((card, index) => {
-      const scrollTrigger = { trigger: cards[index + 1], start: 'top bottom', end: 'top 20%', scrub: true } as const;
-      const shade = card.querySelector('.dim');
-      if (shade) gsap.to(shade, { opacity: 0.45, ease: 'none', scrollTrigger });
-      gsap.to(card, { scale: 0.93, ease: 'none', scrollTrigger });
-    });
-  });
-}
-
-export function animateMarquee(track: HTMLElement, toggle: HTMLButtonElement) {
-  const media = gsap.matchMedia();
-  let userPaused = false;
-  const updateLabel = () => { toggle.textContent = userPaused ? 'Resume toolkit' : 'Pause toolkit'; };
-  media.add('(prefers-reduced-motion: no-preference)', () => {
-    track.dataset.marqueeActive = '';
-    updateLabel();
-    toggle.hidden = false;
-    const tween = gsap.to(track, { xPercent: -50, ease: 'none', duration: 40, repeat: -1, paused: true });
-    let active = false;
-    let speed: gsap.core.Tween | undefined;
-    let settle: gsap.core.Tween | undefined;
-    const stopSpeedTweens = () => { speed?.kill(); settle?.kill(); };
-    const sync = () => {
-      stopSpeedTweens();
-      tween.paused(userPaused || !active || document.hidden);
-    };
-    const onClick = () => {
-      userPaused = !userPaused;
-      updateLabel();
-      sync();
-    };
-    const trigger = ScrollTrigger.create({
-      trigger: track, start: 'top bottom', end: 'bottom top',
-      onToggle: (state) => { active = state.isActive; sync(); },
-      onUpdate: (state) => {
-        if (userPaused || !active || document.hidden) return;
-        stopSpeedTweens();
-        const direction = state.direction < 0 ? -1 : 1;
-        const velocity = Math.min(4, 1 + Math.abs(state.getVelocity()) / 600);
-        speed = gsap.to(tween, { timeScale: direction * velocity, duration: 0.3 });
-        settle = gsap.to(tween, { timeScale: direction, duration: 1.2, delay: 0.3, immediateRender: false });
-      },
-    });
-    active = trigger.isActive;
-    sync();
-    toggle.addEventListener('click', onClick);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      stopSpeedTweens();
-      delete track.dataset.marqueeActive;
-      toggle.hidden = true;
-      toggle.removeEventListener('click', onClick);
-      document.removeEventListener('visibilitychange', sync);
-    };
+  section.classList.add('is-gallery');
+  refresh();
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', refresh);
+  addEventListener('load', refresh, { once: true });
+  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(document.body);
+  query.addEventListener('change', () => {
+    if (!query.matches) for (const plate of plates) plate.style.opacity = '';
+    refresh();
   });
 }

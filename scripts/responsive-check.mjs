@@ -231,52 +231,31 @@ try {
   assert(await evaluate("document.querySelector('[data-o=verdict]').textContent.startsWith('Persistence ') && document.querySelector('#hz-range').getAttribute('aria-valuetext') === '23 hours ahead' && document.querySelector('.ledger').textContent.includes('Persistence wins at 1–3 h and 22–24 h')"));
   await csp();
   const staticToolkit = `(() => {
-    const track = document.querySelector('[data-marquee]');
-    const bounds = track.getBoundingClientRect();
-    const items = [...track.querySelectorAll('span:not([data-marquee-clone])')];
-    return document.querySelector('[data-marquee-toggle]').hidden && items.length === 15 && items.every((item) => {
+    const kit = document.querySelector('[data-kit]');
+    const bounds = kit.getBoundingClientRect();
+    const items = [...kit.querySelectorAll('li')];
+    return items.length === 15 && items.every((item) => {
       const rect = item.getBoundingClientRect();
-      return rect.width > 0 && rect.left >= bounds.left && rect.right <= bounds.right + 1;
-    }) && [...track.querySelectorAll('[data-marquee-clone]')].every((clone) => getComputedStyle(clone).display === 'none');
+      return rect.width > 0 && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+    });
   })()`;
   for (const width of [320, 390, 1440]) {
     await visit('/', width);
-    assert(await evaluate(staticToolkit), `All toolkit entries must fit in reduced motion at ${width}px`);
+    assert(await evaluate(staticToolkit), `All toolkit entries must fit at ${width}px`);
   }
   await send('Emulation.setEmulatedMedia', { features: [] });
   console.log(`Reduced-motion toolkit, mission transcript (${contrast.toFixed(2)}:1) and keyboard-operated forecast chart passed.`);
 
   const resources = "performance.getEntriesByType('resource').some(r=>r.name.includes('/home-motion.'))";
   await visit('/', 390);
+  await evaluate("document.querySelector('#work').scrollIntoView()");
+  await wait(500);
+  assert.equal(await evaluate(resources), false, 'Gallery chunk must not load on narrow screens');
+  await visit('/', 1440);
   assert.equal(await evaluate(resources), false, 'Animation chunk loaded on the initial viewport');
-  await evaluate("document.querySelector('[data-marquee]').scrollIntoView({block:'center'})");
-  await until(() => evaluate(resources), 'deferred motion chunk');
-  await until(() => evaluate("getComputedStyle(document.querySelector('[data-marquee]')).transform !== 'none'"), 'marquee starts in view');
-  await evaluate("document.querySelector('[data-marquee-toggle]').focus({preventScroll:true})");
-  await key('Tab', 8);
-  await key('Tab');
-  await key('Enter');
-  assert(await evaluate("document.activeElement.matches('[data-marquee-toggle]:focus-visible') && document.activeElement.textContent === 'Resume toolkit'"));
-  const still = "getComputedStyle(document.querySelector('[data-marquee]')).transform";
-  const pausedAt = await evaluate(still);
-  await evaluate('scrollTo(0, 0)');
-  await wait(300);
-  await evaluate("document.querySelector('[data-marquee]').scrollIntoView({block:'center'})");
-  await wait(350);
-  assert.equal(await evaluate(still), pausedAt, 'User pause persists after scrolling away and back');
-  await key('Enter');
-  assert(await evaluate("document.activeElement.textContent === 'Pause toolkit'"));
-  await until(async () => await evaluate(still) !== pausedAt, 'marquee resumes from pause');
-  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-  await until(() => evaluate(staticToolkit), 'live switch to static toolkit');
-  await send('Emulation.setEmulatedMedia', { features: [] });
-  await evaluate("document.querySelector('[data-marquee]').scrollIntoView({block:'center'})");
-  await until(() => evaluate("!document.querySelector('[data-marquee-toggle]').hidden"), 'live switch back to animated toolkit');
-  await evaluate('scrollTo(0, 0)');
-  await wait(400);
-  const transform = await evaluate(still);
-  await wait(250);
-  assert.equal(await evaluate(still), transform, 'Marquee should pause offscreen');
+  await evaluate("document.querySelector('#work').scrollIntoView()");
+  await until(() => evaluate(resources), 'deferred gallery chunk');
+  await until(() => evaluate("document.querySelector('#work').classList.contains('is-gallery')"), 'plate gallery on wide screens');
   await csp();
   await visit('/', 1440);
   assert(await evaluate("matchMedia('(pointer: fine)').matches"), 'Desktop browser profile must expose a fine pointer');
@@ -292,7 +271,7 @@ try {
   })()`), 'keyboard copy email or native text selection');
   await csp();
   assert.deepEqual(failures, [], 'Unexpected JavaScript errors');
-  console.log('Keyboard toolkit pause and resume, offscreen pause, copy email, CSP and browser console checks passed.');
+  console.log('Deferred plate gallery, copy email, CSP and browser console checks passed.');
 } finally {
   socket?.close();
   browser.kill();

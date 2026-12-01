@@ -1,28 +1,16 @@
 # Design language: portfolio
 
-Canonical design reference for this site (Master Audit CH-11, 2026-11-30). Product sites keep their own language (Ictavo `docs/DESIGN_SYSTEM.md`, FutureMe `docs/DESIGN.md`); the shared tool and style guide lives in the vault note "Tasarım Referansları".
+Canonical design reference for this site. Product sites keep their own language (Ictavo `docs/DESIGN_SYSTEM.md`, FutureMe `docs/DESIGN.md`); the shared tool and style guide lives in the vault note "Tasarım Referansları".
 
-## Concept
-"From DNA to agents": a scientist's path told in three chapters (DNA → forecasting → a governed agent office). Every project card carries an evidence ledger (`verified`, `live`, `by-design`, `private`, `limit`): the design shows its receipts.
+## Concept: the optical bench (owner-approved direction, 2026-12-01)
+The whole site is one scene. A glass **plasmid** (a closed, double-stranded DNA loop: a bioengineer's vector for a new instruction, and a closed feedback loop) sits on a dark optical bench behind the page. It is drawn live by one ray-marched fragment shader in `src/components/Specimen.astro`: no 3D library, no textures, no network requests.
 
-## Tokens (`src/styles/global.css`)
-| Token | Value | Use |
-|---|---|---|
-| `--bg` / `--paper` | `#f2efe8` | Bone background |
-| `--fg` / `--ink` | `#111113` | Text, night sections (`--night`) |
-| `--acc` / `--signal` | `#2b36ff` | Single accent: links, signals |
-| `--sub` / `--mute` | `#55534c` | Secondary text |
-| `--ok`, `--warn` | `#1f8a55`, `#a86a00` | Evidence states |
-| Night palette | `--night #111113`, `--moon #f2f2f0` | Dark sections and project cards |
-
-Each project card sets its own section colour (`bg`/`fg` in `src/pages/index.astro`), so the page colour follows the project.
-
-## Type and layout
-- Sans: Bricolage Grotesque Variable (width axis); mono: Geist Mono Variable for eyebrows, ledgers and logs.
-- Fluid padding `--pad: clamp(18px, 4vw, 56px)`, max width 1440 px, header 64 px, easing `cubic-bezier(0.2, 0.7, 0.1, 1)`.
-
-## Motion
-Scroll-driven story canvas and reveal animations (`src/scripts/home-motion.ts`, `StoryCanvas.astro`), all with a `prefers-reduced-motion` path (9 places in `src`). Motion supports the story; content is readable without it.
+- **One continuous scene.** One fixed canvas behind the homepage (`<Specimen variant="bench" />`). Every section with `data-bench` states the specimen's pose in CSS (`--b-cx`, `--b-cy`, `--b-scale`, `--b-tilt`, `--b-roll`, `--b-floor`, `--b-expose`, `--b-at`; breakpoints may differ); scrolling eases between neighbouring poses. Opening: three-quarter view above a reflective floor. Story: a macro close-up behind the glass figure panel. Work and tools: a distant light source. Lab and instruments: dark. Doors: a faint ring that foreshadows the finale. Finale: face-on around "Let’s talk."
+- **Narrative of figures.** Section markers `§ 01 … § 07`; figures numbered through the page: Fig. 01 specimen, 02a–c story panel (docking matrix, TFT vs persistence from committed data, the governed office), 03–05 plates, 06–08 tools, 09 forecast chart, 10 finale. Case pages count their own figures and number prose sections. Captions only restate what is shown.
+- **Material.** Dark stage `#0a0a0b`, surfaces `#111114`–`#17171b`, bone text `#edeae2`, one accent `#a3a9ff` and its thin-film gradient (`--film`, used on italic display words, the progress line and the email underline). One inverted section, the lab, as a printed sheet (`.paper`). Static film grain. Restrained glass only where light sits behind it (hero placard, story panel, header).
+- **Type.** Instrument Serif (display; italic for emphasis), Geist (text and UI, light weights for reading), Geist Mono (labels, figures, data). All OFL-1.1 via Fontsource; no external font requests.
+- **Motion.** Print-like develop of the specimen; focus-pull reveals (blur to sharp) for headings and blocks; figures open with a scroll-driven aperture (CSS only); on wide screens the three plates slide past the lens in a horizontal gallery (CSS sticky frame with a precomputed scroll height; a small script, loaded only near the section, maps scroll to a transform — no layout shift, no animation library); screens tilt toward the pointer while their registration marks stay.
+- **Fallbacks.** SVG stills in hero and finale when WebGL is missing, software-only, Save-Data is on, the context is lost, or JavaScript is off. Reduced motion: no time animation, no gliding between poses (nearest section's frame), no gallery, no reveals. The bench renders only while visible, at most 30 fps, with adaptive resolution; about 5 ms per frame at 1440×900 on Intel UHD integrated graphics.
 
 ## Release checks for UI changes
 Contrast (WCAG AA), keyboard focus and Escape, reduced motion, three widths (390 / 768 / 1440 px; `npm run check:browser`), page weight, then `npm run check:source`, `npm test`, `npm run build && npm run check:dist`. Publishing runs only through the manual `deploy.yml` workflow with the reviewed `main` SHA and the owner's approval.

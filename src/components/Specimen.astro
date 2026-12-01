@@ -1,0 +1,304 @@
+---
+// The signature object: a glass plasmid (a closed, double-stranded DNA loop) on a dark optical bench.
+// One ray-marched fragment shader draws it live: no 3D library, no textures, no network requests.
+// variant="bench": one fixed canvas behind the whole homepage; sections choreograph its pose on scroll.
+// variant="still": an SVG stand-in placed in the hero and the finale, shown only when the live bench
+// cannot run (no WebGL, software rendering, Save-Data, lost context) or JavaScript is off.
+interface Props { variant: 'bench' | 'still'; id?: string; }
+const { variant, id = 'a' } = Astro.props;
+---
+{variant === 'still' ? (
+  <div class="specimen-still" aria-hidden="true">
+    <svg viewBox="0 0 800 600" focusable="false">
+    <defs>
+      <radialGradient id={`sg-pool-${id}`} cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#a3a9ff" stop-opacity="0.22" />
+        <stop offset="1" stop-color="#a3a9ff" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id={`sg-glass-${id}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f4f1ea" stop-opacity="0.9" />
+        <stop offset="0.45" stop-color="#a3a9ff" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#ffd2b0" stop-opacity="0.7" />
+      </linearGradient>
+    </defs>
+    <ellipse class="still-pool" cx="400" cy="470" rx="260" ry="46" fill={`url(#sg-pool-${id})`} />
+    <g class="still-ring" fill="none" stroke={`url(#sg-glass-${id})`}>
+      <ellipse cx="400" cy="300" rx="230" ry="96" stroke-width="10" />
+      <ellipse cx="400" cy="300" rx="230" ry="96" stroke-width="2" stroke-dasharray="3 11" transform="translate(0 -14)" />
+      <ellipse cx="400" cy="300" rx="230" ry="96" stroke-width="10" transform="translate(0 -26)" opacity="0.55" />
+    </g>
+  </svg>
+  </div>
+) : (
+  <div class="specimen-bench" data-specimen="bench" aria-hidden="true"><canvas></canvas></div>
+)}
+
+<script>
+  const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  // Units: object space, ring radius 1. Light is computed in linear space and tone-mapped at the end.
+  const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uPointer; uniform vec2 uCenter;
+uniform float uScale; uniform float uTilt; uniform float uRoll; uniform float uFloor; uniform float uExpose; uniform vec3 uTint;
+#define R 1.0
+#define SR 0.125
+#define TH 0.033
+#define TURNS 9.0
+#define RUNGS 117.0
+#define GROOVE 2.3
+#define BOUND 0.18
+#define FLOOR -1.1
+mat3 M; float twist;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+vec2 strand(float ph){return SR*vec2(cos(ph),sin(ph));}
+float sdf(vec3 p){
+  float rr=length(p.xz);
+  vec2 q=vec2(rr-R,p.y);
+  float b=length(q)-BOUND;
+  if(b>.05)return b;
+  float a=atan(p.z,p.x), ph=a*TURNS+twist;
+  float d=min(length(q-strand(ph))-TH,length(q-strand(ph+GROOVE))-TH);
+  float c=6.2831853/RUNGS, a0=floor(a/c+.5)*c, ph0=a0*TURNS+twist;
+  vec2 A=strand(ph0), B=strand(ph0+GROOVE), pa=q-A, ba=B-A;
+  vec2 v=pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.);
+  float dr=length(vec3(v,(a-a0)*rr))-TH*.34;
+  return smin(d,dr,.02);
+}
+float map(vec3 p){return sdf(M*p);}
+vec3 normal(vec3 p){vec2 e=vec2(.0012,-.0012);
+  return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+bool sphere(vec3 ro,vec3 rd,float r,out float t0,out float t1){
+  float b=dot(ro,rd),c=dot(ro,ro)-r*r,h=b*b-c; if(h<0.)return false; h=sqrt(h); t0=max(-b-h,0.); t1=-b+h; return t1>0.;}
+float glow;
+float march(vec3 ro,vec3 rd){
+  float t0,t1; if(!sphere(ro,rd,1.3,t0,t1))return -1.;
+  float t=t0;
+  for(int i=0;i<80;i++){float d=map(ro+rd*t); glow=min(glow,d); if(d<.001)return t; t+=d*.58; if(t>t1)break;}
+  return -1.;}
+float halo(vec3 ro,vec3 rd){
+  float t0,t1; if(!sphere(ro,rd,1.6,t0,t1))return 9.;
+  float t=t0,m=9.;
+  for(int i=0;i<24;i++){vec3 p=M*(ro+rd*t); float d=length(vec2(length(p.xz)-R,p.y))-SR; m=min(m,d); t+=max(d,.03); if(t>t1)break;}
+  return m;}
+vec3 env(vec3 d){
+  vec3 L=normalize(vec3(-.55+uPointer.x*.7,.85,.62-uPointer.y*.25));
+  float k=max(dot(d,L),0.);
+  vec3 c=vec3(.0015,.0015,.002);
+  c+=vec3(1.,.93,.84)*(pow(k,90.)*14.+pow(k,10.)*.1+pow(k,2.5)*.035);
+  c+=vec3(.62,.68,1.)*smoothstep(.045,0.,abs(d.x-.72))*smoothstep(-.2,.9,d.y)*1.1;
+  c+=vec3(1.,.62,.42)*smoothstep(.05,0.,abs(d.x+.8))*smoothstep(.1,.9,d.y)*smoothstep(-.4,.4,d.z)*.55;
+  c+=uTint*pow(max(-d.z,0.),6.)*.08;
+  c+=vec3(.9,.9,1.)*smoothstep(.03,0.,abs(d.y+.04))*smoothstep(.3,1.,-d.z)*.12;
+  return c;}
+vec3 film(float x){return .5+.5*cos(6.2831853*(vec3(0.,.33,.67)+x*1.55+.08));}
+vec3 glass(vec3 p,vec3 rd){
+  vec3 n=normal(p);
+  float cv=clamp(dot(n,-rd),0.,1.);
+  float F=.04+.96*pow(1.-cv,5.);
+  float thick=clamp(-map(p-n*.08)/.08,0.,1.);
+  vec3 refr=env(refract(rd,n,.68));
+  vec3 refl=env(reflect(rd,n));
+  vec3 iri=mix(vec3(1.),film(cv)*1.6,.75);
+  vec3 col=refr*mix(vec3(1.),uTint*.5,thick)*(1.-F)*.55+refl*F*iri*1.4;
+  col+=film(cv+.25)*pow(1.-cv,2.5)*.14+uTint*.02;
+  return col;}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-uCenter*uRes)/uRes.y/uScale;
+  float tilt=uTilt+uPointer.y*.11;
+  float roll=uRoll+uPointer.x*.09;
+  float spin=uTime*.05;
+  mat3 rx=mat3(1.,0.,0.,0.,cos(tilt),sin(tilt),0.,-sin(tilt),cos(tilt));
+  mat3 rz=mat3(cos(roll),sin(roll),0.,-sin(roll),cos(roll),0.,0.,0.,1.);
+  mat3 ry=mat3(cos(spin),0.,-sin(spin),0.,1.,0.,sin(spin),0.,cos(spin));
+  M=ry*rx*rz;
+  twist=uTime*.32;
+  vec3 ro=vec3(0.,.75,8.);
+  vec3 rd=normalize(vec3(uv,-3.3)); rd.yz=rot(-.09)*rd.yz;
+  vec3 col=vec3(0.);
+  glow=9.;
+  float t=march(ro,rd);
+  float tf=rd.y<0.&&uFloor>.01?(FLOOR-ro.y)/rd.y:1e9;
+  float aura=exp(-max(glow,0.)*70.)*.06;
+  if(t>0.&&t<tf){vec3 p=ro+rd*t; col=glass(p,rd)*mix(1.,.22,smoothstep(.9,-1.1,p.z)); aura=0.;}
+  else if(tf<1e8){
+    vec3 fp=ro+rd*tf;
+    float fade=exp(-dot(fp.xz,fp.xz)*.18);
+    float m=max(halo(fp,vec3(0.,1.,0.)),0.);
+    col+=mix(uTint,vec3(1.,.86,.7),.45)*exp(-m*8.)*.008*fade*uFloor;
+  }
+  col+=mix(uTint,vec3(1.,.9,.8),.3)*aura;
+  col*=uExpose*uExpose*(3.-2.*uExpose);
+  col=aces(col*1.15);
+  col=pow(col,vec3(1./2.2));
+  col+=(hash(gl_FragCoord.xy+fract(uTime))-.5)/255.;
+  float a=clamp(max(col.r,max(col.g,col.b)),0.,1.);
+  gl_FragColor=vec4(col,a);
+}`;
+
+  // One fixed canvas behind the whole page. Each section with [data-bench] states where the specimen
+  // sits while that section is in view (CSS custom properties --b-*, so breakpoints can differ);
+  // scrolling interpolates between neighbouring sections. Opening and finale keep their approved poses.
+  const KEYS = ['cx', 'cy', 'scale', 'tilt', 'roll', 'floor', 'expose'] as const;
+  type Pose = Record<(typeof KEYS)[number], number>;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(pointer: fine)');
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const host = document.querySelector<HTMLElement>('[data-specimen="bench"]');
+  const canvas = host?.querySelector('canvas');
+  const root = document.documentElement;
+  const fail = () => root.classList.add('no-bench');
+
+  const gl = !saveData && canvas ? canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }) as WebGLRenderingContext | null : null;
+  if (!host || !canvas || !gl) fail();
+  else {
+    // Compile after the page has loaded and the main thread is idle; with KHR_parallel_shader_compile the
+    // driver compiles off the main thread and we poll for completion instead of blocking on it.
+    const boot = () => {
+      const parallel = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+      const compile = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram()!;
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog);
+      const poll = () => {
+        if (parallel && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) { requestAnimationFrame(poll); return; }
+        setup(prog);
+      };
+      poll();
+    };
+    const setup = (prog: WebGLProgram) => {
+    try {
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link');
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const u: Record<string, WebGLUniformLocation | null> = {};
+      for (const name of ['uRes', 'uTime', 'uPointer', 'uCenter', 'uScale', 'uTilt', 'uRoll', 'uFloor', 'uExpose', 'uTint']) u[name] = gl.getUniformLocation(prog, name);
+      gl.uniform3f(u.uTint, 0.56, 0.6, 1.0);
+
+      let quality = matchMedia('(max-width: 720px)').matches ? 0.62 : 0.8;
+      let stops: { y: number; pose: Pose }[] = [];
+      const start = performance.now();
+      let px = 0, py = 0, tx = 0, ty = 0, frame = 0, lastFrame = 0, lastDraw = 0, slow = 0, draws = 0, dirty = true;
+      const probe = new Uint8Array(4);
+
+      const size = () => {
+        const scale = Math.min(devicePixelRatio || 1, 1.5) * quality;
+        const w = Math.max(1, Math.round(innerWidth * scale)), h = Math.max(1, Math.round(innerHeight * scale));
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+      };
+      // A section's pose applies when its top reaches the top of the viewport (the hero at scroll 0,
+      // the finale when it fills the screen). Between two stops the pose eases from one to the next.
+      const measure = () => {
+        stops = [...document.querySelectorAll<HTMLElement>('[data-bench]')].map((el) => {
+          const style = getComputedStyle(el);
+          const pose = Object.fromEntries(KEYS.map((k) => [k, parseFloat(style.getPropertyValue(`--b-${k}`)) || 0])) as Pose;
+          const top = el.getBoundingClientRect().top + scrollY;
+          return { y: Math.max(0, top + (parseFloat(style.getPropertyValue('--b-at')) || 0) * innerHeight), pose };
+        }).sort((a, b) => a.y - b.y);
+        dirty = true;
+      };
+      const ease = (t: number) => t * t * (3 - 2 * t);
+      const poseAt = (y: number): Pose => {
+        if (!stops.length) return { cx: 0.5, cy: 0.5, scale: 0.8, tilt: 0.6, roll: 0, floor: 0, expose: 1 };
+        if (y <= stops[0].y) return stops[0].pose;
+        // Reduced motion: no gliding between poses, only the nearest section's still frame.
+        if (reduce.matches) return stops.reduce((best, stop) => (Math.abs(stop.y - y) < Math.abs(best.y - y) ? stop : best)).pose;
+        for (let i = 0; i < stops.length - 1; i++) {
+          const a = stops[i], b = stops[i + 1];
+          if (y < b.y) {
+            const t = ease((y - a.y) / Math.max(1, b.y - a.y));
+            return Object.fromEntries(KEYS.map((k) => [k, a.pose[k] + (b.pose[k] - a.pose[k]) * t])) as Pose;
+          }
+        }
+        return stops[stops.length - 1].pose;
+      };
+
+      const draw = (now: number) => {
+        const still = reduce.matches;
+        const pose = poseAt(scrollY);
+        // The first view develops like a print; reduced motion shows the finished frame.
+        const develop = still ? 1 : Math.min(1, (now - start) / 1900);
+        const expose = pose.expose * develop;
+        host.style.opacity = expose > 0.01 ? '1' : '0';
+        if (expose <= 0.01) return;
+        px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+        gl.uniform2f(u.uRes, canvas.width, canvas.height);
+        gl.uniform1f(u.uTime, still ? 14 : (now - start) / 1000);
+        gl.uniform2f(u.uPointer, px, py);
+        gl.uniform2f(u.uCenter, pose.cx, pose.cy);
+        gl.uniform1f(u.uScale, pose.scale);
+        gl.uniform1f(u.uTilt, pose.tilt);
+        gl.uniform1f(u.uRoll, pose.roll);
+        gl.uniform1f(u.uFloor, pose.floor);
+        gl.uniform1f(u.uExpose, Math.min(1, expose));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+
+      const loop = (now: number) => {
+        frame = 0;
+        if (document.hidden) return;
+        const dt = lastFrame ? now - lastFrame : 16;
+        lastFrame = now;
+        if (now - lastDraw >= 31 || (reduce.matches && dirty)) {
+          lastDraw = now;
+          // Adaptive resolution: one synchronously timed frame, then long (not throttled) frames lower it.
+          if (dt > 40 && dt < 250) slow++; else slow = Math.max(0, slow - 1);
+          if (slow > 20 && quality > 0.38) { quality *= 0.82; slow = 0; size(); }
+          if (++draws === 3) {
+            const t0 = performance.now();
+            draw(now);
+            gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, probe);
+            const ms = performance.now() - t0;
+            if (ms > 12) { quality = Math.max(0.38, quality * Math.sqrt(10 / ms)); size(); }
+          }
+          draw(now);
+          dirty = false;
+          if (!host.classList.contains('is-live')) host.classList.add('is-live');
+        }
+        if (!reduce.matches) frame = requestAnimationFrame(loop);
+      };
+      const kick = () => { dirty = true; if (!frame) { lastFrame = 0; frame = requestAnimationFrame(loop); } };
+
+      size();
+      measure();
+      addEventListener('load', () => { measure(); kick(); }, { once: true });
+      document.fonts?.ready.then(() => { measure(); kick(); });
+      if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
+      let rt = 0;
+      addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { size(); measure(); kick(); }, 120); });
+      addEventListener('scroll', () => { if (reduce.matches) kick(); }, { passive: true });
+      addEventListener('pointermove', (event) => {
+        if (!fine.matches || reduce.matches) return;
+        tx = (event.clientX / innerWidth) * 2 - 1;
+        ty = (event.clientY / innerHeight) * 2 - 1;
+      }, { passive: true });
+      document.addEventListener('visibilitychange', kick);
+      reduce.addEventListener('change', kick);
+      canvas.addEventListener('webglcontextlost', () => { host.classList.remove('is-live'); fail(); });
+      if (import.meta.env.DEV) Object.assign(window, { __bench: { poseAt, measure, get quality() { return quality; } } });
+      kick();
+    } catch { fail(); }
+    };
+    const later = () => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 700 }) : setTimeout(boot, 50));
+    if (document.readyState === 'complete') later();
+    else addEventListener('load', later, { once: true });
+  }
+</script>
+
+<style>
+  .specimen-bench { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity 0.6s var(--ease); }
+  .specimen-bench canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .specimen-bench.is-live canvas { opacity: 1; }
+  :global(html.no-bench) .specimen-bench { display: none; }
+  /* The still stands in, inside the hero and the finale only, when the live bench cannot run. */
+  .specimen-still { position: absolute; inset: 0; pointer-events: none; z-index: -1; container-type: size; display: none; }
+  :global(html:not(.js)) .specimen-still, :global(html.no-bench) .specimen-still { display: block; }
+  .specimen-still svg { position: absolute; left: calc(var(--b-cx) * 100%); top: calc((1 - var(--b-cy)) * 100%); width: calc(var(--b-scale) * 150cqh); max-width: none; height: auto; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
+</style>
