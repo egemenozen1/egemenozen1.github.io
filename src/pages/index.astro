@@ -103,6 +103,7 @@ const rules = [
         {cards.map(({ p }, i) => <li><a href={`/projects/${p.id}/`}><span>Plate 0{i + 1}</span><b>{p.data.title}</b><em>{p.data.category.split(' / ')[0]} · {p.data.year.split(' ')[0]}</em></a></li>)}
       </ol>
     </div>
+    <div class="work-scroller" data-work-scroller>
     <div class="work-pin" data-work-pin>
       <div class="work-rail wrap" aria-hidden="true"><span data-plate-count>Plate 01 / 03</span><i><b data-plate-bar></b></i><span>Scroll</span></div>
       <div class="stack" data-track>
@@ -147,6 +148,7 @@ const rules = [
           );
         })}
       </div>
+    </div>
     </div>
   </section>
 
@@ -289,7 +291,8 @@ const rules = [
 <script>
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
-  // The plate gallery (GSAP) loads only on wide screens with motion allowed, when the work section approaches.
+  // The plate gallery script loads only on wide screens with motion allowed, when the work section approaches.
+  // Its layout is CSS (sticky frame, precomputed height), so loading it never shifts the page.
   if ('IntersectionObserver' in window) {
     const work = document.getElementById('work');
     const wide = matchMedia('(min-width: 1001px)');
@@ -299,7 +302,7 @@ const rules = [
       loaded = true;
       near.disconnect();
       void import('../scripts/home-motion').then(({ animateGallery }) => animateGallery(work))
-        .catch(() => { /* The vertical stack still works if the optional chunk fails. */ });
+        .catch(() => work.classList.add('no-gallery'));
     }, { rootMargin: '600px 0px' });
     const watch = () => { near.disconnect(); if (!loaded && work && motion.matches && wide.matches) near.observe(work); };
     motion.addEventListener('change', watch);

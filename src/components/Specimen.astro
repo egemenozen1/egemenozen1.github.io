@@ -154,17 +154,23 @@ void main(){
   const gl = !saveData && canvas ? canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }) as WebGLRenderingContext | null : null;
   if (!host || !canvas || !gl) fail();
   else {
-    try {
-      const shader = (type: number, src: string) => {
-        const s = gl.createShader(type)!;
-        gl.shaderSource(s, src); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
-        return s;
-      };
+    // Compile after the page has loaded and the main thread is idle; with KHR_parallel_shader_compile the
+    // driver compiles off the main thread and we poll for completion instead of blocking on it.
+    const boot = () => {
+      const parallel = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+      const compile = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
       const prog = gl.createProgram()!;
-      gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
-      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
       gl.linkProgram(prog);
+      const poll = () => {
+        if (parallel && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) { requestAnimationFrame(poll); return; }
+        setup(prog);
+      };
+      poll();
+    };
+    const setup = (prog: WebGLProgram) => {
+    try {
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link');
       gl.useProgram(prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -279,6 +285,10 @@ void main(){
       if (import.meta.env.DEV) Object.assign(window, { __bench: { poseAt, measure, get quality() { return quality; } } });
       kick();
     } catch { fail(); }
+    };
+    const later = () => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 700 }) : setTimeout(boot, 50));
+    if (document.readyState === 'complete') later();
+    else addEventListener('load', later, { once: true });
   }
 </script>
 

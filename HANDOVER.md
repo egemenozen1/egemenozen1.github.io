@@ -2,7 +2,7 @@
 
 Current technical state. Update it when a work session ends. Commands: README. Design: [docs/DESIGN.md](docs/DESIGN.md).
 
-Updated 2026-11-30 (published `main` `016865c`, PR #19).
+Updated 2026-12-01 (published `main` `016865c`, PR #19; redesign branch under review).
 
 ## State
 | Area | State |
@@ -14,11 +14,12 @@ Updated 2026-11-30 (published `main` `016865c`, PR #19).
 | Tests (2026-11-30, PR #19) | `npm test` 3/3, `check:source` 0 failures, `build` 15 pages, `check:dist` 0 failures, `check:browser` passed locally and live (70 viewport checks), `npm audit --omit=dev` 0 vulnerabilities, PR `check` job green |
 
 ## Open work
-- Design branch `design/signature-experience` (worktree `signature-experience`, local only, not pushed): full redesign on the owner-approved optical-bench direction — one continuous glass-plasmid WebGL scene behind the homepage, Instrument Serif + Geist + Geist Mono (Bricolage removed), one dark palette with a printed-sheet lab, SVG story figures, pinned horizontal plate gallery, instruments list (the toolkit marquee and its browser checks were replaced by checks for the new list and the deferred gallery). Concept: `docs/DESIGN.md`. All checks green. Waiting for the owner's final visual approval; merge, push and deploy only after it. Screenshots: vault `80_Ekler/Portfolyo/2026-12-01 Signature Experience/`.
+- Design branch `design/signature-experience` (worktree `signature-experience`, pushed for review, not merged, not deployed): full redesign on the owner-approved optical-bench direction — one continuous glass-plasmid WebGL scene behind the homepage (shader compiled at idle, parallel compile where available; SVG stills without WebGL, on software rendering or Save-Data), Instrument Serif + Geist + Geist Mono (Bricolage and GSAP removed), one dark palette with a printed-sheet lab, SVG story figures, CSS-sticky horizontal plate gallery, instruments list (the toolkit marquee checks were replaced by checks for the new list and the deferred gallery). Concept: `docs/DESIGN.md`.
+  - Final checks 2026-12-01: `npm audit --omit=dev` 0 vulnerabilities; no secrets, source maps, `.env` or dev hooks in `dist`; CSP meta present. Local preview, headless Edge: desktop LCP ~0.55 s, CLS 0, TBT ~225 ms; slow 4G + 4x CPU throttle LCP ~2.7 s, CLS 0, TBT ~1.1 s (shader compile). Initial transfer ~138 KB.
+  - Not tested: Safari/WebKit and physical phones. Merge and the `deploy.yml` run need the owner's approval with the reviewed `main` SHA.
 - GitHub profile, owner actions: set bio and location, and pin the featured repositories (the CLI token has no `user` scope and GitHub has no API for pins). Confirm which LinkedIn address is correct: this site uses `/in/egemen-ozen`, the GitHub profile website field uses a different spelling.
 - CI on the latest commit of `ai-session-doctor` and `ai-config-inspector` shows as failed (cancelled macOS jobs; one Windows browser-check file lock). The release preparation commits passed; a re-run was not started.
 - The skills strip ("For teams hiring") and the tools list stay as they are until the owner updates skill levels (F3).
-- Story canvas animation still draws six specialist nodes (visual abstraction, no text claim).
 - Branch and worktree cleanup proposal: the owner's audit records (CH-28); nothing is deleted without approval.
 
 ## Next step
