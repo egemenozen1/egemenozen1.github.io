@@ -1,186 +1,100 @@
 ---
-// One set of points, three shapes:
-//   0 · a DNA double helix (the lab)
-//   1 · the two strands become the two forecast lines of the TFT experiment (real data)
-//   2 · the points regroup into the EGO AI Studio office: owner → director → specialists → gate
-// Scroll position (from the story steps) decides the blend.
+// Fig. 02a–c: one glass instrument panel beside the story, one figure per chapter, drawn from facts on the page.
+//   a · senior design: ten compounds docked against two transporter structures (scores withheld on purpose)
+//   b · the TFT experiment: mean absolute error by horizon against persistence (committed data)
+//   c · EGO AI Studio: owner → director → nine specialists, with a human gate on irreversible actions
+// The text beside it carries the same facts, so the panel is presentation only (aria-hidden).
 import { forecast } from '../data/forecast';
-const tft = forecast.data.map((row) => row.tft);
-const per = forecast.data.map((row) => row.per);
+
+const W = 480, H = 280;
+// b · forecast lines
+const rows = forecast.data;
+const values = rows.flatMap((r) => [r.tft, r.per]);
+const lo = Math.min(...values), hi = Math.max(...values);
+const X0 = 46, X1 = 456, Y0 = 236, Y1 = 34;
+const x = (h: number) => X0 + ((h - 1) / (rows.length - 1)) * (X1 - X0);
+const y = (v: number) => Y0 - ((v - lo) / (hi - lo)) * (Y0 - Y1);
+const line = (key: 'tft' | 'per') => rows.map((r, i) => `${i ? 'L' : 'M'}${x(r.h).toFixed(1)} ${y(r[key]).toFixed(1)}`).join(' ');
+const step = (X1 - X0) / (rows.length - 1);
+const wins = rows.filter((r) => r.per < r.tft);
+// c · office
+const specialists = ['Assistant', 'Research', 'Engineering', 'Data', 'Product', 'Finance', 'Strategy', 'Career', 'QA'];
+const sx = (i: number) => 40 + i * 50;
+// ruler: 2017 → 2026
+const R0 = 20, R1 = 460;
+const yr = (v: number) => R0 + ((v - 2017) / 9.9) * (R1 - R0);
+const segments = [[2017, 2023, 'BSc · Istanbul'], [2023, 2024.2, 'MSc · Berlin'], [2026, 2026.9, 'AI systems']] as const;
+const captions = [
+  ['Fig. 02a — Senior design', 'Ten compounds docked against two transporter structures. The scores stay out: a computational score is not a clinical result.'],
+  ['Fig. 02b — TFT vs persistence', `Mean absolute error by forecast horizon. 7.8% lower on average — and ${forecast.persistenceResult.toLowerCase()}.`],
+  ['Fig. 02c — A governed office', 'One Director, nine specialists who never call each other, and a human gate on send · publish · buy · push.'],
+];
 ---
-<div class="story-visual" aria-hidden="true">
-  <canvas data-story data-series={JSON.stringify({ tft, per })}></canvas>
-  <p class="story-caption"><span data-cap>Fig. 02a — DNA · two strands, paired</span><b data-capr>01 / 03</b></p>
+<div class="story-visual" aria-hidden="true" data-story-visual data-active="0" data-captions={JSON.stringify(captions)}>
+  <div class="fig-panel">
+    <p class="fig-panel-head"><span data-cap>{captions[0][0]}</span><b data-capr>01 / 03</b></p>
+    <div class="fig-stage">
+      <svg class="sfig" data-fig="0" viewBox={`0 0 ${W} ${H}`} focusable="false">
+        <text class="lbl" x="40" y="30">compound</text>
+        {Array.from({ length: 10 }, (_, c) => <text class="lbl" x={70 + c * 38 + 13} y="52" text-anchor="middle">{String(c + 1).padStart(2, '0')}</text>)}
+        {[0, 1].map((r) => (
+          <g>
+            <text class="lbl" x="40" y={98 + r * 74} text-anchor="end">S{r + 1}</text>
+            {Array.from({ length: 10 }, (_, c) => <rect class="cell" x={70 + c * 38} y={70 + r * 74} width="26" height="44" rx="3" style={`--k:${c + r * 10}`} />)}
+          </g>
+        ))}
+        <path class="hatch" d="M70 210 H448" />
+        <text class="lbl" x="70" y="236">2 structures × 10 compounds = 20 docking runs</text>
+        <text class="lbl acc" x="448" y="258" text-anchor="end">scores withheld</text>
+      </svg>
+      <svg class="sfig" data-fig="1" viewBox={`0 0 ${W} ${H}`} focusable="false">
+        {wins.map((r) => <rect class="win" x={x(r.h) - step / 2} y={Y1} width={step} height={Y0 - Y1} />)}
+        {[0, 0.5, 1].map((t) => <line class="grid" x1={X0} x2={X1} y1={Y1 + t * (Y0 - Y1)} y2={Y1 + t * (Y0 - Y1)} />)}
+        <path class="l-per" d={line('per')} />
+        <path class="l-tft" d={line('tft')} />
+        {[1, 6, 12, 18, 24].map((h) => <text class="lbl" x={x(h)} y={Y0 + 22} text-anchor="middle">{h}h</text>)}
+        <text class="lbl" x={X0} y="20">MAE · mg/m³</text>
+        <text class="lbl" x={X1} y="20" text-anchor="end"><tspan class="fg">— TFT</tspan>  <tspan class="acc">- - persistence</tspan></text>
+      </svg>
+      <svg class="sfig" data-fig="2" viewBox={`0 0 ${W} ${H}`} focusable="false">
+        {specialists.map((_, i) => <path class="edge" d={`M240 98 C240 130 ${sx(i)} 130 ${sx(i)} 168`} />)}
+        <path class="edge" d="M240 34 V70" />
+        <path class="edge gate-line" d="M240 98 C380 110 410 200 410 238" />
+        <path class="edge gate-line" d="M240 34 C470 40 470 200 444 238" />
+        <g class="node owner"><rect x="196" y="12" width="88" height="24" rx="12" /><text x="240" y="28" text-anchor="middle">owner</text></g>
+        <g class="node"><rect x="190" y="74" width="100" height="24" rx="12" /><text x="240" y="90" text-anchor="middle">director</text></g>
+        {specialists.map((s, i) => <g class="spec" style={`--k:${i}`}><circle cx={sx(i)} cy="174" r="6" /><text class="lbl" x={sx(i)} y="198" text-anchor="middle">{s}</text></g>)}
+        <g class="node gate"><rect x="336" y="234" width="128" height="24" rx="4" /><text x="400" y="250" text-anchor="middle">human gate</text></g>
+        <text class="lbl" x="40" y="252">send · publish · buy · push →</text>
+      </svg>
+    </div>
+    <p class="fig-panel-note" data-note>{captions[0][1]}</p>
+    <svg class="ruler" viewBox={`0 0 ${W} 44`} focusable="false">
+      <line class="axis" x1={R0} x2={R1} y1="14" y2="14" />
+      {Array.from({ length: 10 }, (_, i) => <g><line class="tick" x1={yr(2017 + i)} x2={yr(2017 + i)} y1="10" y2="18" /><text class="lbl" x={yr(2017 + i)} y="38" text-anchor="middle">{String(17 + i)}</text></g>)}
+      {segments.map(([a, b], i) => <line class="seg" data-seg={i} x1={yr(a)} x2={yr(b)} y1="14" y2="14" />)}
+    </svg>
+  </div>
 </div>
 
 <script>
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-story]');
-  const ctx = canvas?.getContext('2d');
-  const steps = document.querySelector('[data-steps]');
-  if (canvas && ctx && steps && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
-    const { tft, per } = JSON.parse(canvas.dataset.series || '{}') as { tft: number[]; per: number[] };
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const PAIRS = 56, N = PAIRS * 2;
-    const hubs = [
-      { id: 'owner', label: 'owner', x: 0.5, y: 0.1 },
-      { id: 'director', label: 'director', x: 0.5, y: 0.32 },
-      { id: 'research', label: 'research', x: 0.14, y: 0.6 },
-      { id: 'engineer', label: 'engineer', x: 0.32, y: 0.66 },
-      { id: 'ux', label: 'product & ux', x: 0.5, y: 0.7 },
-      { id: 'qa', label: 'qa & security', x: 0.68, y: 0.66 },
-      { id: 'data', label: 'data', x: 0.86, y: 0.6 },
-      { id: 'career', label: 'career', x: 0.1, y: 0.86 },
-      { id: 'gate', label: 'human gate', x: 0.72, y: 0.9 },
-    ];
-    let W = 0, H = 0, t = 0, progress = 0, shown = 0, last = 0;
-    let visible = false, measure = true, dirty = true, frame = 0;
-    const cap = document.querySelector('[data-cap]'), capr = document.querySelector('[data-capr]');
-    const captions = ['Fig. 02a — DNA · two strands, paired', 'Fig. 02b — Two strands → two forecasts: TFT vs persistence', 'Fig. 02c — Points → people and agents: a governed office'];
-    const root = document.documentElement;
-    let theme: string | undefined;
-    let paletteUntil = 0;
-    let palette = { fg: '', acc: '', sub: '' };
-    const colors = (now: number) => {
-      if (!palette.fg || theme !== root.dataset.theme) {
-        theme = root.dataset.theme;
-        paletteUntil = now + 650;
-      }
-      if (paletteUntil) {
-        const style = getComputedStyle(root);
-        palette = { fg: style.getPropertyValue('--fg').trim(), acc: style.getPropertyValue('--acc').trim(), sub: style.getPropertyValue('--sub').trim() };
-        if (now >= paletteUntil) paletteUntil = 0;
-      }
-      return palette;
+  // Whichever chapter crosses the middle of the viewport selects its figure.
+  const visual = document.querySelector<HTMLElement>('[data-story-visual]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (visual && 'IntersectionObserver' in window) {
+    const captions = JSON.parse(visual.dataset.captions || '[]') as [string, string][];
+    const cap = visual.querySelector('[data-cap]'), capr = visual.querySelector('[data-capr]'), note = visual.querySelector('[data-note]');
+    const select = (i: number) => {
+      if (visual.dataset.active === String(i)) return;
+      visual.dataset.active = String(i);
+      visual.dataset.instant = String(reduce.matches);
+      if (cap) cap.textContent = captions[i][0];
+      if (note) note.textContent = captions[i][1];
+      if (capr) capr.textContent = `0${i + 1} / 03`;
     };
-
-    // Interpolate a 24-point series to PAIRS points.
-    const sample = (a: number[], k: number) => { const f = (k / (PAIRS - 1)) * (a.length - 1), i = Math.floor(f), r = f - i; return a[i] + ((a[Math.min(a.length - 1, i + 1)] - a[i]) * r); };
-
-    const helix = (i: number) => {
-      const k = i >> 1, s = i & 1;
-      const ang = k * 0.34 + t * 0.55 + s * Math.PI;
-      const R = Math.min(W * 0.2, 150);
-      return { x: W / 2 + Math.cos(ang) * R, y: H * 0.06 + (k / (PAIRS - 1)) * H * 0.88, z: Math.sin(ang) };
-    };
-    const chart = (i: number) => {
-      const k = i >> 1, s = i & 1, v = s ? sample(per, k) : sample(tft, k);
-      const x = W * 0.08 + (k / (PAIRS - 1)) * W * 0.84;
-      const y = H * 0.85 - ((v - 0.45) / 1.05) * H * 0.7;
-      return { x, y, z: s ? -0.2 : 0.4 };
-    };
-    const office = (i: number) => {
-      const h = hubs[i % hubs.length], n = Math.floor(i / hubs.length), ring = 9 + (n % 3) * 7, a = n * 2.4 + t * 0.35 * (n % 2 ? 1 : -1);
-      return { x: h.x * W + Math.cos(a) * ring, y: h.y * H + Math.sin(a) * ring * 0.8, z: n === 0 ? 1 : 0 };
-    };
-
-    const resize = () => {
-      const r = canvas.getBoundingClientRect(); W = r.width; H = r.height;
-      const dpr = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.2e6 / Math.max(1, W * H)));
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const smooth = (x: number) => x * x * (3 - 2 * x);
-    const weights = (p: number) => {
-      // p in [0, 2]: 0 helix, 1 chart, 2 office
-      const a = smooth(Math.min(1, Math.max(0, p))), b = smooth(Math.min(1, Math.max(0, p - 1)));
-      return [1 - a, a * (1 - b), b];
-    };
-
-    const draw = (now: number) => {
-      const { fg, acc, sub } = colors(now);
-      const [w0, w1, w2] = weights(shown);
-      const l0 = w0 ** 3, l1 = w1 ** 4, l2 = w2 ** 3; // connecting lines fade fast mid-morph so the shapes stay legible
-      ctx.clearRect(0, 0, W, H);
-      const pts = Array.from({ length: N }, (_, i) => {
-        const h = w0 ? helix(i) : zero, c = w1 ? chart(i) : zero, o = w2 ? office(i) : zero;
-        return { x: h.x * w0 + c.x * w1 + o.x * w2, y: h.y * w0 + c.y * w1 + o.y * w2, z: h.z * w0 + c.z * w1 + o.z * w2, s: i & 1 };
-      });
-      // helix rungs
-      if (l0 > 0.02) {
-        ctx.globalAlpha = 0.35 * l0; ctx.strokeStyle = fg; ctx.lineWidth = 1.2; ctx.beginPath();
-        for (let k = 0; k < PAIRS; k++) { const a = pts[k * 2], b = pts[k * 2 + 1]; ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
-        ctx.stroke();
-      }
-      // chart lines + axis
-      if (l1 > 0.02) {
-        for (const s of [0, 1]) {
-          ctx.globalAlpha = l1; ctx.strokeStyle = s ? acc : fg; ctx.lineWidth = s ? 2 : 2.6; ctx.setLineDash(s ? [6, 6] : []); ctx.beginPath();
-          for (let k = 0; k < PAIRS; k++) { const p = pts[k * 2 + s]; k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
-          ctx.stroke();
-        }
-        ctx.setLineDash([]); ctx.globalAlpha = 0.5 * l1; ctx.strokeStyle = sub; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(W * 0.08, H * 0.88); ctx.lineTo(W * 0.92, H * 0.88); ctx.stroke();
-        ctx.globalAlpha = l1; ctx.fillStyle = sub; ctx.font = '12px "Geist Mono Variable", monospace';
-        ctx.fillText('1h', W * 0.08, H * 0.93); ctx.textAlign = 'right'; ctx.fillText('24h ahead', W * 0.92, H * 0.93); ctx.textAlign = 'left';
-        ctx.fillStyle = fg; ctx.fillText('— TFT', W * 0.08, H * 0.08); ctx.fillStyle = acc; ctx.fillText('- - persistence', W * 0.08 + 64, H * 0.08);
-      }
-      // office edges + labels
-      if (l2 > 0.02) {
-        const P = (id: string) => { const h = hubs.find((x) => x.id === id)!; return [h.x * W, h.y * H]; };
-        ctx.globalAlpha = 0.45 * l2; ctx.strokeStyle = fg; ctx.lineWidth = 1.2; ctx.beginPath();
-        const [ox, oy] = P('owner'), [dx, dy] = P('director');
-        ctx.moveTo(ox, oy); ctx.lineTo(dx, dy);
-        for (const id of ['research', 'engineer', 'ux', 'qa', 'data', 'career']) { const [x, y] = P(id); ctx.moveTo(dx, dy); ctx.lineTo(x, y); }
-        ctx.stroke();
-        const [gx, gy] = P('gate'); ctx.strokeStyle = acc; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(gx, gy); ctx.moveTo(gx, gy); ctx.lineTo(ox + 40, oy); ctx.stroke(); ctx.setLineDash([]);
-        ctx.globalAlpha = l2; ctx.font = '600 13px "Bricolage Grotesque Variable", sans-serif'; ctx.textAlign = 'center';
-        for (const h of hubs) { ctx.fillStyle = h.id === 'gate' ? acc : fg; ctx.fillText(h.label, h.x * W, h.y * H + (h.y < 0.2 ? -18 : 30)); }
-        ctx.textAlign = 'left';
-      }
-      // points
-      for (const p of pts) {
-        const r = 2.2 + Math.max(0, p.z) * 2.4 * (w0 + w2 * 0.6) + w1 * 0.6;
-        ctx.globalAlpha = 0.45 + 0.55 * ((p.z + 1) / 2) * w0 + (w1 + w2) * 0.5;
-        ctx.fillStyle = p.s ? acc : fg;
-        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      const idx = shown < 0.5 ? 0 : shown < 1.5 ? 1 : 2;
-      if (cap && cap.textContent !== captions[idx]) { cap.textContent = captions[idx]; capr!.textContent = `0${idx + 1} / 03`; }
-    };
-
-    const zero = { x: 0, y: 0, z: 0 };
-    const requestDraw = () => {
-      if (visible && !document.hidden && !frame) frame = requestAnimationFrame(loop);
-      else if (!visible || document.hidden) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        last = 0;
-      }
-    };
-    const loop = (now: number) => {
-      frame = 0;
-      if (measure) { resize(); measure = false; }
-      if (dirty) {
-        const rect = steps.getBoundingClientRect();
-        const fraction = (innerHeight / 2 - rect.top) / Math.max(1, rect.height);
-        progress = Math.min(2, Math.max(0, fraction * 3 - 0.5));
-        dirty = false;
-      }
-      if (reduce.matches) {
-        shown = Math.round(progress);
-        t = 0;
-        draw(now);
-        return;
-      }
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
-      last = now;
-      t += dt;
-      shown = Math.abs(progress - shown) < 0.001 ? progress : shown + (progress - shown) * Math.min(1, dt * 7);
-      draw(now);
-      requestDraw();
-    };
-    const updateProgress = () => { dirty = true; requestDraw(); };
-    const observer = new ResizeObserver(() => { measure = true; updateProgress(); });
-    observer.observe(canvas);
-    observer.observe(steps);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) addEventListener('scroll', updateProgress, { passive: true });
-      else removeEventListener('scroll', updateProgress);
-      updateProgress();
-    }).observe(canvas);
-    new MutationObserver(requestDraw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    document.addEventListener('visibilitychange', updateProgress);
-    reduce.addEventListener('change', () => { last = 0; updateProgress(); });
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) select(Number((entry.target as HTMLElement).dataset.step));
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('[data-step]').forEach((step) => io.observe(step));
   }
 </script>

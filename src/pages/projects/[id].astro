@@ -23,8 +23,6 @@ const evidence = isForecast
   ? [...d.evidence, { state: 'limit' as const, text: `${forecast.persistenceResult}. Single-site experiment; training was not re-run for this portfolio.` }]
   : d.evidence;
 const long = d.title.length > 34;
-const plates: Record<string, [string, string]> = { 'ego-ai-studio': ['#111113', '#f2f2f0'], ictavo: ['#0b1630', '#eaf0fa'], 'futureme-ai': ['#ffb079', '#0f0d1a'] };
-const plate = plates[project.id];
 const kind = d.tool ? 'Tool' : d.flagship ? 'Plate' : 'Experiment';
 const back = d.tool ? { href: '/#open-source', label: 'Open-source developer tools' }
   : d.flagship ? { href: '/#work', label: 'What I’ve built' } : { href: '/#lab', label: 'From the lab' };
@@ -51,7 +49,7 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
       </dl>
     </header>
 
-    <div class:list={['case-band', { 'has-plate': plate }]} style={plate ? `--c-bg:${plate[0]};--c-fg:${plate[1]}` : undefined}>
+    <div class="case-band">
     <div class="wrap">
       {project.id === 'ego-ai-studio' && <div class="case-stage"><MissionReplay /></div>}
       {isForecast && <div class="case-stage card"><HorizonExplorer /></div>}
