@@ -6,7 +6,7 @@ summary: "A held-out comparison of a PyTorch Forecasting TFT against same-origin
 year: "2026"
 role: "Independent experiment · evaluation design"
 status: "Public source"
-order: 7
+order: 8
 flagship: false
 disciplines: ["Data Analytics", "AI Engineering"]
 technologies: ["Python", "PyTorch Forecasting", "Temporal Fusion Transformer", "PyTorch Lightning", "pandas"]

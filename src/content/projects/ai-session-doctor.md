@@ -7,7 +7,7 @@ year: "2026"
 role: "Product direction, diagnostic rules and release, with AI-assisted development"
 status: "Open source (MIT) · v0.1.0 on npm"
 sourceUrl: "https://github.com/egemenozen1/ai-session-doctor"
-order: 5
+order: 6
 flagship: false
 disciplines: ["Developer Tooling", "AI Engineering", "Data Analytics"]
 technologies: ["Node.js", "JavaScript", "JSONL log parsing", "Self-contained HTML dashboard", "SVG charts", "esbuild", "node:test", "GitHub Actions", "npm"]

@@ -116,7 +116,7 @@ try {
     await send('Input.dispatchKeyEvent', { ...event, type: 'keyUp' });
   };
 
-  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/'];
+  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/genomics-study-intelligence/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/'];
   const widths = [320, 360, 390, 721, 768, 1280, 1440];
   let viewportChecks = 0;
   for (const route of routes) {

@@ -7,7 +7,7 @@ year: "2026"
 role: "Product direction, safety rules and release, with AI-assisted development"
 status: "Open source (MIT) · v0.2.0 on npm"
 sourceUrl: "https://github.com/egemenozen1/prepublic"
-order: 4
+order: 5
 flagship: false
 disciplines: ["Developer Tooling", "AI Automation"]
 technologies: ["Node.js", "JavaScript", "Git", "Gitleaks (optional)", "Self-contained HTML report", "Content Security Policy", "node:test", "GitHub Actions", "npm"]
