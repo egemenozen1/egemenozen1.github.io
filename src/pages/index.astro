@@ -43,11 +43,11 @@ const captions: Record<string, string> = {
   gsi: 'Genomics Study Intelligence — differential expression on the public pasilla study, precomputed.',
 };
 
-// The same fifteen tools as before, grouped by what they are for.
+// Fourteen tools, grouped by what they are for (Gemini removed 2026-12-07: no usage found).
 const kit = [
   ['Languages', ['Python', 'TypeScript', 'SQL', 'R']],
   ['Models & data', ['PyTorch Forecasting', 'pandas', 'SQLite']],
-  ['AI & agents', ['Claude API', 'Gemini API', 'Claude Code agents', 'n8n']],
+  ['AI & agents', ['Claude Code agents', 'Claude API (built, not live)', 'n8n (local lab)']],
   ['Product & delivery', ['FastAPI', 'React', 'Docker', 'GitHub Actions']],
 ] as const;
 const rules = [
@@ -217,7 +217,7 @@ const rules = [
   </section>
 
   <section class="section wrap instruments" id="toolkit" data-bench aria-labelledby="kit-title">
-    <h2 class="sec-title" id="kit-title" data-reveal><small class="marker"><b>§ 05</b>Instruments<i>15 tools</i></small>The toolkit, <em>calibrated.</em></h2>
+    <h2 class="sec-title" id="kit-title" data-reveal><small class="marker"><b>§ 05</b>Instruments<i>14 tools</i></small>The toolkit, <em>calibrated.</em></h2>
     <div class="kit" data-kit>
       {kit.map(([group, items], g) => (
         <div class="kit-col" data-reveal style={`--d:${g * 90}ms`}>
@@ -242,7 +242,7 @@ const rules = [
         <p class="door-label"><b>A</b>For teams hiring</p>
         <h3>An AI engineer with a scientist’s habits.</h3>
         <ul role="list">
-          <li>Applied AI &amp; automation — agent roles, quality gates, Claude &amp; Gemini integrations, n8n</li>
+          <li>Applied AI &amp; automation — agent roles and quality gates with Claude Code, a Claude API integration built but not live, n8n in a local lab</li>
           <li>Data depth — MSc Data Analytics, forecasting evaluated against honest baselines</li>
           <li>Product end to end — a live public demo and a full local product, UI to database</li>
           <li>Berlin-based · German &amp; English C1 · Turkish native</li>

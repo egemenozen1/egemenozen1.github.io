@@ -2,22 +2,22 @@
 title: "Ictavo"
 category: "Data product / market intelligence"
 thesis: "The signal behind the noise: each screen answers one question in one big sentence — what happened this week, what changed for you, why it may have happened, and what is ahead."
-summary: "A market app that replays the week hour by hour, splits changes in your holdings into price, exchange-rate and transaction effects, and tests possible causes one by one — without advice or forecasts. The public demo runs it in your browser with live public market data and a sample portfolio."
+summary: "A market app that replays the week hour by hour, splits changes in your holdings into price, exchange-rate and transaction effects, and tests possible causes one by one — without investment advice or trading. A research lab adds backtests and probabilistic forecasts that are checked against a naive benchmark and state their limits. The public demo runs it in your browser with live public market data and a sample portfolio."
 year: "2026"
 role: "Product direction, data rules and full-stack build, with AI-assisted development"
 status: "Public demo with live public data · private source"
-liveUrl: "https://ictavo.pages.dev/"
+liveUrl: "https://ictavo.mitoric.com/"
 order: 2
 flagship: true
 disciplines: ["Data Analytics", "Product Development", "AI Engineering"]
 technologies: ["React", "TypeScript", "Python", "FastAPI", "SQLite", "Motion", "Lenis", "Pyodide (WebAssembly)", "Cloudflare Pages, Functions & Workers KV", "CoinGecko, ECB, Fed, SEC & GDELT data"]
 evidence:
   - state: verified
-    text: "164 backend tests, 11 demo-engine tests, 14 local and 9 demo browser journeys pass on synthetic data, locally and in CI (27 November 2026)."
+    text: "530 backend tests, 30 browser-engine tests, 31 tests for the live-data function and the type check pass, with 21 local and 14 demo browser journeys; CI green (4 December 2026)."
   - state: live
     text: "The public demo runs the same interface and Python calculations in the browser. Since 27 November 2026 it shows live public market data (crypto prices, ECB rates and series, central-bank and official releases, headlines) through a Cloudflare function and a scheduled cache, each value with its source and age; the sample holdings are invented."
   - state: limit
-    text: "No investment advice, price forecasts or trading. The explanation thresholds are product judgement and are not backtested."
+    text: "No investment advice, orders or trading. The lab's forecasts are research outputs — distributions with measured interval coverage, compared with a naive benchmark — not predictions to rely on. The explanation thresholds on the week screen are product judgement."
   - state: by-design
     text: "Local-first: in the full app, quantities and trades stay in a local SQLite ledger and a Why? page sends only the asset's public ID to CoinGecko and GDELT. In the demo, records stay in the visitor's browser."
   - state: by-design

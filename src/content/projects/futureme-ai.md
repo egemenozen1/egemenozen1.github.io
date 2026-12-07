@@ -40,7 +40,7 @@ The fork is the product's signature: today branches into one road per option, an
 
 ## AI, where it helps and no further
 
-Claude is used as a bounded drafting engine for frames, pre-mortems and reflections — behind consent, a daily budget, a safety screen and an output critic that rejects certainty language and invented numbers. When AI is off, unavailable or declined, guided templates do the job and say so. Money and time ranges come from a seeded, versioned simulation rather than from a language model.
+The AI integration is built but switched off in production, and no live model call has been verified. It is designed as a bounded drafting engine for frames, pre-mortems and reflections — behind consent, a daily budget, a safety screen and an output critic that rejects certainty language and invented numbers — and is tested only against a recording fake. What actually runs today is the deterministic, structured guided mode, and it says so. Money and time ranges come from a seeded, versioned simulation rather than from a language model.
 
 ## Safety and privacy
 
