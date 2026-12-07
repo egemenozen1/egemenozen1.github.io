@@ -9,6 +9,7 @@ import { site } from '../config/site';
 import { forecast } from '../data/forecast';
 import mpShot from '../assets/work/ictavo-week.png';
 import fmShot from '../assets/work/futureme-home.png';
+import gsiShot from '../assets/work/gsi-de.png';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const get = (id: string) => all.find((p) => p.id === id)!;
@@ -32,12 +33,14 @@ const cards = [
   { p: get('ego-ai-studio'), media: 'ego' },
   { p: get('ictavo'), media: 'mp' },
   { p: get('futureme-ai'), media: 'fm' },
+  { p: get('genomics-study-intelligence'), media: 'gsi' },
 ];
 // Figure captions continue the page numbering (Fig. 01 is the specimen, 02a–c the story); each restates its media.
 const captions: Record<string, string> = {
   ego: 'Office structure — owner, director, nine specialists, and a human gate on everything irreversible.',
   mp: 'Ictavo, “The week” view — a sample portfolio with invented holdings.',
   fm: 'FutureMe home — options forked into dated predictions.',
+  gsi: 'Genomics Study Intelligence — differential expression on the public pasilla study, precomputed.',
 };
 
 // Fourteen tools, grouped by what they are for (Gemini removed 2026-12-07: no usage found).
@@ -98,7 +101,7 @@ const rules = [
 
   <section class="section work" id="work" data-bench aria-labelledby="work-title">
     <div class="wrap work-head">
-      <h2 class="sec-title" id="work-title" data-reveal><small class="marker"><b>§ 02</b>What I’ve built<i>Plates · Fig. 03–05</i></small>Three systems, <em>three proofs.</em></h2>
+      <h2 class="sec-title" id="work-title" data-reveal><small class="marker"><b>§ 02</b>What I’ve built<i>Plates · Fig. 03–06</i></small>Four systems, <em>four proofs.</em></h2>
       <ol class="plate-index" role="list" data-reveal>
         {cards.map(({ p }, i) => <li><a href={`/projects/${p.id}/`}><span>Plate 0{i + 1}</span><b>{p.data.title}</b><em>{p.data.category.split(' / ')[0]} · {p.data.year.split(' ')[0]}</em></a></li>)}
       </ol>
@@ -140,6 +143,7 @@ const rules = [
                     </div>
                   )}
                   {media === 'mp' && <div class="media fit" data-tilt style="--fit:#ffbea2"><Image src={mpShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="Ictavo: “A heavy week. 59 of 73 fell.” with an hourly market line. Sample portfolio." /></div>}
+                  {media === 'gsi' && <div class="media fit" data-tilt style="--fit:#f3f4f6"><Image src={gsiShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="Genomics Study Intelligence: 530 genes higher and 530 lower in treated than untreated, with a volcano plot and a p-value histogram." /></div>}
                   {media === 'fm' && <div class="media fit" data-tilt style="--fit:#0f0d1a"><Image src={fmShot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading="lazy" alt="FutureMe: “Decide today. Find out who was right.” with a fork diagram of options and dated predictions." /></div>}
                 </div>
                 <figcaption class="fig-cap"><span>Fig. 0{i + 3}</span>{captions[media]}</figcaption>
@@ -153,7 +157,7 @@ const rules = [
   </section>
 
   <section class="section wrap" id="open-source" data-bench aria-labelledby="tools-title">
-    <h2 class="sec-title has-lede" id="tools-title" data-reveal><small class="marker"><b>§ 03</b>Open-source developer tools<i>Fig. 06–08</i></small>Small tools, <em>in the open.</em></h2>
+    <h2 class="sec-title has-lede" id="tools-title" data-reveal><small class="marker"><b>§ 03</b>Open-source developer tools<i>Fig. 07–09</i></small>Small tools, <em>in the open.</em></h2>
     <p class="sec-lede" data-reveal>Command-line tools I released under the MIT license. They run on your machine, send no telemetry, add no runtime dependencies and say what they cannot check.</p>
     <ul class="tool-grid" role="list">
       {openTools.map(({ id, data, tool }, i) => (
@@ -162,7 +166,7 @@ const rules = [
           {data.cover && (
             <figure class="tool-fig">
               <div class="mount"><div class="tool-shot" data-tilt><Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 40vw" quality={76} loading="lazy" /></div></div>
-              {data.coverCaption && <figcaption class="fig-cap"><span>Fig. 0{i + 6}</span>{data.coverCaption}</figcaption>}
+              {data.coverCaption && <figcaption class="fig-cap"><span>Fig. 0{i + 7}</span>{data.coverCaption}</figcaption>}
             </figure>
           )}
           <div class="tool-body">
@@ -185,12 +189,12 @@ const rules = [
 
   <section class="section" id="lab" data-bench aria-labelledby="lab-title">
     <div class="wrap">
-      <h2 class="sec-title" id="lab-title" data-reveal><small class="marker"><b>§ 04</b>From the lab<i>Fig. 09 · lightbox</i></small>Experiments, <em>failures included.</em></h2>
+      <h2 class="sec-title" id="lab-title" data-reveal><small class="marker"><b>§ 04</b>From the lab<i>Fig. 10 · lightbox</i></small>Experiments, <em>failures included.</em></h2>
       <div class="lab-row">
         <article class="lab-card big" data-reveal>
           <figure class="lab-fig">
             <div class="mount"><HorizonExplorer /></div>
-            <figcaption class="fig-cap"><span>Fig. 09</span>Mean absolute error by forecast horizon, TFT against persistence; shaded hours are where the simple baseline wins.</figcaption>
+            <figcaption class="fig-cap"><span>Fig. 10</span>Mean absolute error by forecast horizon, TFT against persistence; shaded hours are where the simple baseline wins.</figcaption>
           </figure>
           <div class="in">
             <p class="lab-no" aria-hidden="true">Exp. 01</p>
@@ -270,7 +274,7 @@ const rules = [
     <div class="wrap contact-inner">
       <div class="contact-top">
         <p class="eyebrow">Contact</p>
-        <p class="eyebrow">Fig. 10 — The loop, closed</p>
+        <p class="eyebrow">Fig. 11 — The loop, closed</p>
       </div>
       <h2 class="talk" id="contact-title" aria-label="Let’s talk." data-reveal><span aria-hidden="true">{[...'Let’s talk.'].map((c, i) => c === ' ' ? ' ' : <span class="ch" style={`--i:${i}`}>{c}</span>)}</span></h2>
       <div class="reach">

@@ -6,7 +6,7 @@ summary: "A 2022 senior design team project with Kemal Tan Karademir exploring d
 year: "2022"
 role: "Team project · senior design"
 status: "Academic report"
-order: 9
+order: 10
 flagship: false
 disciplines: ["Data Analytics"]
 technologies: ["AutoDock Vina", "AutoDockTools", "PyMOL", "Molecular docking"]

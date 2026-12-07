@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
-const discipline = z.enum(['AI Engineering', 'AI Automation', 'Data Analytics', 'Product Development', 'Developer Tooling']);
+const discipline = z.enum(['AI Engineering', 'AI Automation', 'Data Analytics', 'Product Development', 'Developer Tooling', 'Genetics & Bioengineering']);
 const publicUrl = z.url({ protocol: /^https$/ });
 
 // Released open-source tools: shown in their own homepage section, with install and release links.

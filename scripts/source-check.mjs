@@ -17,8 +17,9 @@ const required = [
 ];
 for (const file of required) if (!fs.existsSync(file)) fail(`missing ${file}`);
 
-// Approved project set and order: three flagships, the released open-source tools, then the lab.
-const expected = ['ego-ai-studio', 'ictavo', 'futureme-ai', 'prepublic', 'ai-session-doctor', 'ai-config-inspector', 'pytorch-forecasting-tft', 'recommendation-systems', 'antidepressant-binding-mechanisms'];
+// Approved project set and order: four flagships (GSI added on the owner's release brief, 2026-12-07), the released
+// open-source tools, then the lab.
+const expected = ['ego-ai-studio', 'ictavo', 'futureme-ai', 'genomics-study-intelligence', 'prepublic', 'ai-session-doctor', 'ai-config-inspector', 'pytorch-forecasting-tft', 'recommendation-systems', 'antidepressant-binding-mechanisms'];
 const md = fs.readdirSync('src/content/projects').filter((f) => f.endsWith('.md'));
 const order = (f) => Number(read(`src/content/projects/${f}`).match(/^order:\s*(\d+)/m)?.[1] ?? 0);
 const actual = md.sort((a, b) => order(a) - order(b)).map((f) => f.replace(/\.md$/, ''));

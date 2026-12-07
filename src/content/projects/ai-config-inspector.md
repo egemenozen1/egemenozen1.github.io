@@ -7,7 +7,7 @@ year: "2026"
 role: "Product direction, rule design and release, with AI-assisted development"
 status: "Open source (MIT) · v0.1.0 on npm"
 sourceUrl: "https://github.com/egemenozen1/ai-config-inspector"
-order: 6
+order: 7
 flagship: false
 disciplines: ["Developer Tooling", "AI Engineering"]
 technologies: ["Node.js", "JavaScript", "TOML and JSON parsing", "Model Context Protocol", "Self-contained HTML report", "Content Security Policy", "node:test", "GitHub Actions", "npm"]
