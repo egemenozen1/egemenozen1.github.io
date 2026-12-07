@@ -234,7 +234,7 @@ try {
     const kit = document.querySelector('[data-kit]');
     const bounds = kit.getBoundingClientRect();
     const items = [...kit.querySelectorAll('li')];
-    return items.length === 15 && items.every((item) => {
+    return items.length === 14 && items.every((item) => {
       const rect = item.getBoundingClientRect();
       return rect.width > 0 && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
     });

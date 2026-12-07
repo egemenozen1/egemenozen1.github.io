@@ -40,7 +40,7 @@ const captions: Record<string, string> = {
   fm: 'FutureMe home — options forked into dated predictions.',
 };
 
-// The same fifteen tools as before, grouped by what they are for.
+// Fourteen tools, grouped by what they are for (Gemini removed 2026-12-07: no usage found).
 const kit = [
   ['Languages', ['Python', 'TypeScript', 'SQL', 'R']],
   ['Models & data', ['PyTorch Forecasting', 'pandas', 'SQLite']],
@@ -213,7 +213,7 @@ const rules = [
   </section>
 
   <section class="section wrap instruments" id="toolkit" data-bench aria-labelledby="kit-title">
-    <h2 class="sec-title" id="kit-title" data-reveal><small class="marker"><b>§ 05</b>Instruments<i>15 tools</i></small>The toolkit, <em>calibrated.</em></h2>
+    <h2 class="sec-title" id="kit-title" data-reveal><small class="marker"><b>§ 05</b>Instruments<i>14 tools</i></small>The toolkit, <em>calibrated.</em></h2>
     <div class="kit" data-kit>
       {kit.map(([group, items], g) => (
         <div class="kit-col" data-reveal style={`--d:${g * 90}ms`}>
