@@ -2,7 +2,7 @@
 
 Current technical state. Update it when a work session ends. Commands: README. Design: [docs/DESIGN.md](docs/DESIGN.md).
 
-Updated 2026-12-07: local branch `content/2026-12-07-accuracy` (on top of `content/ictavo-domain-and-evidence`) corrects the FutureMe AI wording (integration built, off in production, no live model call verified), drops Gemini from the skills list (no usage found in the code) and labels n8n as a local lab. Not pushed; live is still `main` `01ed6c4`. Before: 2026-12-05.
+Updated 2026-12-07: content release (branch `content/2026-12-07-accuracy`, owner-approved): Ictavo links its custom domain `https://ictavo.mitoric.com/` and its evidence matches the 4 December 2026 release; FutureMe AI wording says the AI integration is built but off in production (no live model call verified); Gemini removed from the skills list (no usage found); n8n labelled as a local lab. Publication state: see the Live row. Before: 2026-12-05.
 
 ## State
 | Area | State |
@@ -13,15 +13,14 @@ Updated 2026-12-07: local branch `content/2026-12-07-accuracy` (on top of `conte
 | GitHub profile | Profile README lives in the public repository `egemenozen1/egemenozen1` (separate from this site) |
 | Tests (2026-12-01, PR #21) | `npm test` 3/3, `check:source` 0 failures, `build` 15 pages, `check:dist` 0 failures, `check:browser` passed locally and live (70 viewport checks), `npm audit --omit=dev` 0 vulnerabilities, PR `check` job green. Local preview, headless Edge: desktop LCP ~0.55 s, CLS 0, TBT ~225 ms; slow 4G + 4x CPU LCP ~2.7 s, CLS 0 |
 
-## Local change, not published (2026-12-05)
-Branch `content/ictavo-domain-and-evidence` (local commit, not pushed, no PR, not deployed): Ictavo link `https://ictavo.mitoric.com/` (the old `ictavo.pages.dev` only redirected there); Ictavo summary and evidence aligned with the Ictavo repository `HANDOVER.md` and `docs/FORECASTING_RESEARCH.md` (tests of 4 December 2026; the lab's backtests and probabilistic forecasts are research outputs, so "no price forecasts" was removed). No design change. Checks: `npm test` 3/3, `check:source` 0 failures, `astro sync` clean, `build` 15 pages, `check:dist` 0 failures. Not run: `check:browser`; no TypeScript checker is installed (`@astrojs/check` absent), so content types were checked only through `astro sync` and the build. Publishing needs a PR, the `release-approval.json` review and the manual `deploy.yml` run.
-
-Claim check (2026-12-05): the thesis page matches the public repository (dissertation PDF and README: literature review, comparative algorithm analysis, case studies, SQL data handling, ethics). The docking page's report-based claims could not be checked: the team report is not in this repository or the local workspace. The docking page names a team member; confirm that consent exists.
+## Content release 2026-12-07
+Checks before the PR: `npm test` 3/3, `check:source` 0 failures, `build` 15 pages, `check:dist` 0 failures; every external link answered 200 once (LinkedIn refuses automated requests, 999). Claim check: the thesis page matches its public repository; the docking page's report-based claims could not be checked (the team report is not in this repository).
 
 ## Open work
 - Signature-experience redesign is live (see State). Not tested: Safari/WebKit and physical phones; check those on a real device.
 - GitHub profile, owner actions: set bio and location, and pin the featured repositories (the CLI token has no `user` scope and GitHub has no API for pins). Confirm which LinkedIn address is correct: this site uses `/in/egemen-ozen`, the GitHub profile website field uses a different spelling.
 - Closeout (2026-11-30): the failed CI runs of `ai-session-doctor` and `ai-config-inspector` passed on one re-run (read again 2026-12-02: latest runs successful). This repository uses a repo-local GitHub noreply author email; history was not rewritten.
+- Docking page: it names a team member; confirm that consent exists (owner).
 - The skills strip ("For teams hiring") and the tools list stay as they are until the owner updates skill levels (F3).
 - Branch and worktree cleanup proposal: the owner's audit records (CH-28); nothing is deleted without approval.
 
