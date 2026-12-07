@@ -40,7 +40,7 @@ Genomics Study Intelligence is built for wet-lab and bioinformatics researchers 
 2. **Assess the design** before any statistics: rank and estimability of the model, confounding of the comparison with technical variables, replication per group, nested or repeated subjects.
 3. **Explore** with design-blind variance-stabilised counts: size factors, PCA and which recorded variables line up with each component, sample distances, and a descriptive quality-control view (library sizes, normalisation, clustering, model diagnostics). Nothing is excluded automatically.
 4. **Test** with PyDESeq2 (Wald test, likelihood-ratio test for time courses and splines, fold-change shrinkage) only when no blocking finding exists.
-5. **Interpret** with Reactome and Gene Ontology over-representation and pre-ranked GSEA, each cross-checked against R references, and a study summary that says what the results do not show.
+5. **Interpret** with Reactome and Gene Ontology over-representation and pre-ranked GSEA, cross-checked against goatools, base R and R fgsea, and a study summary that says what the results do not show.
 6. **Record** provenance: input checksums, versions, a reproducibility package and a research report.
 
 ![Overview of the pasilla study in the demo: the verdict “Treated vs untreated can be estimated, with 2 caveats”, findings grouped into blocking, limiting and exploratory, and the analysis stages.](../../assets/work/gsi-overview.png)
