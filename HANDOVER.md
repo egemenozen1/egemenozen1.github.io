@@ -2,7 +2,7 @@
 
 Current technical state. Update it when a work session ends. Commands: README. Design: [docs/DESIGN.md](docs/DESIGN.md).
 
-Updated 2026-12-05 (local content branch, see below; live is still `main` `01ed6c4`). Before: 2026-12-02.
+Updated 2026-12-07: local branch `content/2026-12-07-accuracy` (on top of `content/ictavo-domain-and-evidence`) corrects the FutureMe AI wording (integration built, off in production, no live model call verified), drops Gemini from the skills list (no usage found in the code) and labels n8n as a local lab. Not pushed; live is still `main` `01ed6c4`. Before: 2026-12-05.
 
 ## State
 | Area | State |
