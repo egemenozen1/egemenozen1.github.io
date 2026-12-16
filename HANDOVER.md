@@ -4,7 +4,7 @@ Current technical state. Update it when a work session ends. Commands: README. D
 
 Updated 2026-12-07: content release (branch `content/2026-12-07-accuracy`, owner-approved): Ictavo links its custom domain `https://ictavo.mitoric.com/` and its evidence matches the 4 December 2026 release; FutureMe AI wording says the AI integration is built but off in production (no live model call verified); Gemini removed from the skills list (no usage found); n8n labelled as a local lab. Published 2026-12-07: PR #27 merged as `main` `6511fb2`, deployed by the manual `deploy.yml` run 47903975619 (reviewed SHA, success); live content verified (14 tools, no Gemini, Ictavo custom-domain link, FutureMe wording) and `check:browser` passed against the live site. Before: 2026-12-05.
 
-2026-12-16 (branch `docs/case-study-walkthroughs-20261216`, local, not pushed or published): the Ictavo, FutureMe and GSI case pages gained a "Try it in two minutes" section. `check:source` 0 failures, `npm test` 3/3, `build` 16 pages, `check:dist` 0 failures; `check:browser` not run. The evidence numbers on those three pages are dated (26 Nov to early Dec) and were not updated.
+2026-12-16, merged into local `main` on 2026-12-17 (owner-approved; **not pushed**, because this repository is public, and not published): the Ictavo, FutureMe and GSI case pages gained a "Try it in two minutes" section. `check:source` 0 failures, `npm test` 3/3, `build` 16 pages, `check:dist` 0 failures; `check:browser` not run. The evidence numbers on those three pages are dated (26 Nov to early Dec) and were not updated.
 
 ## State
 | Area | State |
