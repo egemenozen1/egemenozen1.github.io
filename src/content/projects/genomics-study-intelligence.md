@@ -74,6 +74,12 @@ The [public demo](https://gsi-demo-55n.pages.dev/) serves analyses that the unch
 
 ![The demo on a 390 px phone screen: example study and model selection above the result.](../../assets/work/gsi-mobile.png)
 
+## Try it in two minutes
+
+1. **Pasilla**: read the verdict and its two caveats before looking at any p-value.
+2. **Confounded design**: the demo refuses to produce a differential-expression table and says why.
+3. Back on **Pasilla**: open differential expression, then the provenance record.
+
 ## Limits and next steps
 
 Research use only; no clinical claims. Bulk RNA-seq counts only (no alignment, single-cell or proteomics). Mixed models need local R and are labelled experimental below 9 subjects per group. The literature search uses one source (Europe PMC). Next: interviews with researchers on the verdict and finding wording, a screen-reader and colour-contrast audit, and a reproduction on a second machine.

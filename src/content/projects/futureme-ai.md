@@ -50,6 +50,14 @@ Crisis language is detected before any engine runs and is routed to human help; 
 
 The first version compared three fixed fictional scenarios and accepted no personal input. The rebuild lets people work on real decisions by keeping them in their own browser, and moves the simulation from being the product to one optional tool inside a decision.
 
+## Try it in two minutes
+
+1. **Open a worked example**: a fictional decision whose check dates have passed.
+2. **Track record**: what was said against what happened.
+3. **Decide**: type a choice with two options and press *Frame my decision*. The probabilities stay empty until you set them.
+
+The free hosting plan sleeps when idle, so the first request can take up to about a minute.
+
 ## Limits
 
 The browser storage is unencrypted and lives on one device. A Brier score becomes meaningful only after roughly ten resolved predictions. No usage or outcome metrics are claimed, and nothing here is financial, medical, legal or psychological advice.
