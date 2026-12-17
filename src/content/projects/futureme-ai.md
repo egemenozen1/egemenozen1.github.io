@@ -15,7 +15,7 @@ evidence:
   - state: verified
     text: "135 Python tests, 10 web unit tests, the type check and 12 browser journeys on desktop and mobile pass (re-run on 26 November 2026)."
   - state: limit
-    text: "The live demo runs guided templates with AI switched off. The Claude path is tested against a recording fake; no live model call has been made."
+    text: "The live demo runs guided templates with AI switched off. The Claude path is not live; only its framing step had small checks with real models on synthetic cases (December 2026), not a quality evaluation."
   - state: live
     text: "The public demo runs the new version, with a fictional worked example that shows the full loop."
   - state: by-design
@@ -40,7 +40,7 @@ The fork is the product's signature: today branches into one road per option, an
 
 ## AI, where it helps and no further
 
-The AI integration is built but switched off in production, and no live model call has been verified. It is designed as a bounded drafting engine for frames, pre-mortems and reflections — behind consent, a daily budget, a safety screen and an output critic that rejects certainty language and invented numbers — and is tested only against a recording fake. What actually runs today is the deterministic, structured guided mode, and it says so. Money and time ranges come from a seeded, versioned simulation rather than from a language model.
+The AI integration is built but switched off in production. It is designed as a bounded drafting engine for frames, pre-mortems and reflections — behind consent, a daily budget, a safety screen and an output critic that rejects certainty language and invented numbers — and is tested against a recording fake. During development in December 2026, only the framing step had small checks with real Claude models on synthetic cases; they found false refusals in the safety filter and do not measure answer quality. What actually runs today is the deterministic, structured guided mode, and it says so. Money and time ranges come from a seeded, versioned simulation rather than from a language model.
 
 ## Safety and privacy
 
