@@ -6,6 +6,22 @@ Updated 2026-12-07: content release (branch `content/2026-12-07-accuracy`, owner
 
 2026-12-16, merged into local `main` on 2026-12-17 (owner-approved; **not pushed**, because this repository is public, and not published): the Ictavo, FutureMe and GSI case pages gained a "Try it in two minutes" section. `check:source` 0 failures, `npm test` 3/3, `build` 16 pages, `check:dist` 0 failures; `check:browser` not run. The evidence numbers on those three pages are dated (26 Nov to early Dec) and were not updated.
 
+## 2026-12-17: quality pass (branch `fix/portfolio-quality-20261217`, local commits, **not pushed, not deployed**)
+Contains the unpublished case-page walkthroughs above. Fixed, each with a browser regression check that fails when the fix is reverted (15 reverts, 15 caught):
+- Home forecast chart and slider could not be used: the lab card link covered them (live too).
+- Plate gallery: plates cut off below about 900 px of height (and below about 1050 px on 1001-1199 px wide screens), now compact there and stacked below 600 px; keyboard focus shifted the frame; scroll length and static counter still assumed three plates.
+- Desktop navigation links landed 72 px too low (Lenis offset added on top of scroll padding).
+- Case pages: 5 px chart labels on phones; unspaced and unindented lists; stretched phone screenshot (the new rule keeps the space a lazy image reserves); sticky sidebar taller than the screen.
+- Accuracy: FutureMe no longer says no live model call was made, GSI no longer says the copilot was never run against a real model. Both keep the limits (small checks, failures found, not a quality evaluation). Sources: the two projects' HANDOVER files, 15 to 17 December 2026.
+
+Check script: it now accepts an Edge build whose launcher exits 0 after handing over the browser (it was failing at start-up with "Chromium exited before debugging was ready") and closes the browser through the debugging connection; the keyboard-focus step polls instead of waiting a fixed 150 ms.
+
+VERIFIED (Windows, headless Edge, local build): `npm test` 3/3, `check:source` 0 failures, `build` 16 pages, `check:dist` 0 failures, `check:browser` passed, `check:release` passed (it does not review this text: `release-approval.json` is the owner's record and is unchanged). NOT TESTED: Safari/WebKit, Firefox, physical phones.
+
+Public demos opened read-only the same day at 1440 and 375 px (Ictavo, FutureMe, GSI): all render and their walkthrough steps work, except that FutureMe's "Frame my decision" was not pressed (it sends text). Seen there, not portfolio code: Ictavo's BLS data requests answer 503; a sleeping FutureMe host can answer 503 once before it wakes. LinkedIn and the npm web pages refuse automated requests (npm registry versions match).
+
+Before a release (owner): review the two accuracy sentences and update `release-approval.json`. Seen, not fixed: an intermittent console error ("Transition was aborted") when an old /marketpulse/ address is opened from another page (not reproducible on demand, so no check). Optional: dated test counts on the Ictavo, FutureMe and GSI pages are older than the current suites (kept as dated statements); the hero's umlaut dots touch the "g" above; `npm audit --omit=dev` now reports 5 moderate advisories in Astro's dependency chain (lock file unchanged).
+
 ## State
 | Area | State |
 |---|---|
