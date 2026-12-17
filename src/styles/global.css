@@ -370,7 +370,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .facts-strip div + div { padding-left: 18px; border-left: 1px solid var(--line-2); }
 .facts-strip dt { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); margin-bottom: 8px; }
 .facts-strip dd { font-weight: 400; }
-.facts-strip dd small { display: block; font-weight: 300; color: var(--sub); }
+.facts-strip dd small { display: block; margin-bottom: 8px; font-weight: 300; color: var(--sub); }
 
 /* ---------- Finale: the specimen face-on (approved composition) ---------- */
 .contact { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; --b-cx: 0.5; --b-cy: 0.54; --b-scale: 0.9; --b-tilt: 1.36; --b-roll: -0.06; --b-floor: 0; --b-expose: 1; }

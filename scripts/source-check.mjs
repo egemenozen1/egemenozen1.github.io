@@ -39,6 +39,7 @@ const visible = [index, ...md.map((f) => read(`src/content/projects/${f}`)), ...
 if (/walmart/i.test(visible)) fail('the removed Walmart project is referenced');
 if (/contract[- ]scanner/i.test(visible)) fail('Contract Scanner is not publicly reachable and must not be linked');
 if (!index.includes('MSc Data Analytics — BSBI Berlin') || !index.includes('BSc Genetics & Bioengineering — Istanbul Bilgi University')) fail('approved degree names are missing');
+if (!index.includes('Teleperformance (formerly Majorel), Berlin<small>03/2025 — 09/2026')) fail('work history must match the CVs (Teleperformance 03/2025 – 09/2026)');
 // Owner decision 2026-12-18: no Impressum and no postal address; the public contact is the email address.
 const everything = [visible, read('src/layouts/BaseLayout.astro'), read('src/config/site.ts'), read('src/components/Footer.astro'), read('src/pages/privacy.astro')].join('\n');
 if (fs.existsSync('src/pages/impressum.astro') || /straße|strasse|\b\d{5}\s+Berlin|impressum/i.test(everything)) fail('no Impressum page and no postal address');

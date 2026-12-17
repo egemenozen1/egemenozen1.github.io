@@ -135,7 +135,7 @@ const builds = [
           <p class="eyebrow">{p.data.category} · {p.data.year}</p>
           <h3 data-vt={p.id}><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
           <p>{p.data.thesis}</p>
-          <p class="all-links"><span class="all-status">{p.data.status}</span></p>
+          <p class="all-links"><span class="all-status">{p.data.status.replace(/\s*v\d+\.\d+\.\d+\s*/i, ' ')}</span></p>
         </li>
       ))}
     </ul>
@@ -264,8 +264,8 @@ const builds = [
       </article>
     </div>
     <dl class="facts-strip" data-reveal>
-      <div><dt>Education</dt><dd>MSc Data Analytics — BSBI Berlin<small>2023 — 2024</small></dd></div>
-      <div><dt>&nbsp;</dt><dd>BSc Genetics & Bioengineering — Istanbul Bilgi University<small>2017 — 2023</small></dd></div>
+      <div><dt>Experience</dt><dd>Independent AI projects<small>since 10/2026</small>Content Moderator — Teleperformance (formerly Majorel), Berlin<small>03/2025 — 09/2026</small></dd></div>
+      <div><dt>Education</dt><dd>MSc Data Analytics — BSBI Berlin<small>2023 — 2024</small>BSc Genetics & Bioengineering — Istanbul Bilgi University<small>2017 — 2023</small></dd></div>
       <div><dt>Languages</dt><dd>German C1 · English fluent · Turkish native</dd></div>
       <div><dt>Based in</dt><dd>Berlin, Germany<small>on site in Berlin or remote in Germany</small></dd></div>
     </dl>
