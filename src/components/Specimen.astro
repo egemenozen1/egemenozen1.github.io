@@ -183,6 +183,12 @@ void main(){
       gl.uniform3f(u.uTint, 0.56, 0.6, 1.0);
 
       let quality = matchMedia('(max-width: 720px)').matches ? 0.62 : 0.8;
+      // Phones, tablets and small machines get the finished still frame, redrawn only when the page moves
+      // (the same path reduced motion uses): no continuous animation loop on battery-bound devices.
+      const device = navigator as Navigator & { deviceMemory?: number };
+      const lowPower = !fine.matches || (navigator.hardwareConcurrency || 8) <= 4 || (device.deviceMemory ?? 8) <= 4;
+      const calm = () => reduce.matches || lowPower;
+      let unexposed = false;
       let stops: { y: number; pose: Pose }[] = [];
       const start = performance.now();
       let px = 0, py = 0, tx = 0, ty = 0, frame = 0, lastFrame = 0, lastDraw = 0, slow = 0, draws = 0, dirty = true;
@@ -221,12 +227,14 @@ void main(){
       };
 
       const draw = (now: number) => {
-        const still = reduce.matches;
+        const still = calm();
         const pose = poseAt(scrollY);
         // The first view develops like a print; reduced motion shows the finished frame.
         const develop = still ? 1 : Math.min(1, (now - start) / 1900);
         const expose = pose.expose * develop;
         host.style.opacity = expose > 0.01 ? '1' : '0';
+        // Nothing to show here: stop the loop until the page scrolls (or develops) back into an exposed pose.
+        unexposed = pose.expose <= 0.01;
         if (expose <= 0.01) return;
         px += (tx - px) * 0.06; py += (ty - py) * 0.06;
         gl.uniform2f(u.uRes, canvas.width, canvas.height);
@@ -246,7 +254,7 @@ void main(){
         if (document.hidden) return;
         const dt = lastFrame ? now - lastFrame : 16;
         lastFrame = now;
-        if (now - lastDraw >= 31 || (reduce.matches && dirty)) {
+        if (now - lastDraw >= 31 || ((calm() || unexposed) && dirty)) {
           lastDraw = now;
           // Adaptive resolution: one synchronously timed frame, then long (not throttled) frames lower it.
           if (dt > 40 && dt < 250) slow++; else slow = Math.max(0, slow - 1);
@@ -262,7 +270,7 @@ void main(){
           dirty = false;
           if (!host.classList.contains('is-live')) host.classList.add('is-live');
         }
-        if (!reduce.matches) frame = requestAnimationFrame(loop);
+        if (!calm() && !unexposed) frame = requestAnimationFrame(loop);
       };
       const kick = () => { dirty = true; if (!frame) { lastFrame = 0; frame = requestAnimationFrame(loop); } };
 
@@ -273,16 +281,16 @@ void main(){
       if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); kick(); }).observe(document.body);
       let rt = 0;
       addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { size(); measure(); kick(); }, 120); });
-      addEventListener('scroll', () => { if (reduce.matches) kick(); }, { passive: true });
+      addEventListener('scroll', () => { if (calm() || unexposed) kick(); }, { passive: true });
       addEventListener('pointermove', (event) => {
-        if (!fine.matches || reduce.matches) return;
+        if (!fine.matches || calm()) return;
         tx = (event.clientX / innerWidth) * 2 - 1;
         ty = (event.clientY / innerHeight) * 2 - 1;
       }, { passive: true });
       document.addEventListener('visibilitychange', kick);
       reduce.addEventListener('change', kick);
       canvas.addEventListener('webglcontextlost', () => { host.classList.remove('is-live'); fail(); });
-      if (import.meta.env.DEV) Object.assign(window, { __bench: { poseAt, measure, get quality() { return quality; } } });
+      if (import.meta.env.DEV) Object.assign(window, { __bench: { poseAt, measure, get quality() { return quality; }, get running() { return frame !== 0; }, lowPower } });
       kick();
     } catch { fail(); }
     };

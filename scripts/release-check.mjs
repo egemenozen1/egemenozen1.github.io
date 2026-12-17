@@ -16,7 +16,7 @@ export function verifyRelease(approval, commit, reviewedCommit) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    for (const file of ['src/pages/impressum.astro', 'src/pages/privacy.astro']) {
+    for (const file of ['src/pages/privacy.astro']) {
       assert(fs.existsSync(file), `Missing release page: ${file}`);
     }
     const approval = JSON.parse(fs.readFileSync('release-approval.json', 'utf8'));

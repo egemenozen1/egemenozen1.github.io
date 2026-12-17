@@ -92,7 +92,7 @@ try {
   });
 
   const evaluate = async (expression) => {
-    const res = await send('Runtime.evaluate', { expression, returnByValue: true });
+    const res = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     assert(!res.exceptionDetails, res.exceptionDetails?.exception?.description);
     return res.result.value;
   };
@@ -183,7 +183,7 @@ try {
   assert(await evaluate(`(() => {
     const control = document.querySelector('.horizon-control');
     const fallback = document.querySelector('[data-horizon-static]');
-    const chart = document.querySelector('.horizon svg');
+    const chart = document.querySelector('.horizon > svg');
     return getComputedStyle(control).display === 'none' && getComputedStyle(fallback).display !== 'none'
       && fallback.textContent.includes('12 hours ahead') && fallback.textContent.includes('all 24 horizons')
       && chart.querySelector('[data-o="line"]').getAttribute('x1') === chart.querySelector('[data-o="dtft"]').getAttribute('cx')
@@ -247,17 +247,33 @@ try {
   await send('Emulation.setEmulatedMedia', { features: [] });
   console.log(`Reduced-motion toolkit, mission transcript (${contrast.toFixed(2)}:1) and keyboard-operated forecast chart passed.`);
 
-  const resources = "performance.getEntriesByType('resource').some(r=>r.name.includes('/home-motion.'))";
-  await visit('/', 390);
-  await evaluate("document.querySelector('#work').scrollIntoView()");
-  await wait(500);
-  assert.equal(await evaluate(resources), false, 'Gallery chunk must not load on narrow screens');
+  // Home: three live demos straight under the hero, every project in one plain index, CV links that resolve to PDFs.
   await visit('/', 1440);
-  assert.equal(await evaluate(resources), false, 'Animation chunk loaded on the initial viewport');
-  await evaluate("document.querySelector('#work').scrollIntoView()");
-  await until(() => evaluate(resources), 'deferred gallery chunk');
-  await until(() => evaluate("document.querySelector('#work').classList.contains('is-gallery')"), 'plate gallery on wide screens');
+  assert(await evaluate(`(() => {
+    const cards = [...document.querySelectorAll('#work .pcard')];
+    const demos = cards.map((card) => card.querySelector('a[target="_blank"]')?.href);
+    const next = document.querySelector('.intro').nextElementSibling;
+    return next.id === 'work' && cards.length === 3
+      && JSON.stringify(demos) === JSON.stringify(['https://futureme-ai-6rgq.onrender.com/', 'https://ictavo.mitoric.com/', 'https://gsi-demo-55n.pages.dev/'])
+      && document.querySelectorAll('#projects .all-card').length === 10 && !document.querySelector('[data-work-scroller], .plate-index');
+  })()`), 'Flagship demos first, then the full project index');
+  const cvs = await evaluate(`Promise.all(['.nav-links', '.intro-acts', '.contact-actions'].map(async (where) => {
+    const links = [...document.querySelectorAll(where + ' a[href^="/cv/"]')];
+    const types = await Promise.all(links.map((a) => fetch(a.href).then((r) => r.ok && r.headers.get('content-type'))));
+    return links.length === 2 && types.every((t) => /pdf/.test(t || ''));
+  }))`);
+  assert(cvs.every(Boolean), 'English and German CV links in navigation, hero and contact: ' + JSON.stringify(cvs));
+  assert.equal(await evaluate("performance.getEntriesByType('resource').some((r) => r.name.includes('/home-motion.'))"), false, 'No gallery script any more');
   await csp();
+  // A 375 px phone sees the name, the role line and the first actions without scrolling.
+  for (const height of [667, 812]) {
+    await visit('/', 375, height);
+    const fold = await evaluate(`(() => {
+      const bottom = (s) => document.querySelector(s).getBoundingClientRect().bottom;
+      return { h1: bottom('#hero-title'), role: bottom('.intro-role'), cta: bottom('.intro-acts .btn'), height: innerHeight };
+    })()`);
+    assert(fold.h1 <= fold.height && fold.role <= fold.height && fold.cta <= fold.height, 'Above the fold at 375 px: ' + JSON.stringify(fold));
+  }
   await visit('/', 1440);
   assert(await evaluate("matchMedia('(pointer: fine)').matches"), 'Desktop browser profile must expose a fine pointer');
   await until(() => evaluate('Boolean(window.lenis)'), 'desktop smooth scrolling');
@@ -272,12 +288,12 @@ try {
   })()`), 'keyboard copy email or native text selection');
   await csp();
   assert.deepEqual(failures, [], 'Unexpected JavaScript errors');
-  console.log('Deferred plate gallery, copy email, CSP and browser console checks passed.');
+  console.log('Flagship demos, project index, CV links, 375 px fold, copy email, CSP and browser console checks passed.');
 
   // The interactive chart on the home page must receive its own clicks (a card-wide link once covered it).
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await visit('/', width, height);
-    assert(await evaluate(`['#hz-range', '#lab .horizon svg'].every((selector) => {
+    assert(await evaluate(`['#hz-range', '#lab .horizon > svg'].every((selector) => {
       const element = document.querySelector(selector);
       element.scrollIntoView({ block: 'center', behavior: 'instant' });
       const box = element.getBoundingClientRect();
@@ -292,84 +308,25 @@ try {
   await evaluate("document.querySelector('.scroll-cue').click()");
   await wait(400);
   await until(() => evaluate('scrollY > 300 && !window.lenis.isScrolling'), 'anchor scroll settles', 150);
-  const landing = await evaluate("[document.querySelector('#story').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]");
+  const landing = await evaluate("[document.querySelector('#work').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]");
   assert(Math.abs(landing[0] - landing[1]) <= 2, 'Anchor lands under the header: ' + landing.join(' vs '));
 
-  // Plate gallery: common laptop heights keep it, no plate is taller than the pinned frame, and
-  // keyboard focus brings its plate into view instead of scrolling the clipped frame.
-  const openGallery = async (width, height) => {
-    await visit('/', width, height, false);
-    await evaluate("document.querySelector('#work').scrollIntoView({ behavior: 'instant' })");
-    await until(() => evaluate("document.querySelector('#work').classList.contains('is-gallery')"), 'gallery script');
-    await wait(400);
-  };
-  for (const [width, height] of [[1024, 600], [1280, 650], [1366, 657], [1536, 730], [1440, 900], [1024, 1000], [1920, 960]]) {
-    await openGallery(width, height);
-    const fit = await evaluate(`(() => {
-      const work = document.querySelector('#work'), rail = work.querySelector('.work-rail');
-      const track = work.querySelector('[data-track]'), scroller = work.querySelector('[data-work-scroller]');
-      return { gallery: !work.classList.contains('no-gallery'),
-        need: rail.offsetHeight + parseFloat(getComputedStyle(rail).marginBottom) + track.offsetHeight,
-        travel: scroller.offsetHeight - innerHeight, distance: track.scrollWidth - document.documentElement.clientWidth,
-        count: work.querySelector('[data-plate-count]').textContent, plates: track.children.length };
-    })()`);
-    assert(fit.gallery && fit.need <= height, `Gallery plates fit ${width}x${height}: ${JSON.stringify(fit)}`);
-    assert(Math.abs(fit.travel - fit.distance) <= 24, `Gallery scroll length matches its width: ${JSON.stringify(fit)}`);
-    assert(fit.count.endsWith('/ 0' + fit.plates), 'Gallery counter counts every plate: ' + fit.count);
+  // The optical bench stops animating where it is not exposed (here: the toolkit section) and resumes on scroll.
+  if (await evaluate("document.documentElement.classList.contains('no-bench')")) {
+    console.log('Bench pause: skipped, this browser has no hardware WebGL (no-bench fallback shown).');
+  } else {
+    await evaluate("window.__frames = 0; const raf = requestAnimationFrame; window.requestAnimationFrame = (f) => raf((t) => { window.__frames++; f(t); }); window.scrollTo({ top: document.querySelector('#toolkit').getBoundingClientRect().top + scrollY, behavior: 'instant' })");
+    await wait(800);
+    const idle = await evaluate('(async () => { const a = __frames; await new Promise((r) => setTimeout(r, 1000)); return __frames - a; })()');
+    assert(idle <= 2, 'Bench keeps animating while hidden: ' + idle + ' frames in 1 s');
   }
-  // Too short for any plate: stacked from the first paint, so nothing moves when the gallery script arrives.
-  await visit('/', 1440, 500, false);
-  const lower = "document.querySelector('#open-source').getBoundingClientRect().top + scrollY";
-  await wait(400);
-  const early = await evaluate(lower);
-  await evaluate("document.querySelector('#work').scrollIntoView({ behavior: 'instant' })");
-  await until(() => evaluate("document.querySelector('#work').classList.contains('is-gallery')"), 'gallery script');
-  await wait(600);
-  const late = await evaluate(lower);
-  assert(await evaluate("getComputedStyle(document.querySelector('[data-work-pin]')).position === 'static'") && Math.abs(early - late) <= 2,
-    'A short screen keeps one stacked layout: ' + early + ' then ' + late);
-  // Longer plate content than the frame can hold falls back to the stacked layout instead of being cut off.
-  await openGallery(1440, 900);
-  await evaluate("document.querySelector('.pcard-text').insertAdjacentHTML('beforeend', '<div style=\"height:900px\"></div>'); dispatchEvent(new Event('resize'))");
-  await until(() => evaluate("document.querySelector('#work').classList.contains('no-gallery') && getComputedStyle(document.querySelector('[data-work-pin]')).position === 'static'"), 'oversized plate stacks the gallery');
-  await openGallery(1440, 900);
-  await evaluate("document.querySelector('.plate-index li:last-child a').focus({ preventScroll: true })");
-  const plateLinks = await evaluate("document.querySelectorAll('[data-pcard] a').length");
-  let visited = 0;
-  const focusState = () => evaluate(`(() => {
-    const element = document.activeElement, box = element.getBoundingClientRect();
-    return { plate: Boolean(element.closest('[data-pcard]')), label: element.textContent.trim(), left: box.left, right: box.right, top: box.top,
-      bottom: box.bottom, width: innerWidth, height: innerHeight, pinned: document.querySelector('[data-work-pin]').scrollLeft };
-  })()`);
-  const inView = (f) => f.pinned === 0 && f.left >= 0 && f.right <= f.width && f.top >= 0 && f.bottom <= f.height;
-  for (let step = 0; step <= plateLinks; step++) {
-    await key('Tab');
-    // The page moves a frame later; give a busy machine time, but a missing move never arrives.
-    let focus;
-    for (let tries = 0; tries < 40; tries++) {
-      await wait(80);
-      focus = await focusState();
-      if (!focus.plate || inView(focus)) break;
-    }
-    if (!focus.plate) break;
-    visited++;
-    assert(inView(focus), 'Keyboard focus is visible in the gallery: ' + JSON.stringify(focus));
-  }
-  assert(visited === plateLinks && plateLinks > 0, 'Every plate link was checked: ' + visited + ' of ' + plateLinks);
-  // Anything else that scrolls a plate into view (find in page, assistive tools) must not shift the frame either.
-  await evaluate("document.querySelector('[data-work-scroller]').scrollIntoView({ behavior: 'instant' })");
-  await wait(300);
-  assert.equal(await evaluate(`(() => {
-    document.querySelector('[data-pcard]:last-child h3 a').scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
-    return document.querySelector('[data-work-pin]').scrollLeft;
-  })()`), 0, 'The pinned frame cannot be scrolled sideways');
   await csp();
-  console.log('Home chart hit area, anchor landing and plate gallery fit and keyboard focus passed.');
+  console.log('Home chart hit area, anchor landing and bench pause passed.');
 
   // Case pages: readable chart labels on phones, spaced lists, phone screenshots at phone size, a readable sidebar.
   await visit('/projects/pytorch-forecasting-tft/', 375, 812);
   const label = await evaluate(`(() => {
-    const svg = document.querySelector('.horizon svg');
+    const svg = document.querySelector('.horizon > svg');
     return parseFloat(getComputedStyle(svg.querySelector('.axis text')).fontSize) * svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
   })()`);
   assert(label >= 8, 'Chart axis labels render at ' + label.toFixed(1) + 'px on a phone');

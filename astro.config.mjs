@@ -9,7 +9,9 @@ export default defineConfig({
   security: {
     csp: {
       directives: ["default-src 'self'", "img-src 'self' data:", "object-src 'none'", "base-uri 'none'", "form-action 'none'"],
-      styleDirective: { resources: [{ resource: "'self'", kind: 'element' }, { resource: "'unsafe-inline'", kind: 'attribute' }] },
+      // No inline style attributes in the markup (2026-12-18), so style-src-attr is not relaxed; scripts still set
+      // custom properties through the CSSOM, which CSP allows.
+      styleDirective: { resources: [{ resource: "'self'", kind: 'element' }] },
     },
   },
 });

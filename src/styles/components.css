@@ -123,7 +123,7 @@
 .horizon-read .tft { border-color: var(--ink); }
 .horizon-read .per { border-color: var(--signal); }
 .horizon-read .cov { border-color: var(--warn); }
-.horizon svg { width: 100%; height: auto; overflow: visible; }
+.horizon > svg { width: 100%; height: auto; overflow: visible; }
 .horizon .axis text { font-family: var(--mono); font-size: 10px; fill: var(--mute); }
 .horizon .grid line { stroke: var(--line); }
 .horizon .l-tft { fill: none; stroke: var(--ink); stroke-width: 2.2; }
@@ -139,7 +139,8 @@
 .horizon-control { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--mute); }
 .horizon-control input { width: 100%; accent-color: var(--ink); }
 .cov-bar { height: 8px; background: var(--paper-3); border-radius: 4px; position: relative; overflow: visible; margin-top: 8px; }
-.cov-bar span { position: absolute; inset: 0 auto 0 0; background: var(--warn); border-radius: 4px; transition: width 0.25s var(--ease); }
+.cov-bar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cov-bar rect { fill: var(--warn); }
 .cov-bar i { position: absolute; top: -4px; bottom: -4px; left: 80%; width: 2px; background: var(--ink); }
 
 /* ---------- Case study pages ---------- */
@@ -161,6 +162,8 @@
 /* A sidebar taller than the screen sticks by its bottom edge (--aside-h comes from the case page), so all of it can be read. */
 .case-aside { align-self: start; position: sticky; top: min(calc(var(--header-h) + 24px), calc(100vh - var(--aside-h, 0px) - 24px)); display: grid; gap: 22px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.chips-head { margin-bottom: 10px; }
+.page-simple .case-thesis.legal-lede { margin-bottom: 48px; }
 .chips li { border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 11px; font-size: 0.82rem; }
 .prose { font-size: 1.08rem; line-height: 1.68; color: var(--ink-2); max-width: 40em; }
 .prose h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.05; color: var(--ink); margin: 2.2em 0 0.6em; letter-spacing: -0.01em; }

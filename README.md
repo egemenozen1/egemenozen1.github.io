@@ -16,7 +16,7 @@ npm run build && npm run check:dist
 - `src/components/` — `Specimen` (the WebGL glass-plasmid bench and its SVG stills), `StoryCanvas` (SVG figures: docking matrix → TFT forecast lines → agent office), `HorizonExplorer`, `MissionReplay`, `EvidenceLedger`. The FutureMe case study uses project Markdown and screenshots in `src/assets/work/`.
 - `src/data/` — committed TFT metrics from `egemenozen1/pytorch-forecasting-tft@26ee667` used by the horizon chart.
 - `src/styles/global.css` — the optical-bench theme (one dark palette, figure mounts, bench poses per section); `components.css` — shared component and case-page styles.
-- Motion: one fixed WebGL canvas interpolates between per-section poses (30 fps cap, adaptive resolution, SVG stills without WebGL or with Save-Data). The plate gallery script loads near `#work` on wide screens; Lenis loads for fine pointers. Reduced motion snaps the bench to section poses and disables continuous animation. No animation library.
+- Motion: one fixed WebGL canvas interpolates between per-section poses (30 fps cap, adaptive resolution, SVG stills without WebGL or with Save-Data). Lenis loads for fine pointers. No inline style attributes: the content security policy blocks them. Reduced motion snaps the bench to section poses and disables continuous animation. No animation library.
 
 No analytics, cookies or third-party requests: fonts are self-hosted through Fontsource.
 
