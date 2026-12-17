@@ -106,9 +106,9 @@ const rules = [
         {cards.map(({ p }, i) => <li><a href={`/projects/${p.id}/`}><span>Plate 0{i + 1}</span><b>{p.data.title}</b><em>{p.data.category.split(' / ')[0]} · {p.data.year.split(' ')[0]}</em></a></li>)}
       </ol>
     </div>
-    <div class="work-scroller" data-work-scroller>
+    <div class="work-scroller" data-work-scroller style={`--plates:${cards.length}`}>
     <div class="work-pin" data-work-pin>
-      <div class="work-rail wrap" aria-hidden="true"><span data-plate-count>Plate 01 / 03</span><i><b data-plate-bar></b></i><span>Scroll</span></div>
+      <div class="work-rail wrap" aria-hidden="true"><span data-plate-count>Plate 01 / 0{cards.length}</span><i><b data-plate-bar></b></i><span>Scroll</span></div>
       <div class="stack" data-track>
         {cards.map(({ p, media }, i) => {
           const v = p.data.evidence.find((e) => e.state === 'verified' || e.state === 'live');

@@ -158,7 +158,8 @@
 .case-cover .frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); background: var(--night); }
 .case-cover figcaption { margin-top: 10px; font-family: var(--mono); font-size: 0.7rem; color: var(--mute); }
 .case-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 110px); padding-bottom: clamp(80px, 10vw, 140px); }
-.case-aside { align-self: start; position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 22px; }
+/* A sidebar taller than the screen sticks by its bottom edge (--aside-h comes from the case page), so all of it can be read. */
+.case-aside { align-self: start; position: sticky; top: min(calc(var(--header-h) + 24px), calc(100vh - var(--aside-h, 0px) - 24px)); display: grid; gap: 22px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
 .chips li { border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 11px; font-size: 0.82rem; }
 .prose { font-size: 1.08rem; line-height: 1.68; color: var(--ink-2); max-width: 40em; }
@@ -168,7 +169,11 @@
 .prose strong { color: var(--ink); font-weight: 600; }
 .prose a { color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
 .prose a:hover { color: var(--signal-ink); }
-.prose ul { padding-left: 1.2em; margin-top: 0.8em; }
+.prose ul, .prose ol { padding-left: 1.2em; margin-top: 0.8em; }
+.prose ul + p, .prose ol + p { margin-top: 1em; }
+/* A phone screenshot is portrait: cap its height instead of stretching it over the column. The box keeps the
+   column width, so a lazy image still reserves its space before it loads. */
+.prose p > img { max-height: 44rem; object-fit: contain; }
 .case-stage { margin-bottom: clamp(40px, 6vw, 72px); }
 .next-case { border-top: 1px solid var(--line-2); padding-block: clamp(48px, 7vw, 96px); }
 .next-case a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow-wrap: anywhere; text-decoration: none; }
@@ -192,6 +197,7 @@
   .contract { grid-template-columns: 1fr; } .contract > div + div { border-left: 0; border-top: 1px solid var(--nline); }
   .ledger li { grid-template-columns: 1fr; gap: 4px; }
   .horizon-read { grid-template-columns: 1fr 1fr; } .horizon-read .cov { grid-column: 1 / -1; }
+  .horizon .axis text { font-size: 19px; } .horizon .axis text:last-child { transform: translateY(9px); }
   .mission { grid-template-columns: minmax(0, 1fr); }
   .mission-top { grid-template-columns: 1fr; } .node-owner, .node-director { justify-self: stretch; }
   .mission-wire { height: 18px; width: 1px; min-width: 0; justify-self: center; }

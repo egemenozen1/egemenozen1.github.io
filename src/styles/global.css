@@ -230,12 +230,13 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .ego-net .wide { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
 .ego-net .gate { border-style: dashed; border-color: var(--acc); color: var(--acc); }
 .ego-net .gate b { color: var(--acc); }
-/* Gallery (wide screens, motion allowed, JavaScript on): a sticky frame inside a scroller whose height is the
+/* Gallery (wide screens at least 600 px tall, motion allowed, JavaScript on): a sticky frame inside a scroller whose height is the
    sideways travel, computed here so the layout is final at first paint and never shifts. */
-@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1001px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   html.js .work:not(.no-gallery) { --pw: min(1240px, 84vw); --pg: 3vw; --pp: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); }
-  html.js .work:not(.no-gallery) .work-scroller { height: calc(100vh + 3 * var(--pw) + 2 * var(--pg) + 2 * var(--pp) - 100vw); }
-  html.js .work:not(.no-gallery) .work-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  html.js .work:not(.no-gallery) .work-scroller { height: calc(100vh + var(--plates) * var(--pw) + (var(--plates) - 1) * var(--pg) + 2 * var(--pp) - 100vw); }
+  /* clip, not hidden: a hidden frame is still scrollable, so keyboard focus would shift the plates inside it. */
+  html.js .work:not(.no-gallery) .work-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
   html.js .work:not(.no-gallery) .work-rail { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); }
   html.js .work:not(.no-gallery) .work-rail span:first-child { color: var(--fg); min-width: 9em; }
   html.js .work:not(.no-gallery) .work-rail i { position: relative; flex: 1; height: 1px; background: var(--line-2); }
@@ -243,6 +244,20 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   html.js .work:not(.no-gallery) .stack { display: flex; align-items: stretch; gap: var(--pg); width: max-content; max-width: none; margin: 0; padding-inline: var(--pp); will-change: transform; }
   html.js .work:not(.no-gallery) .pcard { width: var(--pw); min-height: min(74vh, 720px); flex: none; }
   html.js .work:not(.no-gallery) .mount > * { animation: none; }
+}
+/* Laptop heights (and narrower desktops up to 1079 px tall): tighter plates, so a whole plate fits the pinned frame.
+   Decided here, before first paint; home-motion only stacks the plates if longer content ever stops fitting. */
+@media (min-width: 1001px) and (min-height: 600px) and (max-height: 939px) and (prefers-reduced-motion: no-preference),
+  (min-width: 1001px) and (max-width: 1199px) and (min-height: 600px) and (max-height: 1079px) and (prefers-reduced-motion: no-preference) {
+  html.js .work:not(.no-gallery) { --pw: min(1240px, 92vw); }
+  html.js .work:not(.no-gallery) .work-rail { margin-bottom: 14px; }
+  html.js .work:not(.no-gallery) .pcard { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 2.6vw, 40px); padding: clamp(16px, 2.8vh, 32px) clamp(20px, 2.4vw, 36px); }
+  html.js .work:not(.no-gallery) .pcard h3 { font-size: clamp(2.2rem, 6vh, 3.6rem); margin: 8px 0 10px; }
+  html.js .work:not(.no-gallery) .pcard .thesis { font-size: 0.98rem; line-height: 1.4; }
+  html.js .work:not(.no-gallery) .pcard .facts { margin-top: 12px; }
+  html.js .work:not(.no-gallery) .pcard .facts li { padding-block: 5px; font-size: 0.8rem; line-height: 1.4; }
+  html.js .work:not(.no-gallery) .pcard .acts { padding-top: 14px; }
+  html.js .work:not(.no-gallery) .pcard .acts .btn { height: 38px; }
 }
 
 /* ---------- § 03 Open source: a numbered index ---------- */
@@ -283,7 +298,8 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .lab-card > p:last-child { color: var(--sub); }
 .lab-no { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc); }
 .lab-card.big { padding-top: 0; border-top: 0; gap: 0; }
-.lab-card.big .in { padding-top: 26px; display: grid; gap: 12px; }
+/* The card link covers the text block only, so the chart and its slider above stay usable. */
+.lab-card.big .in { position: relative; padding-top: 26px; display: grid; gap: 12px; }
 .lab-fig { display: grid; gap: 14px; }
 .lab-fig .horizon { position: relative; border: 1px solid var(--line-2); border-radius: 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 88%, transparent), color-mix(in srgb, var(--surface) 92%, transparent)); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 10%, transparent), 0 40px 90px -50px color-mix(in srgb, var(--acc) 45%, transparent); }
 .lab-fig .horizon::before { content: ''; position: absolute; inset: -1px -1px auto; height: 1px; background: var(--film); opacity: 0.7; border-radius: 6px 6px 0 0; }

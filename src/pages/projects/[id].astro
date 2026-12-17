@@ -107,3 +107,10 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
     </nav>
   </article>
 </BaseLayout>
+
+<script>
+  const aside = document.querySelector<HTMLElement>('.case-aside');
+  if (aside && 'ResizeObserver' in window) {
+    new ResizeObserver(() => aside.style.setProperty('--aside-h', `${aside.offsetHeight}px`)).observe(aside);
+  }
+</script>

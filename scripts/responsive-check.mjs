@@ -38,7 +38,8 @@ try {
   try {
     await until(() => {
       if (launchError) throw launchError;
-      assert.equal(browser.exitCode, null, 'Chromium exited before debugging was ready');
+      // Some Edge builds hand the session to another process and let the launcher exit with 0; the endpoint decides.
+      assert(browser.exitCode === null || browser.exitCode === 0, 'Chromium exited before debugging was ready');
       if (fs.existsSync(portFile)) {
         const [port, browserId] = fs.readFileSync(portFile, 'utf8').trim().split(/\r?\n/);
         if (port && browserId) endpoint = 'ws://127.0.0.1:' + port + browserId;
@@ -272,7 +273,133 @@ try {
   await csp();
   assert.deepEqual(failures, [], 'Unexpected JavaScript errors');
   console.log('Deferred plate gallery, copy email, CSP and browser console checks passed.');
+
+  // The interactive chart on the home page must receive its own clicks (a card-wide link once covered it).
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    await visit('/', width, height);
+    assert(await evaluate(`['#hz-range', '#lab .horizon svg'].every((selector) => {
+      const element = document.querySelector(selector);
+      element.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const box = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(box.left + box.width * 0.8, box.top + box.height / 2));
+    })`), `Home forecast chart and slider are clickable at ${width}px`);
+  }
+
+  // Navigation links land the section just under the header, with and without smooth scrolling.
+  await visit('/', 1440);
+  await until(() => evaluate('Boolean(window.lenis)'), 'desktop smooth scrolling');
+  // A same-document link: the header's "/#…" links would reload the page because this run adds a query string.
+  await evaluate("document.querySelector('.scroll-cue').click()");
+  await wait(400);
+  await until(() => evaluate('scrollY > 300 && !window.lenis.isScrolling'), 'anchor scroll settles', 150);
+  const landing = await evaluate("[document.querySelector('#story').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]");
+  assert(Math.abs(landing[0] - landing[1]) <= 2, 'Anchor lands under the header: ' + landing.join(' vs '));
+
+  // Plate gallery: common laptop heights keep it, no plate is taller than the pinned frame, and
+  // keyboard focus brings its plate into view instead of scrolling the clipped frame.
+  const openGallery = async (width, height) => {
+    await visit('/', width, height, false);
+    await evaluate("document.querySelector('#work').scrollIntoView({ behavior: 'instant' })");
+    await until(() => evaluate("document.querySelector('#work').classList.contains('is-gallery')"), 'gallery script');
+    await wait(400);
+  };
+  for (const [width, height] of [[1024, 600], [1280, 650], [1366, 657], [1536, 730], [1440, 900], [1024, 1000], [1920, 960]]) {
+    await openGallery(width, height);
+    const fit = await evaluate(`(() => {
+      const work = document.querySelector('#work'), rail = work.querySelector('.work-rail');
+      const track = work.querySelector('[data-track]'), scroller = work.querySelector('[data-work-scroller]');
+      return { gallery: !work.classList.contains('no-gallery'),
+        need: rail.offsetHeight + parseFloat(getComputedStyle(rail).marginBottom) + track.offsetHeight,
+        travel: scroller.offsetHeight - innerHeight, distance: track.scrollWidth - document.documentElement.clientWidth,
+        count: work.querySelector('[data-plate-count]').textContent, plates: track.children.length };
+    })()`);
+    assert(fit.gallery && fit.need <= height, `Gallery plates fit ${width}x${height}: ${JSON.stringify(fit)}`);
+    assert(Math.abs(fit.travel - fit.distance) <= 24, `Gallery scroll length matches its width: ${JSON.stringify(fit)}`);
+    assert(fit.count.endsWith('/ 0' + fit.plates), 'Gallery counter counts every plate: ' + fit.count);
+  }
+  // Too short for any plate: stacked from the first paint, so nothing moves when the gallery script arrives.
+  await visit('/', 1440, 500, false);
+  const lower = "document.querySelector('#open-source').getBoundingClientRect().top + scrollY";
+  await wait(400);
+  const early = await evaluate(lower);
+  await evaluate("document.querySelector('#work').scrollIntoView({ behavior: 'instant' })");
+  await until(() => evaluate("document.querySelector('#work').classList.contains('is-gallery')"), 'gallery script');
+  await wait(600);
+  const late = await evaluate(lower);
+  assert(await evaluate("getComputedStyle(document.querySelector('[data-work-pin]')).position === 'static'") && Math.abs(early - late) <= 2,
+    'A short screen keeps one stacked layout: ' + early + ' then ' + late);
+  // Longer plate content than the frame can hold falls back to the stacked layout instead of being cut off.
+  await openGallery(1440, 900);
+  await evaluate("document.querySelector('.pcard-text').insertAdjacentHTML('beforeend', '<div style=\"height:900px\"></div>'); dispatchEvent(new Event('resize'))");
+  await until(() => evaluate("document.querySelector('#work').classList.contains('no-gallery') && getComputedStyle(document.querySelector('[data-work-pin]')).position === 'static'"), 'oversized plate stacks the gallery');
+  await openGallery(1440, 900);
+  await evaluate("document.querySelector('.plate-index li:last-child a').focus({ preventScroll: true })");
+  const plateLinks = await evaluate("document.querySelectorAll('[data-pcard] a').length");
+  let visited = 0;
+  const focusState = () => evaluate(`(() => {
+    const element = document.activeElement, box = element.getBoundingClientRect();
+    return { plate: Boolean(element.closest('[data-pcard]')), label: element.textContent.trim(), left: box.left, right: box.right, top: box.top,
+      bottom: box.bottom, width: innerWidth, height: innerHeight, pinned: document.querySelector('[data-work-pin]').scrollLeft };
+  })()`);
+  const inView = (f) => f.pinned === 0 && f.left >= 0 && f.right <= f.width && f.top >= 0 && f.bottom <= f.height;
+  for (let step = 0; step <= plateLinks; step++) {
+    await key('Tab');
+    // The page moves a frame later; give a busy machine time, but a missing move never arrives.
+    let focus;
+    for (let tries = 0; tries < 40; tries++) {
+      await wait(80);
+      focus = await focusState();
+      if (!focus.plate || inView(focus)) break;
+    }
+    if (!focus.plate) break;
+    visited++;
+    assert(inView(focus), 'Keyboard focus is visible in the gallery: ' + JSON.stringify(focus));
+  }
+  assert(visited === plateLinks && plateLinks > 0, 'Every plate link was checked: ' + visited + ' of ' + plateLinks);
+  // Anything else that scrolls a plate into view (find in page, assistive tools) must not shift the frame either.
+  await evaluate("document.querySelector('[data-work-scroller]').scrollIntoView({ behavior: 'instant' })");
+  await wait(300);
+  assert.equal(await evaluate(`(() => {
+    document.querySelector('[data-pcard]:last-child h3 a').scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+    return document.querySelector('[data-work-pin]').scrollLeft;
+  })()`), 0, 'The pinned frame cannot be scrolled sideways');
+  await csp();
+  console.log('Home chart hit area, anchor landing and plate gallery fit and keyboard focus passed.');
+
+  // Case pages: readable chart labels on phones, spaced lists, phone screenshots at phone size, a readable sidebar.
+  await visit('/projects/pytorch-forecasting-tft/', 375, 812);
+  const label = await evaluate(`(() => {
+    const svg = document.querySelector('.horizon svg');
+    return parseFloat(getComputedStyle(svg.querySelector('.axis text')).fontSize) * svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+  })()`);
+  assert(label >= 8, 'Chart axis labels render at ' + label.toFixed(1) + 'px on a phone');
+  await visit('/projects/genomics-study-intelligence/', 1280, 650, false);
+  assert(await evaluate("[...document.querySelectorAll('.prose img')].every((image) => image.getBoundingClientRect().height > 100)"),
+    'Case study images reserve their space before they load');
+  await evaluate("document.querySelectorAll('.prose img').forEach((image) => { image.loading = 'eager'; })");
+  await until(() => evaluate("[...document.querySelectorAll('.prose img')].every((image) => image.complete && image.naturalWidth > 0)"), 'case study images');
+  const prose = await evaluate(`(() => {
+    const prose = document.querySelector('.prose');
+    const images = [...prose.querySelectorAll('img')];
+    const lists = [...prose.querySelectorAll(':scope > ul + p, :scope > ol + p')];
+    return { gap: Math.min(...lists.map((p) => p.getBoundingClientRect().top - p.previousElementSibling.getBoundingClientRect().bottom)),
+      indent: parseFloat(getComputedStyle(prose.querySelector('ol')).paddingLeft),
+      portrait: Math.max(...images.filter((i) => i.naturalHeight > i.naturalWidth).map((i) => i.getBoundingClientRect().height)) };
+  })()`);
+  assert(prose.gap >= 8 && prose.indent >= 12 && prose.portrait <= 720, 'Prose lists and phone screenshot: ' + JSON.stringify(prose));
+  await evaluate("window.scrollTo({ top: document.querySelector('.case-layout').offsetTop + 1400, behavior: 'instant' })");
+  await wait(300);
+  const aside = await evaluate("[document.querySelector('.case-aside').getBoundingClientRect().bottom, innerHeight]");
+  assert(aside[0] <= aside[1] + 1, 'The sidebar can be read to its end while the article scrolls: ' + aside.join(' vs '));
+  await csp();
+  assert.deepEqual(failures, [], 'Unexpected JavaScript errors');
+  console.log('Case page chart labels, prose lists, screenshot size and sidebar checks passed.');
 } finally {
+  // Closing through the debugging connection also ends a browser that outlived its launcher.
+  if (socket?.readyState === WebSocket.OPEN) {
+    socket.send(JSON.stringify({ id: 1e9, method: 'Browser.close' }));
+    await wait(500);
+  }
   socket?.close();
   browser.kill();
   await wait(250);
