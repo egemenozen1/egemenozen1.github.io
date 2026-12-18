@@ -1,5 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/geist';
@@ -10,10 +12,11 @@ import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 import serifFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 import sansFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-interface Props { title?: string; description?: string; noindex?: boolean; canonicalPath?: string; redirectTo?: string; }
-const { title = site.title, description = site.description, noindex = false, canonicalPath, redirectTo } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; canonicalPath?: string; redirectTo?: string; image?: ImageMetadata; }
+const { title = site.title, description = site.description, noindex = false, canonicalPath, redirectTo, image } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+// A case page shares its own cover, cropped to the 1200 × 630 social card; every other page shares the site card.
+const ogImage = new URL(image ? (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 })).src : '/og.png', Astro.site);
 const motionBoot = "document.documentElement.classList.add('js');";
 Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(motionBoot).digest('base64')}`);
 ---
@@ -51,7 +54,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(motionBoot).di
     <script is:inline set:html={motionBoot}></script>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url,
-      jobTitle: 'AI Engineer & Data Analyst', address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+      jobTitle: 'AI Engineer', address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
       sameAs: [site.github, site.linkedin], knowsLanguage: ['tr', 'en', 'de'],
       alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Berlin School of Business and Innovation' }, { '@type': 'CollegeOrUniversity', name: 'Istanbul Bilgi University' }],
     })} />
@@ -72,7 +75,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(motionBoot).di
         try {
           const { default: Scroll } = await import('lenis');
           if (!smooth.matches) return;
-          const lenis = new Scroll({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -72 } });
+          const lenis = new Scroll({ lerp: 0.1, wheelMultiplier: 1, anchors: true });
           host.lenis = lenis;
           if (document.querySelector('#mobile-menu[open]')) lenis.stop();
           let frame = 0, clock = 0, last = 0;

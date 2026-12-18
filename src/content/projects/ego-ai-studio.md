@@ -4,7 +4,7 @@ category: "Agent systems / AI automation"
 thesis: "A human-governed AI office: one Director, nine specialist agents, quality gates and an owner who approves everything irreversible."
 summary: "The personal AI operations system I designed and run for my own work. Specialist agents research, build, review and verify work through a mission log with quality gates — and nothing is sent, published, bought or pushed without me."
 year: "2026 — ongoing"
-role: "Founder · system design, engineering, operations"
+role: "Creator and solo developer · system design, engineering, operations"
 status: "Running locally · private source"
 order: 1
 flagship: true
@@ -24,7 +24,7 @@ evidence:
 ---
 ## What it is
 
-EGO AI Studio is the personal operations system I built for my own work under MITORIC: planning, projects, research, engineering, career and business operations. A Director — the main Claude Code session — receives an objective, breaks it into stages and assigns them to nine specialists: executive assistance, research and product analysis, software engineering, data and automation, product and UX, finance, business strategy, career, and quality and security review. Each specialist is a subagent with its own role, instructions and a deliberately narrow tool set: reviewers read and search, but cannot edit.
+EGO AI Studio is the personal operations system I built for my own work: planning, projects, research, engineering and career. A Director — the main Claude Code session — receives an objective, breaks it into stages and assigns them to nine specialists: executive assistance, research and product analysis, software engineering, data and automation, product and UX, finance, business strategy, career, and quality and security review. Each specialist is a subagent with its own role, instructions and a deliberately narrow tool set: reviewers read and search, but cannot edit.
 
 ## How a mission runs
 
@@ -34,7 +34,7 @@ In one recorded coordination test, run with the earlier six-specialist roster, t
 
 ## Knowledge and operations
 
-The office reads a curated Obsidian vault as its long-term memory and writes its own notes to a dedicated folder. Revenue and project operations — leads, qualification, estimates, proposals, milestones — run as modules with a locked, atomic, backed-up JSON store. A local Control Center shows today's work, the business pipeline, projects and knowledge in one place.
+The office reads a curated Obsidian vault as its long-term memory and writes its own notes to a dedicated folder. Project planning modules — estimates, proposals, milestones — use a locked, atomic, backed-up JSON store; none has handled a real client. A local Control Center shows today's work, projects and knowledge in one place.
 
 ## Why it matters for automation work
 

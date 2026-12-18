@@ -40,7 +40,7 @@ const captions = [
         {[0, 1].map((r) => (
           <g>
             <text class="lbl" x="40" y={98 + r * 74} text-anchor="end">S{r + 1}</text>
-            {Array.from({ length: 10 }, (_, c) => <rect class="cell" x={70 + c * 38} y={70 + r * 74} width="26" height="44" rx="3" style={`--k:${c + r * 10}`} />)}
+            {Array.from({ length: 10 }, (_, c) => <rect class="cell" x={70 + c * 38} y={70 + r * 74} width="26" height="44" rx="3" />)}
           </g>
         ))}
         <path class="hatch" d="M70 210 H448" />
@@ -63,7 +63,7 @@ const captions = [
         <path class="edge gate-line" d="M240 34 C470 40 470 200 444 238" />
         <g class="node owner"><rect x="196" y="12" width="88" height="24" rx="12" /><text x="240" y="28" text-anchor="middle">owner</text></g>
         <g class="node"><rect x="190" y="74" width="100" height="24" rx="12" /><text x="240" y="90" text-anchor="middle">director</text></g>
-        {specialists.map((s, i) => <g class="spec" style={`--k:${i}`}><circle cx={sx(i)} cy="174" r="6" /><text class="lbl" x={sx(i)} y="198" text-anchor="middle">{s}</text></g>)}
+        {specialists.map((s, i) => <g class="spec"><circle cx={sx(i)} cy="174" r="6" /><text class="lbl" x={sx(i)} y="198" text-anchor="middle">{s}</text></g>)}
         <g class="node gate"><rect x="336" y="234" width="128" height="24" rx="4" /><text x="400" y="250" text-anchor="middle">human gate</text></g>
         <text class="lbl" x="40" y="252">send · publish · buy · push →</text>
       </svg>

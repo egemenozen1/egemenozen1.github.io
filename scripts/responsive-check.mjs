@@ -38,7 +38,8 @@ try {
   try {
     await until(() => {
       if (launchError) throw launchError;
-      assert.equal(browser.exitCode, null, 'Chromium exited before debugging was ready');
+      // Some Edge builds hand the session to another process and let the launcher exit with 0; the endpoint decides.
+      assert(browser.exitCode === null || browser.exitCode === 0, 'Chromium exited before debugging was ready');
       if (fs.existsSync(portFile)) {
         const [port, browserId] = fs.readFileSync(portFile, 'utf8').trim().split(/\r?\n/);
         if (port && browserId) endpoint = 'ws://127.0.0.1:' + port + browserId;
@@ -91,7 +92,7 @@ try {
   });
 
   const evaluate = async (expression) => {
-    const res = await send('Runtime.evaluate', { expression, returnByValue: true });
+    const res = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     assert(!res.exceptionDetails, res.exceptionDetails?.exception?.description);
     return res.result.value;
   };
@@ -182,7 +183,7 @@ try {
   assert(await evaluate(`(() => {
     const control = document.querySelector('.horizon-control');
     const fallback = document.querySelector('[data-horizon-static]');
-    const chart = document.querySelector('.horizon svg');
+    const chart = document.querySelector('.horizon > svg');
     return getComputedStyle(control).display === 'none' && getComputedStyle(fallback).display !== 'none'
       && fallback.textContent.includes('12 hours ahead') && fallback.textContent.includes('all 24 horizons')
       && chart.querySelector('[data-o="line"]').getAttribute('x1') === chart.querySelector('[data-o="dtft"]').getAttribute('cx')
@@ -246,17 +247,33 @@ try {
   await send('Emulation.setEmulatedMedia', { features: [] });
   console.log(`Reduced-motion toolkit, mission transcript (${contrast.toFixed(2)}:1) and keyboard-operated forecast chart passed.`);
 
-  const resources = "performance.getEntriesByType('resource').some(r=>r.name.includes('/home-motion.'))";
-  await visit('/', 390);
-  await evaluate("document.querySelector('#work').scrollIntoView()");
-  await wait(500);
-  assert.equal(await evaluate(resources), false, 'Gallery chunk must not load on narrow screens');
+  // Home: three live demos straight under the hero, every project in one plain index, CV links that resolve to PDFs.
   await visit('/', 1440);
-  assert.equal(await evaluate(resources), false, 'Animation chunk loaded on the initial viewport');
-  await evaluate("document.querySelector('#work').scrollIntoView()");
-  await until(() => evaluate(resources), 'deferred gallery chunk');
-  await until(() => evaluate("document.querySelector('#work').classList.contains('is-gallery')"), 'plate gallery on wide screens');
+  assert(await evaluate(`(() => {
+    const cards = [...document.querySelectorAll('#work .pcard')];
+    const demos = cards.map((card) => card.querySelector('a[target="_blank"]')?.href);
+    const next = document.querySelector('.intro').nextElementSibling;
+    return next.id === 'work' && cards.length === 3
+      && JSON.stringify(demos) === JSON.stringify(['https://futureme-ai-6rgq.onrender.com/', 'https://ictavo.mitoric.com/', 'https://gsi-demo-55n.pages.dev/'])
+      && document.querySelectorAll('#projects .all-card').length === 10 && !document.querySelector('[data-work-scroller], .plate-index');
+  })()`), 'Flagship demos first, then the full project index');
+  const cvs = await evaluate(`Promise.all(['.nav-links', '.intro-acts', '.contact-actions'].map(async (where) => {
+    const links = [...document.querySelectorAll(where + ' a[href^="/cv/"]')];
+    const types = await Promise.all(links.map((a) => fetch(a.href).then((r) => r.ok && r.headers.get('content-type'))));
+    return links.length === 2 && types.every((t) => /pdf/.test(t || ''));
+  }))`);
+  assert(cvs.every(Boolean), 'English and German CV links in navigation, hero and contact: ' + JSON.stringify(cvs));
+  assert.equal(await evaluate("performance.getEntriesByType('resource').some((r) => r.name.includes('/home-motion.'))"), false, 'No gallery script any more');
   await csp();
+  // A 375 px phone sees the name, the role line and the first actions without scrolling.
+  for (const height of [667, 812]) {
+    await visit('/', 375, height);
+    const fold = await evaluate(`(() => {
+      const bottom = (s) => document.querySelector(s).getBoundingClientRect().bottom;
+      return { h1: bottom('#hero-title'), role: bottom('.intro-role'), cta: bottom('.intro-acts .btn'), height: innerHeight };
+    })()`);
+    assert(fold.h1 <= fold.height && fold.role <= fold.height && fold.cta <= fold.height, 'Above the fold at 375 px: ' + JSON.stringify(fold));
+  }
   await visit('/', 1440);
   assert(await evaluate("matchMedia('(pointer: fine)').matches"), 'Desktop browser profile must expose a fine pointer');
   await until(() => evaluate('Boolean(window.lenis)'), 'desktop smooth scrolling');
@@ -271,8 +288,75 @@ try {
   })()`), 'keyboard copy email or native text selection');
   await csp();
   assert.deepEqual(failures, [], 'Unexpected JavaScript errors');
-  console.log('Deferred plate gallery, copy email, CSP and browser console checks passed.');
+  console.log('Flagship demos, project index, CV links, 375 px fold, copy email, CSP and browser console checks passed.');
+
+  // The interactive chart on the home page must receive its own clicks (a card-wide link once covered it).
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    await visit('/', width, height);
+    assert(await evaluate(`['#hz-range', '#lab .horizon > svg'].every((selector) => {
+      const element = document.querySelector(selector);
+      element.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const box = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(box.left + box.width * 0.8, box.top + box.height / 2));
+    })`), `Home forecast chart and slider are clickable at ${width}px`);
+  }
+
+  // Navigation links land the section just under the header, with and without smooth scrolling.
+  await visit('/', 1440);
+  await until(() => evaluate('Boolean(window.lenis)'), 'desktop smooth scrolling');
+  // A same-document link: the header's "/#…" links would reload the page because this run adds a query string.
+  await evaluate("document.querySelector('.scroll-cue').click()");
+  await wait(400);
+  await until(() => evaluate('scrollY > 300 && !window.lenis.isScrolling'), 'anchor scroll settles', 150);
+  const landing = await evaluate("[document.querySelector('#work').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]");
+  assert(Math.abs(landing[0] - landing[1]) <= 2, 'Anchor lands under the header: ' + landing.join(' vs '));
+
+  // The optical bench stops animating where it is not exposed (here: the toolkit section) and resumes on scroll.
+  if (await evaluate("document.documentElement.classList.contains('no-bench')")) {
+    console.log('Bench pause: skipped, this browser has no hardware WebGL (no-bench fallback shown).');
+  } else {
+    await evaluate("window.__frames = 0; const raf = requestAnimationFrame; window.requestAnimationFrame = (f) => raf((t) => { window.__frames++; f(t); }); window.scrollTo({ top: document.querySelector('#toolkit').getBoundingClientRect().top + scrollY, behavior: 'instant' })");
+    await wait(800);
+    const idle = await evaluate('(async () => { const a = __frames; await new Promise((r) => setTimeout(r, 1000)); return __frames - a; })()');
+    assert(idle <= 2, 'Bench keeps animating while hidden: ' + idle + ' frames in 1 s');
+  }
+  await csp();
+  console.log('Home chart hit area, anchor landing and bench pause passed.');
+
+  // Case pages: readable chart labels on phones, spaced lists, phone screenshots at phone size, a readable sidebar.
+  await visit('/projects/pytorch-forecasting-tft/', 375, 812);
+  const label = await evaluate(`(() => {
+    const svg = document.querySelector('.horizon > svg');
+    return parseFloat(getComputedStyle(svg.querySelector('.axis text')).fontSize) * svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+  })()`);
+  assert(label >= 8, 'Chart axis labels render at ' + label.toFixed(1) + 'px on a phone');
+  await visit('/projects/genomics-study-intelligence/', 1280, 650, false);
+  assert(await evaluate("[...document.querySelectorAll('.prose img')].every((image) => image.getBoundingClientRect().height > 100)"),
+    'Case study images reserve their space before they load');
+  await evaluate("document.querySelectorAll('.prose img').forEach((image) => { image.loading = 'eager'; })");
+  await until(() => evaluate("[...document.querySelectorAll('.prose img')].every((image) => image.complete && image.naturalWidth > 0)"), 'case study images');
+  const prose = await evaluate(`(() => {
+    const prose = document.querySelector('.prose');
+    const images = [...prose.querySelectorAll('img')];
+    const lists = [...prose.querySelectorAll(':scope > ul + p, :scope > ol + p')];
+    return { gap: Math.min(...lists.map((p) => p.getBoundingClientRect().top - p.previousElementSibling.getBoundingClientRect().bottom)),
+      indent: parseFloat(getComputedStyle(prose.querySelector('ol')).paddingLeft),
+      portrait: Math.max(...images.filter((i) => i.naturalHeight > i.naturalWidth).map((i) => i.getBoundingClientRect().height)) };
+  })()`);
+  assert(prose.gap >= 8 && prose.indent >= 12 && prose.portrait <= 720, 'Prose lists and phone screenshot: ' + JSON.stringify(prose));
+  await evaluate("window.scrollTo({ top: document.querySelector('.case-layout').offsetTop + 1400, behavior: 'instant' })");
+  await wait(300);
+  const aside = await evaluate("[document.querySelector('.case-aside').getBoundingClientRect().bottom, innerHeight]");
+  assert(aside[0] <= aside[1] + 1, 'The sidebar can be read to its end while the article scrolls: ' + aside.join(' vs '));
+  await csp();
+  assert.deepEqual(failures, [], 'Unexpected JavaScript errors');
+  console.log('Case page chart labels, prose lists, screenshot size and sidebar checks passed.');
 } finally {
+  // Closing through the debugging connection also ends a browser that outlived its launcher.
+  if (socket?.readyState === WebSocket.OPEN) {
+    socket.send(JSON.stringify({ id: 1e9, method: 'Browser.close' }));
+    await wait(500);
+  }
   socket?.close();
   browser.kill();
   await wait(250);

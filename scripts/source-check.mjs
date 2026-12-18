@@ -6,18 +6,18 @@ let failures = 0;
 const fail = (msg) => { console.error(`FAIL ${msg}`); failures++; };
 
 const required = [
-  'astro.config.mjs', 'src/config/site.ts', 'src/config/legal.ts', 'src/content.config.ts',
+  'astro.config.mjs', 'src/config/site.ts', 'src/content.config.ts',
   'src/layouts/BaseLayout.astro', 'src/components/Header.astro', 'src/components/Footer.astro',
   'src/components/StoryCanvas.astro', 'src/components/EvidenceLedger.astro', 'src/components/MissionReplay.astro',
   'src/components/HorizonExplorer.astro',
-  'src/pages/index.astro', 'src/pages/projects/[id].astro', 'src/pages/404.astro', 'src/pages/impressum.astro',
+  'src/pages/index.astro', 'src/pages/projects/[id].astro', 'src/pages/404.astro',
   'src/pages/privacy.astro', 'src/pages/robots.txt.ts', 'src/pages/sitemap.xml.ts', 'src/styles/global.css',
   'src/data/metrics_by_horizon.csv', 'src/data/baseline.json', 'src/data/provenance.json',
   'public/favicon.svg', 'public/og.png', 'scripts/site-html-check.mjs', 'scripts/dist-check.mjs',
 ];
 for (const file of required) if (!fs.existsSync(file)) fail(`missing ${file}`);
 
-// Approved project set and order: four flagships (GSI added on the owner's release brief, 2026-12-07), the released
+// Approved project set and order (the home page shows FutureMe, Ictavo and GSI as live flagships): four flagships (GSI added on the owner's release brief, 2026-12-07), the released
 // open-source tools, then the lab.
 const expected = ['ego-ai-studio', 'ictavo', 'futureme-ai', 'genomics-study-intelligence', 'prepublic', 'ai-session-doctor', 'ai-config-inspector', 'pytorch-forecasting-tft', 'recommendation-systems', 'antidepressant-binding-mechanisms'];
 const md = fs.readdirSync('src/content/projects').filter((f) => f.endsWith('.md'));
@@ -39,10 +39,18 @@ const visible = [index, ...md.map((f) => read(`src/content/projects/${f}`)), ...
 if (/walmart/i.test(visible)) fail('the removed Walmart project is referenced');
 if (/contract[- ]scanner/i.test(visible)) fail('Contract Scanner is not publicly reachable and must not be linked');
 if (!index.includes('MSc Data Analytics — BSBI Berlin') || !index.includes('BSc Genetics & Bioengineering — Istanbul Bilgi University')) fail('approved degree names are missing');
-const legal = read('src/config/legal.ts');
-if (!read('src/pages/impressum.astro').includes('providerAddress') || /straße|\d{5}\s+Berlin/i.test(visible) || !/\d{5}\s+Berlin/.test(legal)) fail('the postal address must appear only on the Impressum page');
+if (!index.includes('Teleperformance (formerly Majorel), Berlin<small>03/2025 — 09/2026')) fail('work history must match the CVs (Teleperformance 03/2025 – 09/2026)');
+// Owner decision 2026-12-18: no Impressum and no postal address; the public contact is the email address.
+const everything = [visible, read('src/layouts/BaseLayout.astro'), read('src/config/site.ts'), read('src/components/Footer.astro'), read('src/pages/privacy.astro')].join('\n');
+if (fs.existsSync('src/pages/impressum.astro') || /straße|strasse|\b\d{5}\s+Berlin|impressum/i.test(everything)) fail('no Impressum page and no postal address');
 const footer = read('src/components/Footer.astro');
-if (!footer.includes('/impressum/') || !footer.includes('/privacy/')) fail('footer must link the Impressum and privacy pages');
+if (!footer.includes('/privacy/') || !footer.includes('mailto:')) fail('footer must link the privacy page and the email address');
+// CV alignment 2026-12-17: positioning, role and offer must match the final CVs.
+if (/data analyst|\bfounder\b|for businesses|hire \/ automate|describe your process|MITORIC|garden leave/i.test(everything.replace(/https:\/\/ictavo\.mitoric\.com\/?/g, ''))) fail('copy contradicts the final CVs (role, positioning or service offer)');
+if (!read('src/config/site.ts').includes('AI Engineer · Applied AI, Agentic Systems & AI Automation')) fail('the CV headline is missing');
+// Every project title can morph into its case page: one view-transition rule per project, no inline styles.
+for (const f of md) if (!read('src/styles/global.css').includes(`[data-vt='${f.replace(/\.md$/, '')}']`)) fail(`${f} has no view-transition rule`);
+if (/\sstyle=/.test(visible + read('src/pages/projects/[id].astro') + read('src/pages/privacy.astro'))) fail('inline style attribute: the content security policy blocks them');
 if (/10\+ projects|lorem ipsum|example\.com|salary|€\s?\d{2}K|Madrid/i.test(visible)) fail('placeholder, unverified or private claim detected');
 if (/Projeler|Eğitim|İletişim|Türkçe|Hakkında/.test(visible)) fail('Turkish UI copy remains; the public interface is English');
 

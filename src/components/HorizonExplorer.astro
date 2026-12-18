@@ -18,7 +18,7 @@ const s = data[start - 1];
   <div class="horizon-read">
     <div class="tft"><small>TFT MAE</small><b data-o="tft">{s.tft.toFixed(3)}</b></div>
     <div class="per"><small>Persistence MAE</small><b data-o="per">{s.per.toFixed(3)}</b></div>
-    <div class="cov"><small>80% interval covers</small><b data-o="cov">{(s.cov * 100).toFixed(1)}%</b><div class="cov-bar" aria-hidden="true"><span data-o="bar" style={`width:${s.cov * 100}%`}></span><i title="nominal 80%"></i></div></div>
+    <div class="cov"><small>80% interval covers</small><b data-o="cov">{(s.cov * 100).toFixed(1)}%</b><div class="cov-bar" aria-hidden="true"><svg viewBox="0 0 100 8" preserveAspectRatio="none" focusable="false"><rect data-o="bar" height="8" rx="2" width={(s.cov * 100).toFixed(1)} /></svg><i title="nominal 80%"></i></div></div>
   </div>
   <svg viewBox="0 0 600 240" role="img" aria-labelledby="hz-title hz-desc">
     <title id="hz-title">Mean absolute error by forecast horizon, TFT versus persistence</title>
@@ -58,7 +58,7 @@ const s = data[start - 1];
       o('tft').textContent = d.tft.toFixed(3);
       o('per').textContent = d.per.toFixed(3);
       o('cov').textContent = `${(d.cov * 100).toFixed(1)}%`;
-      (o('bar') as HTMLElement).style.width = `${d.cov * 100}%`;
+      o('bar').setAttribute('width', (d.cov * 100).toFixed(1));
       o('h').textContent = `${d.h}h ahead`;
       input.setAttribute('aria-valuetext', `${d.h} hours ahead`);
       const diff = (1 - d.tft / d.per) * 100;
@@ -69,7 +69,7 @@ const s = data[start - 1];
       o('dtft').setAttribute('cy', String(y(d.tft)));
     };
     input.addEventListener('input', update);
-    const svg = root.querySelector('svg')!;
+    const svg = root.querySelector<SVGSVGElement>(':scope > svg')!;
     svg.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect();
       const vx = ((e.clientX - r.left) / r.width) * 600;

@@ -43,6 +43,11 @@ for(const file of pages){
         !scriptDirective?.includes("'self'") || /'unsafe-inline'|'unsafe-eval'/.test(scriptDirective)) {
       fail(`${rel}: expected an early content security policy with restricted scripts`);
     }
+    if (/'unsafe-inline'/.test(policy?.[0] ?? '')) fail(`${rel}: the content security policy allows inline styles or scripts`);
+    if (/<[a-z][^>]*\sstyle\s*=/i.test(html)) fail(`${rel}: inline style attribute (blocked by the content security policy)`);
+    // CV alignment (2026-12-17) and the owner's decision to drop the Impressum (2026-12-18).
+    const text = html.replace(/https:\/\/ictavo\.mitoric\.com\/?/g, '');
+    if (/data analyst|\bfounder\b|for businesses|hire \/ automate|MITORIC|impressum|garden leave|geburtsdatum|date of birth|\+49/i.test(text)) fail(`${rel}: copy that contradicts the final CVs or exposes private data`);
   }
   if(!/<html\s+lang="en"/i.test(html))fail(`${rel}: missing HTML language`);
   if(!/<meta\s+name="viewport"/i.test(html))fail(`${rel}: missing responsive viewport`);
@@ -74,6 +79,13 @@ for(const file of pages){
       if(!idsThere.includes(hash))fail(`${rel}: missing #${hash} anchor in ${href}`);
     }
   }
+}
+if (production) {
+  // Only the two owner-approved web CVs are published, and both are real PDFs.
+  const cvDir = path.join(root, 'cv');
+  const cvs = fs.existsSync(cvDir) ? fs.readdirSync(cvDir).sort() : [];
+  if (JSON.stringify(cvs) !== JSON.stringify(['Egemen_Oezen_CV_EN.pdf', 'Egemen_Oezen_Lebenslauf_DE.pdf'])) fail(`cv/: unexpected files ${cvs.join(', ')}`);
+  for (const f of cvs) if (fs.readFileSync(path.join(cvDir, f)).subarray(0, 5).toString() !== '%PDF-') fail(`cv/${f}: not a PDF`);
 }
 console.log(`HTML audit: ${pages.length} pages, ${failures} failure(s).`);
 if(failures)process.exit(1);

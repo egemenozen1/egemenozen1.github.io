@@ -48,6 +48,15 @@ What changed since I last looked, what may explain it, what did it do to my hold
 
 In the local app, market data comes from CoinGecko, the ECB, the Federal Reserve and GDELT, cached in memory with timestamps and backoff; unreliable sources degrade to a stated gap. The accounting engine and ledger schema stayed unchanged through the rebuild. An optional model narrative receives public evidence only, and an answer is shown only if every statement cites that evidence and contains no advice, prediction or unhedged cause.
 
+## Try it in two minutes
+
+1. **The week**: read the one sentence, then drag the line to replay the week.
+2. **Your beat**: choose *Try it with a sample portfolio* to see what moved the invented holdings.
+3. **Why?** on one holding: check which explanations fit and which do not.
+4. **Ahead**: the next official dates beside the holdings they can reach.
+
+The first visit downloads about 11 MB to run the calculations in your browser.
+
 ## Limits
 
 The full application is local and single-user. The public demo has live public data but a sample portfolio, no accounts and no AI, keeps records in one browser and downloads about 11 MB on the first visit. When a source is unavailable it shows the last answer with its age, or a stated gap, never an invented value. In the local app, live data covers crypto and official macro sources; stocks, ETFs and gold can be recorded but have no live feed. Portfolio returns are not computed because cash flows are outside the ledger. Real holdings in the new screens, a screen reader and a physical phone have not been tested.

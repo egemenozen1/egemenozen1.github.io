@@ -1,21 +1,23 @@
 ---
 import { nav, site } from '../config/site';
-const links = [...nav, { href: '/#contact', label: 'Contact' }];
+const cvLinks = [{ href: site.cv.en, label: 'CV', lang: undefined }, { href: site.cv.de, label: 'Lebenslauf', lang: 'de' }];
+const links = [...nav, ...cvLinks, { href: '/#contact', label: 'Contact', lang: undefined }];
 ---
 <a href="#main" class="skip">Skip to content</a>
-<header class="site-header" style="view-transition-name: site-header">
+<header class="site-header">
   <span class="progress" aria-hidden="true"></span>
   <div class="wrap">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">EÖ</span><span class="brand-name">Egemen Özen</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {cvLinks.map(({ href, label, lang }) => <a class="nav-cv" href={href} lang={lang} hreflang={lang}>{label}<span class="sr-only"> (PDF)</span></a>)}
       <a class="nav-cta" href="/#contact">Contact</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
     <details class="menu-fallback">
       <summary>Menu</summary>
       <nav aria-label="Mobile navigation">
-        {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+        {links.map(({ href, label, lang }) => <a href={href} lang={lang}>{label}</a>)}
       </nav>
     </details>
   </div>
@@ -23,7 +25,7 @@ const links = [...nav, { href: '/#contact', label: 'Contact' }];
 <dialog class="mobile-menu" id="mobile-menu" aria-label="Site menu" data-lenis-prevent>
   <button class="close" type="button" autofocus>Close</button>
   <nav aria-label="Mobile navigation">
-    {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    {links.map(({ href, label, lang }) => <a href={href} lang={lang}>{label}</a>)}
   </nav>
   <p class="eyebrow"><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> · <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a> · Berlin, Germany</p>
 </dialog>

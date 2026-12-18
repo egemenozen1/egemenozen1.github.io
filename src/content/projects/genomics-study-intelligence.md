@@ -21,7 +21,7 @@ evidence:
   - state: by-design
     text: "Invalid designs produce a blocking finding and no differential-expression numbers. Statistics come from established libraries; GSI does not re-implement DESeq2."
   - state: limit
-    text: "Research use only, not for clinical or diagnostic decisions. Results are reproducible within one platform; on macOS arm64 PyDESeq2 differs at about 1e-5 and borderline calls can change. An optional AI research copilot exists but is off by default and has not been evaluated against a real model."
+    text: "Research use only, not for clinical or diagnostic decisions. Results are reproducible within one platform; on macOS arm64 PyDESeq2 differs at about 1e-5 and borderline calls can change. An optional AI copilot is off by default and not in the demo; small real-model checks found failures and did not judge usefulness."
   - state: private
     text: "The source and the full workspace (uploads, saved studies, literature evidence, optional R methods) are private and run locally."
 cover: "../../assets/work/gsi-de.png"
@@ -66,13 +66,19 @@ The synthetic example puts every knockout sample in one sequencing run and every
 
 ## Where three fields meet
 
-Genetics & Bioengineering supplies the questions — replication, controls, confounding, what a fold change can mean biologically. Data Analytics supplies the statistics and their validation. AI Engineering shows in how the system is built and governed: an agent-assisted development process with tests as gates, and an optional research copilot designed to cite only the study's own results (off by default and not yet evaluated with a real model).
+Genetics & Bioengineering supplies the questions — replication, controls, confounding, what a fold change can mean biologically. Data Analytics supplies the statistics and their validation. AI Engineering shows in how the system is built and governed: an agent-assisted development process with tests as gates, and an optional research copilot designed to cite only the study's own results (off by default, with only small checks on real models so far).
 
 ## The demo and the real application
 
 The [public demo](https://gsi-demo-55n.pages.dev/) serves analyses that the unchanged research engine computed in advance; it labels them as precomputed and refuses any configuration that was not precomputed. The full workspace runs locally: your own files, saved studies and comparisons, literature evidence, optional R methods (mixed models, length-corrected GO) and reproducibility packages.
 
 ![The demo on a 390 px phone screen: example study and model selection above the result.](../../assets/work/gsi-mobile.png)
+
+## Try it in two minutes
+
+1. **Pasilla**: read the verdict and its two caveats before looking at any p-value.
+2. **Confounded design**: the demo refuses to produce a differential-expression table and says why.
+3. Back on **Pasilla**: open differential expression, then the provenance record.
 
 ## Limits and next steps
 

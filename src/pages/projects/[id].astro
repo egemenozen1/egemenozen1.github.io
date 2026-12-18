@@ -23,16 +23,16 @@ const evidence = isForecast
   ? [...d.evidence, { state: 'limit' as const, text: `${forecast.persistenceResult}. Single-site experiment; training was not re-run for this portfolio.` }]
   : d.evidence;
 const long = d.title.length > 34;
-const kind = d.tool ? 'Tool' : d.flagship ? 'Plate' : 'Experiment';
+const kind = d.tool ? 'Tool' : d.flagship ? 'Project' : 'Experiment';
 const back = d.tool ? { href: '/#open-source', label: 'Open-source developer tools' }
-  : d.flagship ? { href: '/#work', label: 'What I’ve built' } : { href: '/#lab', label: 'From the lab' };
+  : d.flagship ? { href: '/#projects', label: 'All projects' } : { href: '/#lab', label: 'From the lab' };
 ---
-<BaseLayout title={`${d.title} — Egemen Özen`} description={d.summary}>
+<BaseLayout title={`${d.title} — Egemen Özen`} description={d.summary} image={d.cover}>
   <article>
     <header class="wrap case-hero">
       <a class="crumb eyebrow" href={back.href}>← {back.label}</a>
       <p class="eyebrow marker case-marker"><b>{kind} · Case study</b>{d.category} · {d.year}</p>
-      <h1 class:list={['case-title', { long, 'recommendation-title': project.id === 'recommendation-systems' }]} style={`view-transition-name: t-${project.id}`}>{d.title}</h1>
+      <h1 class:list={['case-title', { long, 'recommendation-title': project.id === 'recommendation-systems' }]} data-vt={project.id}>{d.title}</h1>
       <p class="case-thesis">{d.thesis}</p>
       {d.tool && <p class="tool-cmd case-cmd"><code>{d.tool.command}</code></p>}
       <dl class="case-facts">
@@ -66,7 +66,7 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
       <aside class="case-aside" aria-label="Project evidence and stack">
         <EvidenceLedger items={evidence} />
         <div>
-          <p class="eyebrow" style="margin-bottom:10px">Stack</p>
+          <p class="eyebrow chips-head">Stack</p>
           <ul class="chips" role="list">{d.technologies.map((t) => <li>{t}</li>)}</ul>
         </div>
       </aside>
@@ -107,3 +107,10 @@ const back = d.tool ? { href: '/#open-source', label: 'Open-source developer too
     </nav>
   </article>
 </BaseLayout>
+
+<script>
+  const aside = document.querySelector<HTMLElement>('.case-aside');
+  if (aside && 'ResizeObserver' in window) {
+    new ResizeObserver(() => aside.style.setProperty('--aside-h', `${aside.offsetHeight}px`)).observe(aside);
+  }
+</script>
