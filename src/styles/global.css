@@ -139,6 +139,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 [data-vt='pytorch-forecasting-tft'] { view-transition-name: t-pytorch-forecasting-tft; }
 [data-vt='recommendation-systems'] { view-transition-name: t-recommendation-systems; }
 [data-vt='antidepressant-binding-mechanisms'] { view-transition-name: t-antidepressant-binding-mechanisms; }
+[data-vt='quote-desk'] { view-transition-name: t-quote-desk; }
 
 /* ---------- Opening: the specimen on the bench (approved composition) ---------- */
 [data-bench] { --b-cx: 0.5; --b-cy: 0.5; --b-scale: 0.6; --b-tilt: 1.2; --b-roll: 0; --b-floor: 0; --b-expose: 0; --b-at: 0; }

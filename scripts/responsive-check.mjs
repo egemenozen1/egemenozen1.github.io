@@ -117,7 +117,7 @@ try {
     await send('Input.dispatchKeyEvent', { ...event, type: 'keyUp' });
   };
 
-  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/genomics-study-intelligence/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/'];
+  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/genomics-study-intelligence/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/', '/projects/quote-desk/'];
   const widths = [320, 360, 390, 721, 768, 1280, 1440];
   let viewportChecks = 0;
   for (const route of routes) {
@@ -255,8 +255,9 @@ try {
     const next = document.querySelector('.intro').nextElementSibling;
     return next.id === 'work' && cards.length === 3
       && JSON.stringify(demos) === JSON.stringify(['https://futureme-ai-6rgq.onrender.com/', 'https://ictavo.mitoric.com/', 'https://gsi-demo-55n.pages.dev/'])
-      && document.querySelectorAll('#projects .all-card').length === 10 && !document.querySelector('[data-work-scroller], .plate-index');
+      && document.querySelectorAll('#projects .all-card').length === 11 && !document.querySelector('[data-work-scroller], .plate-index');
   })()`), 'Flagship demos first, then the full project index');
+  assert(await evaluate("['#projects', '#about'].every((s) => document.querySelector(s + ' a[href=\"/projects/quote-desk/\"]')?.getBoundingClientRect().width > 0)"), 'Quote Desk is linked from the project index and from "What I can build"');
   const cvs = await evaluate(`Promise.all(['.nav-links', '.intro-acts', '.contact-actions'].map(async (where) => {
     const links = [...document.querySelectorAll(where + ' a[href^="/cv/"]')];
     const types = await Promise.all(links.map((a) => fetch(a.href).then((r) => r.ok && r.headers.get('content-type'))));
