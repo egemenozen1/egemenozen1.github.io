@@ -1,17 +1,19 @@
 ---
 title: "Ictavo"
 category: "Data product / market intelligence"
-thesis: "The signal behind the noise: each screen answers one question in one big sentence — what happened this week, what changed for you, why it may have happened, and what is ahead."
+thesis: "Shows what happened on the markets this week and what may explain it. Every number comes with its source and age, and missing data is named."
 summary: "A market app that replays the week hour by hour, splits changes in your holdings into price, exchange-rate and transaction effects, and tests possible causes one by one — without investment advice or trading. A research lab adds backtests and probabilistic forecasts that are checked against a naive benchmark and state their limits. The public demo runs it in your browser with live public market data and a sample portfolio."
 year: "2026"
 role: "Product direction, data rules and full-stack build, with AI-assisted development"
 status: "Public demo with live public data · private source"
 liveUrl: "https://ictavo.mitoric.com/"
-order: 2
+order: 3
 flagship: true
 disciplines: ["Data Analytics", "Product Development", "AI Engineering"]
 technologies: ["React", "TypeScript", "Python", "FastAPI", "SQLite", "Motion", "Lenis", "Pyodide (WebAssembly)", "Cloudflare Pages, Functions & Workers KV", "CoinGecko, ECB, Fed, SEC & GDELT data"]
 evidence:
+  - state: verified
+    text: "Optional AI narrative, tested with Claude Haiku on eight synthetic scenarios, three runs each (December 2026): one added repair step raised the answers that passed every check from 16 to 19 up to 22 of 24. No accepted answer contained an invented figure or advice."
   - state: verified
     text: "530 backend tests, 30 browser-engine tests, 31 tests for the live-data function and the type check pass, with 21 local and 14 demo browser journeys; CI green (4 December 2026)."
   - state: live
@@ -23,7 +25,7 @@ evidence:
   - state: by-design
     text: "Each possible cause is tested separately and stamped Fits, Partly, Doesn't fit or Can't check. Fitting the evidence is not presented as proof."
   - state: limit
-    text: "The optional AI narrative is off by default and no successful model answer has been verified yet; the rules-based reading is used."
+    text: "The optional AI narrative is off in the public demo; the rules-based reading is used there. It was tested only on small synthetic sets, not with real users."
   - state: private
     text: "The source is private. Provider terms were reviewed from public documents; written confirmation from a data provider and a legal review of the terms and privacy pages are still open."
 cover: "../../assets/work/ictavo-week.png"

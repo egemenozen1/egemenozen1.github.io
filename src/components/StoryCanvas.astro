@@ -1,5 +1,5 @@
 ---
-// Fig. 02a–c: one glass instrument panel beside the story, one figure per chapter, drawn from facts on the page.
+// Fig. 10a–c: one glass instrument panel beside the story, one figure per chapter, drawn from facts on the page.
 //   a · senior design: ten compounds docked against two transporter structures (scores withheld on purpose)
 //   b · the TFT experiment: mean absolute error by horizon against persistence (committed data)
 //   c · EGO AI Studio: owner → director → nine specialists, with a human gate on irreversible actions
@@ -23,11 +23,11 @@ const sx = (i: number) => 40 + i * 50;
 // ruler: 2017 → 2026
 const R0 = 20, R1 = 460;
 const yr = (v: number) => R0 + ((v - 2017) / 9.9) * (R1 - R0);
-const segments = [[2017, 2023, 'BSc · Istanbul'], [2023, 2024.2, 'MSc · Berlin'], [2026, 2026.9, 'AI systems']] as const;
+const segments = [[2017, 2023, 'BSc · Istanbul'], [2023, 2024.2, 'MSc · Berlin'], [2025.17, 2026.9, 'Moderation, then AI']] as const;
 const captions = [
-  ['Fig. 02a — Senior design', 'Ten compounds docked against two transporter structures. The scores stay out: a computational score is not a clinical result.'],
-  ['Fig. 02b — TFT vs persistence', `Mean absolute error by forecast horizon. 7.8% lower on average — and ${forecast.persistenceResult.toLowerCase()}.`],
-  ['Fig. 02c — A governed office', 'One Director, nine specialists who never call each other, and a human gate on send · publish · buy · push.'],
+  ['Fig. 10a — Senior design', 'Ten compounds docked against two transporter structures. The scores stay out: a computational score is not a clinical result.'],
+  ['Fig. 10b — TFT vs persistence', `Mean absolute error by forecast horizon. 7.8% lower on average — and ${forecast.persistenceResult.toLowerCase()}.`],
+  ['Fig. 10c — A governed office', 'One Director, nine specialists who never call each other, and a human gate on send · publish · buy · push.'],
 ];
 ---
 <div class="story-visual" aria-hidden="true" data-story-visual data-active="0" data-captions={JSON.stringify(captions)}>

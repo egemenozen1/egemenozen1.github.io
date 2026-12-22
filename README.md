@@ -1,6 +1,6 @@
 # Egemen Özen — portfolio
 
-Static Astro site for `https://egemenozen1.github.io/`: AI engineering, automation, data analytics and product work, presented with an evidence ledger per project.
+Static Astro site for `https://egemenozen1.github.io/`: AI quality and automation projects for a job search, with an evidence ledger per project.
 
 ```bash
 npm ci

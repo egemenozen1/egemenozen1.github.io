@@ -117,7 +117,7 @@ try {
     await send('Input.dispatchKeyEvent', { ...event, type: 'keyUp' });
   };
 
-  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/genomics-study-intelligence/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/', '/projects/quote-desk/'];
+  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/genomics-study-intelligence/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/', '/projects/quote-desk/', '/projects/ai-security-evaluation/'];
   const widths = [320, 360, 390, 721, 768, 1280, 1440];
   let viewportChecks = 0;
   for (const route of routes) {
@@ -235,7 +235,7 @@ try {
     const kit = document.querySelector('[data-kit]');
     const bounds = kit.getBoundingClientRect();
     const items = [...kit.querySelectorAll('li')];
-    return items.length === 14 && items.every((item) => {
+    return items.length === 15 && items.every((item) => {
       const rect = item.getBoundingClientRect();
       return rect.width > 0 && rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
     });
@@ -247,17 +247,19 @@ try {
   await send('Emulation.setEmulatedMedia', { features: [] });
   console.log(`Reduced-motion toolkit, mission transcript (${contrast.toFixed(2)}:1) and keyboard-operated forecast chart passed.`);
 
-  // Home: three live demos straight under the hero, every project in one plain index, CV links that resolve to PDFs.
+  // Home: three live demos linked in the hero, the proof for both role families next, then the demo cards, every project in one plain index, CV links that resolve to PDFs.
   await visit('/', 1440);
   assert(await evaluate(`(() => {
     const cards = [...document.querySelectorAll('#work .pcard')];
     const demos = cards.map((card) => card.querySelector('a[target="_blank"]')?.href);
     const next = document.querySelector('.intro').nextElementSibling;
-    return next.id === 'work' && cards.length === 3
-      && JSON.stringify(demos) === JSON.stringify(['https://futureme-ai-6rgq.onrender.com/', 'https://ictavo.mitoric.com/', 'https://gsi-demo-55n.pages.dev/'])
-      && document.querySelectorAll('#projects .all-card').length === 11 && !document.querySelector('[data-work-scroller], .plate-index');
-  })()`), 'Flagship demos first, then the full project index');
-  assert(await evaluate("['#projects', '#about'].every((s) => document.querySelector(s + ' a[href=\"/projects/quote-desk/\"]')?.getBoundingClientRect().width > 0)"), 'Quote Desk is linked from the project index and from "What I can build"');
+    const live = JSON.stringify(['https://ictavo.mitoric.com/', 'https://futureme-ai-6rgq.onrender.com/', 'https://gsi-demo-55n.pages.dev/']);
+    const hero = [...document.querySelectorAll('.intro a[target="_blank"]')].map((a) => a.href);
+    return next.id === 'proof' && next.nextElementSibling.id === 'work' && cards.length === 3
+      && JSON.stringify(demos) === live && JSON.stringify(hero) === live
+      && document.querySelectorAll('#projects .all-card').length === 12 && !document.querySelector('[data-work-scroller], .plate-index');
+  })()`), 'Demos in the hero, proof next, then the demo cards and the full project index');
+  assert(await evaluate("['quote-desk', 'ai-security-evaluation'].every((id) => ['#projects', '#proof'].every((s) => document.querySelector(s + ' a[href=\"/projects/' + id + '/\"]')?.getBoundingClientRect().width > 0))"), 'Both proof projects are linked from the proof section and the project index');
   const cvs = await evaluate(`Promise.all(['.nav-links', '.intro-acts', '.contact-actions'].map(async (where) => {
     const links = [...document.querySelectorAll(where + ' a[href^="/cv/"]')];
     const types = await Promise.all(links.map((a) => fetch(a.href).then((r) => r.ok && r.headers.get('content-type'))));
@@ -266,14 +268,14 @@ try {
   assert(cvs.every(Boolean), 'English and German CV links in navigation, hero and contact: ' + JSON.stringify(cvs));
   assert.equal(await evaluate("performance.getEntriesByType('resource').some((r) => r.name.includes('/home-motion.'))"), false, 'No gallery script any more');
   await csp();
-  // A 375 px phone sees the name, the role line and the first actions without scrolling.
+  // A 375 px phone sees the name, the role line, the message and the first actions without scrolling.
   for (const height of [667, 812]) {
     await visit('/', 375, height);
     const fold = await evaluate(`(() => {
       const bottom = (s) => document.querySelector(s).getBoundingClientRect().bottom;
-      return { h1: bottom('#hero-title'), role: bottom('.intro-role'), cta: bottom('.intro-acts .btn'), height: innerHeight };
+      return { h1: bottom('#hero-title'), role: bottom('.intro-role'), cta: bottom('.intro-acts .btn'), pitch: bottom('.pitch'), height: innerHeight };
     })()`);
-    assert(fold.h1 <= fold.height && fold.role <= fold.height && fold.cta <= fold.height, 'Above the fold at 375 px: ' + JSON.stringify(fold));
+    assert(fold.h1 <= fold.height && fold.role <= fold.height && fold.pitch <= fold.height && fold.cta <= fold.height, 'Above the fold at 375 px: ' + JSON.stringify(fold));
   }
   await visit('/', 1440);
   assert(await evaluate("matchMedia('(pointer: fine)').matches"), 'Desktop browser profile must expose a fine pointer');
@@ -309,7 +311,7 @@ try {
   await evaluate("document.querySelector('.scroll-cue').click()");
   await wait(400);
   await until(() => evaluate('scrollY > 300 && !window.lenis.isScrolling'), 'anchor scroll settles', 150);
-  const landing = await evaluate("[document.querySelector('#work').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]");
+  const landing = await evaluate("[document.querySelector('#proof').getBoundingClientRect().top, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]");
   assert(Math.abs(landing[0] - landing[1]) <= 2, 'Anchor lands under the header: ' + landing.join(' vs '));
 
   // The optical bench stops animating where it is not exposed (here: the toolkit section) and resumes on scroll.

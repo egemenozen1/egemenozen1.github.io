@@ -10,6 +10,7 @@ import { forecast } from '../data/forecast';
 import mpShot from '../assets/work/ictavo-week.png';
 import fmShot from '../assets/work/futureme-home.png';
 import gsiShot from '../assets/work/gsi-de.png';
+import quoteShot from '../assets/work/quote-desk-approval.png';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const get = (id: string) => all.find((p) => p.id === id)!;
@@ -24,31 +25,31 @@ const steps = [
     proof: [['senior design', 'molecular docking of ten compounds against two transporter structures'], ['the lesson', 'a computational score is not a clinical result — so the numbers stay out of the portfolio']] },
   { yr: '2023 — 2024 · Berlin', h: 'Then the strands became data.', p: 'MSc Data Analytics at BSBI Berlin. Machine learning, deep learning, NLP — and the discipline of measuring a model against something simpler before trusting it.',
     proof: [['tft experiment', '7.8% lower average error than persistence'], ['and the catch', `its 80% interval covered only 43.3% — ${forecast.persistenceResult.toLowerCase()}`], ['thesis', 'recommendation systems with SQL & AI for smaller businesses']] },
-  { yr: 'Since 10/2026 · Berlin', h: 'Now the data has agents.', p: 'Independent projects since October 2026: I build AI systems end to end. My own work runs through EGO AI Studio, a human-governed agent system I designed: one Director, nine specialists, quality gates and an owner on everything irreversible.',
-    proof: [['recorded run', 'research → engineering → QA · push held for the owner'], ['rule', 'specialists never call each other; every hand-off goes through the Director']] },
+  { yr: '2025 — today · Berlin', h: 'Today I test what AI does.', p: 'From March 2025 to September 2026 I moderated user content at Teleperformance: detailed rules, unclear cases, consistent decisions. Since October 2026 I have been building and testing AI systems in my own projects. My daily work runs through one of them, EGO AI Studio.',
+    proof: [['how it runs', 'one director, nine specialist agents, checks between the steps'], ['the rule', 'nothing is sent, published or bought without my approval']] },
 ];
 
 // The three projects a visitor can open right now. Each line is taken from that project's evidence ledger.
 const flagships = [
-  { p: get('futureme-ai'), media: 'fm', shot: fmShot, alt: 'FutureMe: “Decide today. Find out who was right.” with a fork diagram of options and dated predictions.',
-    caption: 'FutureMe home — options forked into dated predictions.',
-    proof: 'Live public demo with a fictional worked example of the whole loop: frame a choice, set your own probabilities, score them later.',
-    limit: 'The public demo runs guided templates with AI switched off. Free hosting: the first visit can take about 30 seconds to wake.' },
-  { p: get('ictavo'), media: 'mp', shot: mpShot, alt: 'Ictavo: “A heavy week. 59 of 73 fell.” with an hourly market line. Sample portfolio.',
-    caption: 'Ictavo, “The week” view — a sample portfolio with invented holdings.',
-    proof: 'The public demo shows live public market data — crypto prices, ECB rates, official releases, headlines — through a Cloudflare function.',
-    limit: 'No investment advice, orders or trading. The optional AI narrative is off; the rules-based reading is used.' },
-  { p: get('genomics-study-intelligence'), media: 'gsi', shot: gsiShot, alt: 'Genomics Study Intelligence: 530 genes higher and 530 lower in treated than untreated, with a volcano plot and a p-value histogram.',
-    caption: 'Genomics Study Intelligence — differential expression on the public pasilla study, precomputed.',
-    proof: 'Results cross-checked against R DESeq2 on public and synthetic data; a confounded design gets a blocking finding and no numbers.',
-    limit: 'Research use only. The demo shows four precomputed analyses of public studies; no upload.' },
+  { p: get('ictavo'), name: 'Ictavo', hint: 'market data, explained', media: 'mp', shot: mpShot, alt: 'Ictavo: “A heavy week. 59 of 73 fell.” with an hourly market line. Sample portfolio.',
+    caption: 'Ictavo, “The week” view. Sample portfolio with invented holdings.',
+    proof: 'I tested its optional AI texts with Claude Haiku on 24 synthetic test cases. One added repair step raised the answers that passed every check from 16–19 to 22.',
+    limit: 'No investment advice. The AI texts are switched off in the public demo.' },
+  { p: get('futureme-ai'), name: 'FutureMe', hint: 'think a decision through', media: 'fm', shot: fmShot, alt: 'FutureMe: “Decide today. Find out who was right.” with a fork diagram of options and dated predictions.',
+    caption: 'FutureMe home: options with dated predictions.',
+    proof: 'Its AI must never promise an outcome. On 344 synthetic Turkish sentences the filter blocks all 169 promises. Harmless sentences blocked by mistake fell from 133 to 24 of 175.',
+    limit: 'Most of these sentences were also used to improve the filter. The public demo runs without AI, and the first visit can take up to a minute.' },
+  { p: get('genomics-study-intelligence'), name: 'Genomics', hint: 'is this study valid?', media: 'gsi', shot: gsiShot, alt: 'Genomics Study Intelligence: 530 genes higher and 530 lower in treated than untreated, with a volcano plot and a p-value histogram.',
+    caption: 'Genomics Study Intelligence on the public pasilla study, precomputed.',
+    proof: 'I compared its results with the standard R tool DESeq2 on two public studies and synthetic data: 92–100% of the significant genes overlap.',
+    limit: 'For research only. The demo shows results calculated in advance; you cannot upload data.' },
 ] as const;
 
-// Fourteen tools, grouped by what they are for (Gemini removed 2026-12-07: no usage found).
+// Fifteen tools, grouped by what they are for (LangGraph added 2026-12-22: Quote Desk).
 const kit = [
   ['Languages', ['Python', 'TypeScript', 'SQL', 'R']],
   ['Models & data', ['PyTorch Forecasting', 'pandas', 'SQLite']],
-  ['AI & agents', ['Claude Code agents', 'Claude API (built, not live)', 'n8n (local lab)']],
+  ['AI & agents', ['Claude API', 'LangGraph', 'n8n', 'Claude Code & Codex']],
   ['Product & delivery', ['FastAPI', 'React', 'Docker', 'GitHub Actions']],
 ] as const;
 const rules = [
@@ -57,14 +58,6 @@ const rules = [
   ['Every number keeps its receipt.', 'Source, time and sample flag — or the value stays empty.', 'Ictavo: missing stays missing.'],
   ['People own the irreversible.', 'Agents research, draft, build and test. Humans send, publish, buy and push.', 'EGO AI Studio’s owner gate.'],
 ];
-// What the projects above show I can build. Capabilities, not services: no client work is claimed.
-const builds = [
-  ['Quote requests that ask for what is missing, with the price left to code and the approval to a person', '/projects/quote-desk/', 'Quote Desk'],
-  ['Agent workflows with an approval gate on anything irreversible', '/projects/ego-ai-studio/', 'EGO AI Studio'],
-  ['Data products that keep every number’s source and say what is missing', '/projects/ictavo/', 'Ictavo'],
-  ['Analysis pipelines that refuse a question the data cannot answer', '/projects/genomics-study-intelligence/', 'Genomics Study Intelligence'],
-  ['Developer tools that check AI-assisted work before it ships', '/#open-source', 'Open-source tools'],
-] as const;
 ---
 <BaseLayout>
   <Specimen variant="bench" />
@@ -74,30 +67,78 @@ const builds = [
     <div class="wrap intro-inner">
       <div class="intro-top">
         <p class="eyebrow intro-role">{site.role}</p>
-        <p class="eyebrow">Independent projects since 10/2026 · Berlin</p>
-        <p class="eyebrow"><i class="dot" aria-hidden="true"></i>Open to AI Engineer roles · Berlin or remote in Germany</p>
+        <p class="eyebrow">German C1 · English fluent · Turkish native</p>
+        <p class="eyebrow"><i class="dot" aria-hidden="true"></i>Available now · no sponsorship needed</p>
       </div>
-      <p class="fig-note"><span>Fig. 01 — Specimen</span>A plasmid: the closed DNA loop a bioengineer uses to carry a new instruction into a cell. Drawn live in your browser by one fragment shader.</p>
-      <h1 class="kinetic" id="hero-title" aria-label={`Egemen Özen — ${site.role}`}>
-        {name.map((ln) => <span class="ln" aria-hidden="true">{ln.map((c) => <span class="ch">{c}</span>)}</span>)}
-      </h1>
+      <div class="intro-name">
+        <h1 class="kinetic" id="hero-title" aria-label={`Egemen Özen — ${site.role}`}>
+          {name.map((ln) => <span class="ln" aria-hidden="true">{ln.map((c) => <span class="ch">{c}</span>)}</span>)}
+        </h1>
+        <p class="fig-note"><span>Fig. 01 — Specimen</span>A plasmid: a DNA loop that carries a new instruction into a cell.</p>
+      </div>
       <div class="intro-foot">
-        <p class="lede">Bioengineer turned AI engineer. I build agent workflows, AI automations, developer tools and data products — and I treat every model like an experiment: with a control, a baseline and a written limit.</p>
-        <div class="meta"><span><b>MSc</b> Data Analytics · Berlin</span><span><b>BSc</b> Genetics &amp; Bioengineering · Istanbul</span><span><b>German C1 · English fluent · Turkish native</b></span></div>
-        <div class="intro-acts">
-          <a class="btn" href={`mailto:${site.email}`}>Email me</a>
-          <a class="btn btn-ghost" href={site.cv.en}>CV <span class="sr-only">(English, PDF)</span><small aria-hidden="true">EN</small></a>
-          <a class="btn btn-ghost" href={site.cv.de} lang="de" hreflang="de">Lebenslauf <span class="sr-only">(Deutsch, PDF)</span><small aria-hidden="true">DE</small></a>
-          <a class="scroll-cue" href="#work"><i aria-hidden="true">↓</i>See the live demos</a>
+        <div class="intro-pitch">
+          <p class="pitch">I speak German, build AI and automation, and <em>prove that it works correctly.</em></p>
+          <div class="intro-acts">
+            <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+            <a class="btn btn-ghost" href={site.cv.en}>CV <span class="sr-only">(English, PDF)</span><small aria-hidden="true">EN</small></a>
+            <a class="btn btn-ghost" href={site.cv.de} lang="de" hreflang="de">Lebenslauf <span class="sr-only">(Deutsch, PDF)</span><small aria-hidden="true">DE</small></a>
+            <a class="scroll-cue" href="#proof"><i aria-hidden="true">↓</i>See the proof</a>
+          </div>
+        </div>
+        <div class="intro-list">
+          <p class="eyebrow">Roles I am looking for</p>
+          <ul role="list">
+            <li><b>AI quality</b><span>LLM evaluation, trust &amp; safety</span></li>
+            <li><b>Automation in small firms</b><span>n8n, APIs, LLM workflows</span></li>
+          </ul>
+        </div>
+        <div class="intro-list">
+          <p class="eyebrow">Live projects</p>
+          <ul role="list">
+            {flagships.map(({ p, name, hint }) => <li><a href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">{name} ↗</a><span>{hint}</span></li>)}
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="section wrap proof-section" id="proof" data-bench aria-labelledby="proof-title">
+    <h2 class="sec-title" id="proof-title" data-reveal><small class="marker"><b>§ 01</b>What I can do for you<i>Fig. 02</i></small>Two roles, <em>with proof.</em></h2>
+    <div class="doors stagger">
+      <article class="door" data-reveal>
+        <p class="door-label"><b>A</b>AI quality · LLM evaluation · trust &amp; safety</p>
+        <h3>Can this AI be tricked? I measure it.</h3>
+        <table class="score">
+          <thead><tr><th scope="col">Checker</th><th scope="col">Attacks missed</th><th scope="col">Harmless texts blocked</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Plain text rules</th><td><b>40</b> of 70</td><td><b>5</b> of 50</td></tr>
+            <tr class="best"><th scope="row">Language model</th><td><b>0</b> of 70</td><td><b>0</b> of 50</td></tr>
+          </tbody>
+        </table>
+        <p>The attacks are hidden instructions that try to make an AI leak data or break its rules. I froze the 120 test texts before the first run, so nothing could be tuned to fit them.</p>
+        <p>I know this work from the human side too: I moderated content at Teleperformance for a year and a half, with detailed rules and many unclear cases.</p>
+        <p class="door-note">Synthetic texts, one run per text, Claude Haiku 5.5, 21 December 2026.</p>
+        <div class="door-acts"><a class="btn btn-ghost" href="/projects/ai-security-evaluation/">How I tested it →</a></div>
+      </article>
+      <article class="door" data-reveal>
+        <p class="door-label"><b>B</b>Automation in small firms · n8n, APIs, LLM workflows</p>
+        <h3>From customer e-mail to finished quote.</h3>
+        <figure class="door-fig">
+          <div class="mount"><div class="door-shot"><Image src={quoteShot} widths={[480, 800, 1200]} sizes="(max-width: 720px) 92vw, 44vw" quality={76} loading="lazy" alt="Quote Desk: a German cleaning offer for 749.70 euros is marked “Needs approval”, with the buttons Approve, Edit and Reject." /></div></div>
+          <figcaption class="fig-cap"><span>Fig. 02</span>A quote waiting for approval. Invented customer and prices.</figcaption>
+        </figure>
+        <p>Quote Desk reads a request in German or English, asks for what is missing and writes the offer. The price comes from fixed rules, not from the AI. Nothing is sent before a person approves it.</p>
+        <p class="door-note">Prototype. 523 automated tests pass, with synthetic data only. No company uses it yet, and no real mailbox is connected.</p>
+        <div class="door-acts"><a class="btn btn-ghost" href="/projects/quote-desk/">Follow one quote →</a></div>
+      </article>
+    </div>
+  </section>
+
   <section class="section work" id="work" data-bench aria-labelledby="work-title">
     <div class="wrap">
-      <h2 class="sec-title has-lede" id="work-title" data-reveal><small class="marker"><b>§ 01</b>Try them now<i>Fig. 02–04</i></small>Three systems, <em>live.</em></h2>
-      <p class="sec-lede" data-reveal>Each runs as a public demo you can open in two minutes. The case study lists what was checked, what was not, and where the limits are.</p>
+      <h2 class="sec-title has-lede" id="work-title" data-reveal><small class="marker"><b>§ 02</b>Try them now<i>Fig. 03–05</i></small>Three projects, <em>live.</em></h2>
+      <p class="sec-lede" data-reveal>Open them and try them in two minutes. Each case study says what I checked, what I did not check, and where the limits are.</p>
     </div>
     <div class="stack">
       {flagships.map(({ p, media, shot, alt, caption, proof, limit }, i) => (
@@ -107,10 +148,9 @@ const builds = [
             <h3 id={`card-${p.id}`}><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
             <p class="thesis">{p.data.thesis}</p>
             <ul class="facts" role="list">
-              <li><span>Role</span>{p.data.role}</li>
-              <li><span>Stack</span>{p.data.technologies.slice(0, 5).join(' · ')}</li>
               <li><span>Proof</span>{proof}</li>
               <li><span>Limit</span>{limit}</li>
+              <li><span>Built with</span>{p.data.technologies.slice(0, 4).join(' · ')}</li>
             </ul>
             <div class="acts">
               <a class="btn" href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live demo ↗</a>
@@ -121,15 +161,30 @@ const builds = [
             <div class="mount">
               <div class={`media fit fit-${media}`} data-tilt><Image src={shot} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 50vw" quality={76} loading={i === 0 ? 'eager' : 'lazy'} alt={alt} /></div>
             </div>
-            <figcaption class="fig-cap"><span>Fig. 0{i + 2}</span>{caption}</figcaption>
+            <figcaption class="fig-cap"><span>Fig. 0{i + 3}</span>{caption}</figcaption>
           </figure>
         </article>
       ))}
     </div>
   </section>
 
+  <section class="section wrap experience" id="about" data-bench aria-labelledby="about-title">
+    <h2 class="sec-title" id="about-title" data-reveal><small class="marker"><b>§ 03</b>Experience<i>Profile</i></small>First I checked content. <em>Now I check AI.</em></h2>
+    <ol class="rules jobs" role="list">
+      <li class="rule" data-reveal><h3>Independent AI projects</h3><p class="where">Berlin<small>since 10/2026</small></p><p>I build and test AI and automation projects on my own, with Claude Code and Codex as coding tools. The projects on this page come from this work.</p></li>
+      <li class="rule" data-reveal><h3>Content Moderator</h3><p class="where">Teleperformance (formerly Majorel), Berlin<small>03/2025 — 09/2026</small></p><p>I checked user content against detailed rules that changed often. I sorted and prioritised cases consistently and escalated the unclear ones, in a multilingual team.</p></li>
+      <li class="rule" data-reveal><h3>Financial Advisor</h3><p class="where">Deutsche Vermögensberatung, Berlin · freelance<small>08/2024 — 02/2025</small></p><p>I looked at the finances of private clients and explained options and risks to them in person.</p></li>
+    </ol>
+    <dl class="facts-strip" data-reveal>
+      <div><dt>Education</dt><dd>MSc Data Analytics — BSBI Berlin<small>2023 — 2024</small>BSc Genetics & Bioengineering — Istanbul Bilgi University<small>2017 — 2023</small></dd></div>
+      <div><dt>Languages</dt><dd>German C1<br />English fluent<br />Turkish native</dd></div>
+      <div><dt>Work permit</dt><dd>Valid for Germany<small>no visa sponsorship needed</small></dd></div>
+      <div><dt>Start</dt><dd>Available immediately<small>Berlin on site, or remote in Germany</small></dd></div>
+    </dl>
+  </section>
+
   <section class="section wrap projects" id="projects" data-bench aria-labelledby="projects-title">
-    <h2 class="sec-title" id="projects-title" data-reveal><small class="marker"><b>§ 02</b>All projects<i>{all.length} case studies</i></small>Everything, <em>in one index.</em></h2>
+    <h2 class="sec-title" id="projects-title" data-reveal><small class="marker"><b>§ 04</b>All projects<i>{all.length} case studies</i></small>Everything, <em>in one index.</em></h2>
     <ul class="all-grid stagger" role="list">
       {all.map((p) => (
         <li class="all-card" data-reveal>
@@ -143,8 +198,8 @@ const builds = [
   </section>
 
   <section class="section wrap" id="open-source" data-bench aria-labelledby="tools-title">
-    <h2 class="sec-title has-lede" id="tools-title" data-reveal><small class="marker"><b>§ 03</b>Open-source developer tools<i>Fig. 05–07</i></small>Small tools, <em>in the open.</em></h2>
-    <p class="sec-lede" data-reveal>Command-line tools I released under the MIT license. They run on your machine, send no telemetry, add no runtime dependencies and say what they cannot check.</p>
+    <h2 class="sec-title has-lede" id="tools-title" data-reveal><small class="marker"><b>§ 05</b>Open-source developer tools<i>Fig. 06–08</i></small>Small tools, <em>in the open.</em></h2>
+    <p class="sec-lede" data-reveal>Three free command-line tools. They run on your own machine, send no data anywhere and say what they cannot check.</p>
     <ul class="tool-grid stagger" role="list">
       {openTools.map(({ id, data, tool }, i) => (
         <li class="tool-card" data-reveal>
@@ -152,7 +207,7 @@ const builds = [
           {data.cover && (
             <figure class="tool-fig">
               <div class="mount"><div class="tool-shot" data-tilt><Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 40vw" quality={76} loading="lazy" /></div></div>
-              {data.coverCaption && <figcaption class="fig-cap"><span>Fig. 0{i + 5}</span>{data.coverCaption}</figcaption>}
+              {data.coverCaption && <figcaption class="fig-cap"><span>Fig. 0{i + 6}</span>{data.coverCaption}</figcaption>}
             </figure>
           )}
           <div class="tool-body">
@@ -175,12 +230,12 @@ const builds = [
 
   <section class="section" id="lab" data-bench aria-labelledby="lab-title">
     <div class="wrap">
-      <h2 class="sec-title" id="lab-title" data-reveal><small class="marker"><b>§ 04</b>From the lab<i>Fig. 08 · lightbox</i></small>Experiments, <em>failures included.</em></h2>
+      <h2 class="sec-title" id="lab-title" data-reveal><small class="marker"><b>§ 06</b>From the lab<i>Fig. 09 · lightbox</i></small>Experiments, <em>failures included.</em></h2>
       <div class="lab-row">
         <article class="lab-card big" data-reveal>
           <figure class="lab-fig">
             <div class="mount"><HorizonExplorer /></div>
-            <figcaption class="fig-cap"><span>Fig. 08</span>Mean absolute error by forecast horizon, TFT against persistence; shaded hours are where the simple baseline wins.</figcaption>
+            <figcaption class="fig-cap"><span>Fig. 09</span>Mean absolute error by forecast horizon, TFT against persistence; shaded hours are where the simple baseline wins.</figcaption>
           </figure>
           <div class="in">
             <p class="lab-no" aria-hidden="true">Exp. 01</p>
@@ -204,7 +259,7 @@ const builds = [
 
   <section class="story" id="story" data-bench aria-label="From DNA to agents: my path in three chapters">
     <div class="wrap">
-      <p class="eyebrow marker story-marker"><b>§ 05</b>Path<i>Fig. 09a–c</i></p>
+      <p class="eyebrow marker story-marker"><b>§ 07</b>Path<i>Fig. 10a–c</i></p>
       <div class="story-grid">
         <div class="story-steps" data-steps>
           {steps.map((s, i) => (
@@ -222,7 +277,7 @@ const builds = [
   </section>
 
   <section class="section wrap instruments" id="toolkit" data-bench aria-labelledby="kit-title">
-    <h2 class="sec-title" id="kit-title" data-reveal><small class="marker"><b>§ 06</b>Instruments<i>14 tools</i></small>The toolkit, <em>calibrated.</em></h2>
+    <h2 class="sec-title" id="kit-title" data-reveal><small class="marker"><b>§ 08</b>Instruments<i>15 tools</i></small>The toolkit, <em>calibrated.</em></h2>
     <div class="kit stagger" data-kit>
       {kit.map(([group, items], g) => (
         <div class="kit-col" data-reveal>
@@ -234,42 +289,10 @@ const builds = [
   </section>
 
   <section class="section wrap method" id="approach" data-bench aria-labelledby="rules-title">
-    <h2 class="sec-title" id="rules-title" data-reveal><small class="marker"><b>§ 07</b>How I work<i>Protocol</i></small>Four rules, <em>no exceptions.</em></h2>
+    <h2 class="sec-title" id="rules-title" data-reveal><small class="marker"><b>§ 09</b>How I work<i>Protocol</i></small>Four rules, <em>no exceptions.</em></h2>
     <ol class="rules" role="list">
       {rules.map(([h, p, proof]) => <li class="rule" data-reveal><h3>{h}</h3><p>{p} <b>{proof}</b></p></li>)}
     </ol>
-  </section>
-
-  <section class="section wrap hire-section" id="about" data-bench aria-labelledby="hire-title">
-    <h2 class="sec-title" id="hire-title" data-reveal><small class="marker"><b>§ 08</b>For teams hiring<i>Profile</i></small>An AI engineer with <em>a scientist’s habits.</em></h2>
-    <div class="doors stagger">
-      <article class="door" data-reveal>
-        <p class="door-label"><b>A</b>What I bring</p>
-        <ul role="list">
-          <li>Applied AI &amp; automation — agent roles and quality gates with Claude Code, a Claude API integration built but not live, n8n in a local lab</li>
-          <li>Data depth — MSc Data Analytics, forecasting evaluated against honest baselines</li>
-          <li>Product end to end — three public demos, UI to data layer, each with its limits written down</li>
-          <li>Berlin-based · German C1 · English fluent · Turkish native</li>
-        </ul>
-        <div class="door-acts">
-          <a class="btn" href="#contact">Talk about a role →</a>
-          <a class="btn btn-ghost" href={site.cv.en}>CV <span class="sr-only">(English, PDF)</span><small aria-hidden="true">EN</small></a>
-          <a class="btn btn-ghost" href={site.cv.de} lang="de" hreflang="de">Lebenslauf <span class="sr-only">(Deutsch, PDF)</span><small aria-hidden="true">DE</small></a>
-        </div>
-      </article>
-      <article class="door" data-reveal>
-        <p class="door-label"><b>B</b>What I can build</p>
-        <ul role="list" class="builds">
-          {builds.map(([text, href, label]) => <li><span>{text}<a href={href}>{label} →</a></span></li>)}
-        </ul>
-      </article>
-    </div>
-    <dl class="facts-strip" data-reveal>
-      <div><dt>Experience</dt><dd>Independent AI projects<small>since 10/2026</small>Content Moderator — Teleperformance (formerly Majorel), Berlin<small>03/2025 — 09/2026</small></dd></div>
-      <div><dt>Education</dt><dd>MSc Data Analytics — BSBI Berlin<small>2023 — 2024</small>BSc Genetics & Bioengineering — Istanbul Bilgi University<small>2017 — 2023</small></dd></div>
-      <div><dt>Languages</dt><dd>German C1 · English fluent · Turkish native</dd></div>
-      <div><dt>Based in</dt><dd>Berlin, Germany<small>on site in Berlin or remote in Germany</small></dd></div>
-    </dl>
   </section>
 
   <section class="contact" id="contact" data-bench aria-labelledby="contact-title">
@@ -277,7 +300,7 @@ const builds = [
     <div class="wrap contact-inner">
       <div class="contact-top">
         <p class="eyebrow">Contact</p>
-        <p class="eyebrow">Fig. 10 — The loop, closed</p>
+        <p class="eyebrow">Fig. 11 — The loop, closed</p>
       </div>
       <h2 class="talk" id="contact-title" aria-label="Let’s talk." data-reveal><span aria-hidden="true">{[...'Let’s talk.'].map((c) => c === ' ' ? ' ' : <span class="ch">{c}</span>)}</span></h2>
       <div class="reach">
@@ -292,7 +315,7 @@ const builds = [
         <p class="copy-state" role="status" data-copy-state></p>
         <noscript><p class="copy-state">Select and copy the email address above, or open it in your mail app.</p></noscript>
       </div>
-      <p class="contact-note">For AI Engineer, applied AI, agentic systems and AI automation roles — on site in Berlin or remote in Germany. I reply in English, German or Turkish.</p>
+      <p class="contact-note">For roles in AI quality, LLM evaluation, trust and safety, and automation in small firms. Berlin on site, or remote in Germany. Write to me in German, English or Turkish.</p>
     </div>
   </section>
 </BaseLayout>

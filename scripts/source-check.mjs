@@ -17,9 +17,9 @@ const required = [
 ];
 for (const file of required) if (!fs.existsSync(file)) fail(`missing ${file}`);
 
-// Approved project set and order (the home page shows FutureMe, Ictavo and GSI as live flagships): four flagships (GSI added on the owner's release brief, 2026-12-07), the released
-// open-source tools, then the lab.
-const expected = ['ego-ai-studio', 'ictavo', 'futureme-ai', 'genomics-study-intelligence', 'prepublic', 'ai-session-doctor', 'ai-config-inspector', 'pytorch-forecasting-tft', 'recommendation-systems', 'antidepressant-binding-mechanisms', 'quote-desk'];
+// Approved project set and order (owner's hiring brief, 2026-12-22): one project per role family first, then the live
+// demos, the agent system, the released open-source tools and the lab.
+const expected = ['ai-security-evaluation', 'quote-desk', 'ictavo', 'futureme-ai', 'genomics-study-intelligence', 'ego-ai-studio', 'prepublic', 'ai-session-doctor', 'ai-config-inspector', 'pytorch-forecasting-tft', 'recommendation-systems', 'antidepressant-binding-mechanisms'];
 const md = fs.readdirSync('src/content/projects').filter((f) => f.endsWith('.md'));
 const order = (f) => Number(read(`src/content/projects/${f}`).match(/^order:\s*(\d+)/m)?.[1] ?? 0);
 const actual = md.sort((a, b) => order(a) - order(b)).map((f) => f.replace(/\.md$/, ''));
@@ -33,6 +33,7 @@ for (const f of md) {
 }
 
 const index = read('src/pages/index.astro');
+const layoutText = read('src/layouts/BaseLayout.astro');
 const visible = [index, ...md.map((f) => read(`src/content/projects/${f}`)), ...fs.readdirSync('src/components').map((f) => read(`src/components/${f}`))].join('\n');
 
 // Owner decisions carried over from the previous release.
@@ -47,7 +48,12 @@ const footer = read('src/components/Footer.astro');
 if (!footer.includes('/privacy/') || !footer.includes('mailto:')) fail('footer must link the privacy page and the email address');
 // CV alignment 2026-12-17: positioning, role and offer must match the final CVs.
 if (/data analyst|\bfounder\b|for businesses|hire \/ automate|describe your process|MITORIC|garden leave/i.test(everything.replace(/https:\/\/ictavo\.mitoric\.com\/?/g, ''))) fail('copy contradicts the final CVs (role, positioning or service offer)');
-if (!read('src/config/site.ts').includes('AI Engineer · Applied AI, Agentic Systems & AI Automation')) fail('the CV headline is missing');
+// Owner decision 2026-12-22: one message and two role families; not an AI/ML engineer or data scientist profile.
+const config = read('src/config/site.ts');
+if (!config.includes('AI quality & automation') || !index.includes('I speak German, build AI and automation, and <em>prove that it works correctly.</em>')) fail('the one message is missing');
+if (/\b(AI|ML|machine learning) engineer\b|data scientist/i.test(index + config + layoutText)) fail('positioning is AI quality and automation, not AI/ML engineer or data scientist');
+// The security result is only true with its context: both checkers, both error types, synthetic data.
+for (const part of ['<b>40</b> of 70', '<b>5</b> of 50', '<b>0</b> of 70', '<b>0</b> of 50', 'Synthetic texts, one run per text']) if (!index.includes(part)) fail(`home proof table lacks: ${part}`);
 // Every project title can morph into its case page: one view-transition rule per project, no inline styles.
 for (const f of md) if (!read('src/styles/global.css').includes(`[data-vt='${f.replace(/\.md$/, '')}']`)) fail(`${f} has no view-transition rule`);
 if (/\sstyle=/.test(visible + read('src/pages/projects/[id].astro') + read('src/pages/privacy.astro'))) fail('inline style attribute: the content security policy blocks them');
