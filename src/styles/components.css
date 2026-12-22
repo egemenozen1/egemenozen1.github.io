@@ -170,6 +170,10 @@
 .prose h2:first-child { margin-top: 0; }
 .prose p + p { margin-top: 1em; }
 .prose strong { color: var(--ink); font-weight: 600; }
+.prose table { width: 100%; margin-top: 1em; border-collapse: collapse; font-size: 0.98rem; line-height: 1.4; }
+.prose th, .prose td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+.prose table + p { margin-top: 1.2em; }
+.prose th { font-weight: 500; color: var(--ink); }
 .prose a { color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
 .prose a:hover { color: var(--signal-ink); }
 .prose ul, .prose ol { padding-left: 1.2em; margin-top: 0.8em; }

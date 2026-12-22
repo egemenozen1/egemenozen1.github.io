@@ -1,12 +1,12 @@
 ---
 title: "EGO AI Studio"
 category: "Agent systems / AI automation"
-thesis: "A human-governed AI office: one Director, nine specialist agents, quality gates and an owner who approves everything irreversible."
+thesis: "An AI office for my own work: one director, nine specialist agents, and nothing irreversible happens without my approval."
 summary: "The personal AI operations system I designed and run for my own work. Specialist agents research, build, review and verify work through a mission log with quality gates — and nothing is sent, published, bought or pushed without me."
 year: "2026 — ongoing"
 role: "Creator and solo developer · system design, engineering, operations"
 status: "Running locally · private source"
-order: 1
+order: 6
 flagship: true
 disciplines: ["AI Engineering", "AI Automation", "Product Development"]
 technologies: ["Claude Code subagents", "Node.js", "Claude Code hooks", "Obsidian knowledge layer", "Notion", "Local Control Center"]

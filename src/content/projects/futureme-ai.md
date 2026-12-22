@@ -1,17 +1,19 @@
 ---
 title: "FutureMe AI"
 category: "Decision lab"
-thesis: "Decide today, find out who was right: a hard choice becomes a few dated predictions in your own numbers — and then it keeps score."
+thesis: "Helps you think through a hard decision, write down what you expect, and check later whether you were right."
 summary: "A local-first decision lab. It frames a choice in your own words, asks you to set the probabilities, helps you commit, and later compares what you said with what actually happened. It never predicts outcomes."
 year: "2026"
 role: "Product direction, backend, interface and deployment, with AI-assisted development"
 status: "Live public demo"
-order: 3
+order: 4
 flagship: true
 disciplines: ["Product Development", "AI Engineering", "Data Analytics"]
 technologies: ["Python", "FastAPI", "React", "TypeScript", "Vite", "Motion", "Claude API (off by default)", "Docker", "Render", "GitHub Actions"]
 liveUrl: "https://futureme-ai-6rgq.onrender.com/"
 evidence:
+  - state: verified
+    text: "Filter against promises of a guaranteed outcome, 344 synthetic Turkish sentences (17 December 2026, development version): all 169 promises blocked; harmless sentences blocked by mistake fell from 133 to 24 of 175. Most of these sentences were also used to improve the filter, so this is not a blind result."
   - state: verified
     text: "135 Python tests, 10 web unit tests, the type check and 12 browser journeys on desktop and mobile pass (re-run on 26 November 2026)."
   - state: limit

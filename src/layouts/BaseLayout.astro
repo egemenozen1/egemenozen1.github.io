@@ -54,7 +54,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(motionBoot).di
     <script is:inline set:html={motionBoot}></script>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url,
-      jobTitle: 'AI Engineer', address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+      jobTitle: 'AI quality and automation', address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
       sameAs: [site.github, site.linkedin], knowsLanguage: ['tr', 'en', 'de'],
       alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Berlin School of Business and Innovation' }, { '@type': 'CollegeOrUniversity', name: 'Istanbul Bilgi University' }],
     })} />

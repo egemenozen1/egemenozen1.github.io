@@ -1,13 +1,13 @@
 ---
 title: "Genomics Study Intelligence"
 category: "Research software / bulk RNA-seq"
-thesis: "Before a p-value, ask whether the design can answer the question: a confounded comparison gets a blocking finding and no numbers at all."
+thesis: "Checks whether a gene study can answer its question before it calculates anything. If it cannot, it says so and gives no numbers."
 summary: "A research-use-only workspace for bulk RNA-seq. It validates a count matrix and its sample sheet, checks whether the experimental design can answer the comparison, and only then runs established statistics (PyDESeq2), with quality control, PCA, enrichment and a reproducibility record. Every finding names its evidence and basis. The public demo shows precomputed results of real public studies; nothing is computed in the browser."
 year: "2026"
 role: "Scientific design, statistics validation and full-stack build, with AI-assisted development"
 status: "Public demo with precomputed results · private source"
 liveUrl: "https://gsi-demo-55n.pages.dev/"
-order: 4
+order: 5
 flagship: true
 disciplines: ["Genetics & Bioengineering", "Data Analytics", "AI Engineering"]
 technologies: ["Python", "PyDESeq2", "SciPy", "FastAPI", "React", "TypeScript", "R (DESeq2, goseq, variancePartition) for cross-checks", "Playwright", "Cloudflare Pages"]
