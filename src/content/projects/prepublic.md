@@ -5,27 +5,27 @@ thesis: "Know what you expose before you make a repository public."
 summary: "A local, read-only check for a Git repository that is about to go public: secrets in files and history, sensitive files, personal paths and emails, hygiene and licensing, in one sanitized report with a verdict."
 year: "2026"
 role: "Product direction, safety rules and release, with AI-assisted development"
-status: "Open source (MIT) · v0.2.0 on npm"
+status: "Open source (MIT) · v0.3.0"
 sourceUrl: "https://github.com/egemenozen1/prepublic"
 order: 7
 flagship: false
 disciplines: ["Developer Tooling", "AI Automation"]
 technologies: ["Node.js", "JavaScript", "Git", "Gitleaks (optional)", "Self-contained HTML report", "Content Security Policy", "node:test", "GitHub Actions", "npm"]
 tool:
-  version: "0.2.0"
+  version: "0.3.0"
   command: "npx prepublic --demo"
   runtime: "Node.js 20+ and Git"
   packageUrl: "https://www.npmjs.com/package/prepublic"
-  releaseUrl: "https://github.com/egemenozen1/prepublic/releases/tag/v0.2.0"
+  releaseUrl: "https://github.com/egemenozen1/prepublic/releases/tag/v0.3.0"
   highlights:
     - "Checks tracked files and the history of local refs"
-    - "One offline report: verdict, redacted evidence, fix steps"
+    - "Numbered steps: what to replace, what to remove, how to publish a clean copy"
     - "No network requests and no runtime dependencies"
 evidence:
   - state: verified
-    text: "40 tests pass in CI on Linux, Windows and macOS, including read-only and hostile-repository hardening checks (30 November 2026)."
+    text: "48 tests pass in CI on Linux, Windows and macOS (23 December 2026). One of them runs the printed commands on a leaking demo repository and confirms that the resulting copy contains no known secrets."
   - state: live
-    text: "Version 0.2.0 is released on GitHub and npm under the MIT license. The demo scans a generated repository full of fake credentials."
+    text: "Version 0.3.0 is released on GitHub under the MIT license, and the package is on npm. The demo scans a generated repository full of fake credentials."
   - state: by-design
     text: "Read-only and local: Git runs with repository-configurable command hooks disabled, and raw secret values never reach a report."
   - state: limit
@@ -43,6 +43,10 @@ Making a private repository public exposes more than the current files: old comm
 **Secrets** in tracked files and in Git history, including values that were removed but remain in old commits. **Sensitive files** such as environment files, private keys and database dumps. **Personal data** such as home-directory paths, private hosts and author emails. **Hygiene, documentation and licensing**: ignore rules, committed clutter, README and license problems.
 
 Every finding explains why it matters, what to do, where it is, and shows redacted evidence. If Gitleaks is installed, it runs as a second engine and the results are merged.
+
+## From findings to steps
+
+Early versions printed a list of findings and left the order to the reader. Since version 0.3.0 the terminal prints what to do, in order: which credentials to replace and where, which files to take out of Git, three commands that make a copy without the old history, and what still needs a decision. Suspicious values in test files are listed separately, because most of them are fake and only the owner can tell.
 
 ## The verdict
 
