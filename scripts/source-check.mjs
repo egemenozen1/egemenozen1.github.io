@@ -58,6 +58,8 @@ for (const part of ['<b>40</b> of 70', '<b>5</b> of 50', '<b>0</b> of 70', '<b>0
 for (const f of md) if (!read('src/styles/global.css').includes(`[data-vt='${f.replace(/\.md$/, '')}']`)) fail(`${f} has no view-transition rule`);
 if (/\sstyle=/.test(visible + read('src/pages/projects/[id].astro') + read('src/pages/privacy.astro'))) fail('inline style attribute: the content security policy blocks them');
 if (/10\+ projects|lorem ipsum|example\.com|salary|€\s?\d{2}K|Madrid/i.test(visible)) fail('placeholder, unverified or private claim detected');
+const german = read('src/pages/de/index.astro');
+if (/preisliste anfordern|angebot anfordern|dienstleistung|stundensatz|kostenlos/i.test(german) || !german.includes('feste Stelle')) fail('the German page is a job application, not a service offer');
 if (/Projeler|Eğitim|İletişim|Türkçe|Hakkında/.test(visible)) fail('Turkish UI copy remains; the public interface is English');
 
 // Accessibility and motion.

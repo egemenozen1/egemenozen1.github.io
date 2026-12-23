@@ -1,0 +1,76 @@
+---
+// One recorded run of the Gatehouse guided demo (rule-based provider, invented customer and prices), in English and German.
+import Shot from './Shot.astro';
+import mailEn from '../assets/work/quote-desk-1-mail.png';
+import mailEnPhone from '../assets/work/quote-desk-1-mail-phone.png';
+import questionEn from '../assets/work/quote-desk-2-question.png';
+import questionEnPhone from '../assets/work/quote-desk-2-question-phone.png';
+import priceEn from '../assets/work/quote-desk-3-price.png';
+import priceEnPhone from '../assets/work/quote-desk-3-price-phone.png';
+import approveEn from '../assets/work/quote-desk-4-approve.png';
+import approveEnPhone from '../assets/work/quote-desk-4-approve-phone.png';
+import mailDe from '../assets/work/quote-desk-1-mail-de.png';
+import mailDePhone from '../assets/work/quote-desk-1-mail-de-phone.png';
+import questionDe from '../assets/work/quote-desk-2-question-de.png';
+import questionDePhone from '../assets/work/quote-desk-2-question-de-phone.png';
+import priceDe from '../assets/work/quote-desk-3-price-de.png';
+import priceDePhone from '../assets/work/quote-desk-3-price-de-phone.png';
+import approveDe from '../assets/work/quote-desk-4-approve-de.png';
+import approveDePhone from '../assets/work/quote-desk-4-approve-de-phone.png';
+import pdf from '../assets/work/quote-desk-5-pdf.png';
+interface Props { lang?: 'en' | 'de'; }
+const { lang = 'en' } = Astro.props;
+
+const steps = lang === 'en' ? [
+  { title: 'The customer writes', src: mailEn, phone: mailEnPhone,
+    text: 'The e-mail names the service and how often it is needed. The floor area is missing.',
+    alt: 'Incoming e-mail in German from the invented customer Lea Sommer: she wants regular cleaning for her office, twice a week, and asks what it costs.',
+    caption: 'The incoming request.' },
+  { title: 'Gatehouse asks for the gap', src: questionEn, phone: questionEnPhone,
+    text: 'It saves its progress and prepares one short question. When the customer answers, the work continues where it stopped.',
+    alt: 'The prepared question in German asks how many square metres it is about; below it the customer’s answer: 220 square metres of office space.',
+    caption: 'The question and the answer.' },
+  { title: 'Code works out the price', src: priceEn, phone: priceEnPhone,
+    text: '220 m² × €0.25 = €55.00 net, €65.45 with VAT for each visit, €567.24 a month on average. The price per square metre comes from the company’s own list.',
+    alt: 'The calculation: 220 square metres at 0.25 euros, 55.00 euros net, 10.45 euros VAT, 65.45 euros in total and 567.24 euros per month, with the note that the figures are worked out in code, not by an AI.',
+    caption: 'The calculation, line by line.' },
+  { title: 'A person approves', src: approveEn, phone: approveEnPhone,
+    text: 'The screen shows the draft next to the customer’s own words. A person can approve, edit or reject it. Until then nothing can be sent.',
+    alt: 'The prepared German offer text with the same amounts, the customer’s e-mail and answer below it, the sentence “Nothing leaves without your approval” and the button Approve.',
+    caption: 'The draft before the approval.' },
+  { title: 'The PDF is ready', src: pdf,
+    text: 'It carries the approved amounts, in the customer’s language.',
+    alt: 'The PDF offer in German for Sommer Design: 220 square metres at 0.25 euros, 65.45 euros in total and 567.24 euros per month.',
+    caption: 'The finished offer.' },
+] : [
+  { title: 'Der Kunde schreibt', src: mailDe, phone: mailDePhone,
+    text: 'Die Leistung steht in der E-Mail und auch, wie oft sie gebraucht wird. Die Fläche fehlt.',
+    alt: 'Eingegangene E-Mail der erfundenen Kundin Lea Sommer: Sie sucht eine regelmäßige Reinigung für ihr Büro, zweimal pro Woche, und fragt nach dem Preis.',
+    caption: 'Die Anfrage.' },
+  { title: 'Das Programm fragt nach', src: questionDe, phone: questionDePhone,
+    text: 'Es rät nicht, sondern bereitet eine kurze Rückfrage vor. Mit der Antwort geht es dort weiter, wo es aufgehört hat.',
+    alt: 'Die vorbereitete Rückfrage „Um wie viele Quadratmeter geht es?“ und darunter die Antwort der Kundin: 220 Quadratmeter Bürofläche.',
+    caption: 'Rückfrage und Antwort.' },
+  { title: 'Der Preis kommt aus Ihrer Liste', src: priceDe, phone: priceDePhone,
+    text: '220 m² × 0,25 € = 55,00 € netto, 65,45 € mit Mehrwertsteuer je Termin, im Durchschnitt 567,24 € im Monat. Das rechnet fester Code, nicht die KI.',
+    alt: 'Die Berechnung: 220 Quadratmeter zu 0,25 Euro, 55,00 Euro netto, 10,45 Euro Mehrwertsteuer, 65,45 Euro je Termin und 567,24 Euro im Monat.',
+    caption: 'Die Berechnung, Zeile für Zeile.' },
+  { title: 'Ein Mensch gibt frei', src: approveDe, phone: approveDePhone,
+    text: 'Entwurf und E-Mail stehen zusammen auf dem Bildschirm. Man kann freigeben, ändern oder ablehnen. Vorher geht nichts hinaus.',
+    alt: 'Der vorbereitete Angebotstext mit denselben Beträgen, darunter die E-Mail und die Antwort der Kundin, der Satz „Ohne Ihre Freigabe geht nichts hinaus“ und die Schaltfläche Freigeben.',
+    caption: 'Der Entwurf vor der Freigabe.' },
+  { title: 'Das PDF ist fertig', src: pdf,
+    text: 'Darin stehen genau die freigegebenen Beträge.',
+    alt: 'Das fertige Angebot als PDF für Sommer Design: 220 Quadratmeter zu 0,25 Euro, gesamt 65,45 Euro je Termin und 567,24 Euro im Monat.',
+    caption: 'Das fertige Angebot.' },
+];
+---
+<ol class="steps" role="list">
+  {steps.map(({ title, text, ...shot }, i) => (
+    <li>
+      <h3><span aria-hidden="true">{i + 1}</span>{title}</h3>
+      <p>{text}</p>
+      <Shot {...shot} />
+    </li>
+  ))}
+</ol>

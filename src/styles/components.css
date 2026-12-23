@@ -181,6 +181,18 @@
 /* A phone screenshot is portrait: cap its height instead of stretching it over the column. The box keeps the
    column width, so a lazy image still reserves its space before it loads. */
 .prose p > img { max-height: 44rem; object-fit: contain; }
+/* Recorded runs: numbered steps, each with its own figure. */
+.prose .steps { list-style: none; padding: 0; margin-top: 2.6em; display: grid; gap: clamp(40px, 5vw, 64px); }
+.steps li { padding-top: 18px; border-top: 1px solid var(--line-2); }
+.steps h3 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 0.35em; font-size: 1.75rem; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
+.steps h3 span { font-family: var(--mono); font-size: 0.78rem; font-weight: 400; color: var(--signal); }
+.steps .case-cover { margin-block: 26px 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.replay { margin-block: 2em 0; }
+.page-de .case-title { max-width: 16ch; }
+.page-de .de-acts { margin-block: 34px clamp(64px, 8vw, 110px); }
+.page-de .prose { max-width: 44em; }
+.prose .steps + p { margin-top: 2.6em; }
 .case-stage { margin-bottom: clamp(40px, 6vw, 72px); }
 .next-case { border-top: 1px solid var(--line-2); padding-block: clamp(48px, 7vw, 96px); }
 .next-case a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow-wrap: anywhere; text-decoration: none; }

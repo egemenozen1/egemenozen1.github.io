@@ -19,4 +19,5 @@ export const nav = [
   { href: '/#proof', label: 'Proof' },
   { href: '/#work', label: 'Projects' },
   { href: '/#about', label: 'Experience' },
+  { href: '/de/', label: 'Deutsch', lang: 'de' },
 ] as const;

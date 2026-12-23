@@ -497,8 +497,28 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   .facts-strip div + div { padding-left: 0; border-left: 0; }
   .pcard .facts li { grid-template-columns: 1fr; gap: 2px; }
   .proof li { grid-template-columns: 1fr; gap: 2px; }
-  .kit { grid-template-columns: 1fr; }
-  .kit-col + .kit-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  /* Short home page on phones (2026-12-23): the case pages hold what is left out here. */
+  .section { padding-block: 50px; }
+  .facts-strip { grid-template-columns: 1fr 1fr; }
+  .facts-strip div:first-child, .facts-strip div:last-child { grid-column: 1 / -1; }
+  .facts-strip div:nth-child(3) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .step .proof, .lab-side .lab-card > p:last-child { display: none; }
+  .step h2 { font-size: 2.5rem; }
+  .all-card { gap: 4px; padding-block: 14px; }
+  .all-card h3 { font-size: 1.5rem; }
+  .all-card > p:not(.eyebrow):not(.all-links), .all-card .all-links { display: none; }
+  .tool-card { gap: 12px; padding-block: 26px; }
+  .tool-no, .tool-fig, .tool-points { display: none; }
+  .pcard .facts li:last-child { display: none; }
+  .story { padding-top: 60px; }
+  .step { min-height: 0; gap: 14px; padding-block: 24px 36px; }
+  .kit-col { padding: 18px 12px 18px 0; }
+  .kit-col:nth-child(even) { padding-left: 14px; }
+  .kit-col:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .kit-head { margin-bottom: 10px; }
+  .kit li { font-size: 1.3rem; padding-block: 3px; }
+  .rule { padding-block: 20px; }
+  .rule h3 { font-size: 1.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; }
