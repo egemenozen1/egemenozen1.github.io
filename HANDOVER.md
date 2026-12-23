@@ -2,16 +2,16 @@
 
 Current technical state. Update it when a work session ends. Commands: README. Design: [docs/DESIGN.md](docs/DESIGN.md).
 
-## 2026-12-23: showcase pass (branch `feat/showcase-20261223`, local, **not pushed, not deployed**)
+## 2026-12-23: showcase pass (branch `feat/showcase-20261223`, published on the owner's approval of 2026-12-23)
 Owner's task of 2026-12-23 plus the audit findings of the same night. Contains `origin/main` `a5546a7` (tool releases).
 - **Gatehouse (new name of Quote Desk, owner's decision of 2026-12-23):** the visible name changed everywhere; the address `/projects/quote-desk/` and the file names stay, because the page is live and linked. Five numbered steps with real captures of its guided demo (invented customer, rule-based provider, no model), wide and phone size; cover and home picture come from the same run (220 m², 65.45 euros a visit, 567.24 euros a month). Numbers of 23 December: 704 tests, 28 of 30 unseen messy e-mails read right by Claude Haiku 5.5.
 - **AI Studio:** short page, start page "Masam" with an invented note, numbers of 22 and 23 December (1,228 tests; one agent against a team), the November figures are gone.
 - **German page `/de/`** (in the navigation): for small firms as employers. A job application, no service offer (`check:source` guards this).
 - **Home on phones:** shortened, styles only (docs/DESIGN.md, "Phones").
 - **Ictavo and FutureMe:** pages unchanged. Their new versions entered their local `main` branches only at the end of this pass (2026-12-23, about 04:00 to 04:30) and are not released; the pages link to the live demos, so update pictures and text together with those releases.
-- **CVs:** drafts outside this repository: the German one now matches the English one, both with the new name and 704 tests. The published files still say Quote Desk and are unchanged until the owner approves the drafts.
+- **CVs:** both replaced after the owner's approval: new name, 704 tests, and the German one now says the same as the English one (automation, Gatehouse).
 VERIFIED (Windows, headless Edge, local build, 2026-12-23 04:25): `check:source` 0 failures, `npm test` 3/3, `build` 18 pages, `check:dist` 0 failures, `check:browser` passed (98 viewport checks, new checks for the steps, the desk picture, the German page and the home length: 17.7 phone screens, 25 before). NOT TESTED: Safari/WebKit, Firefox, physical phones, live site.
-Owner: review the texts, approve the CV, then `release-approval.json`, push, PR and deploy. After that merge the profile README branch `content/showcase-20261223`.
+The profile README has the matching text (branch `content/showcase-20261223` of the profile repository). Run and commit of the deployment: `gh run list --workflow deploy.yml`.
 
 Updated 2026-12-23. 2026-12-22: hiring pass and Quote Desk page, below; both live since the `deploy.yml` run 51117779630 of 2026-12-22 (PR #31), so "not pushed, not deployed" in their headings is history. 2026-12-07: content release (branch `content/2026-12-07-accuracy`, owner-approved): Ictavo links its custom domain `https://ictavo.mitoric.com/` and its evidence matches the 4 December 2026 release; FutureMe AI wording says the AI integration is built but off in production (no live model call verified); Gemini removed from the skills list (no usage found); n8n labelled as a local lab. Published 2026-12-07: PR #27 merged as `main` `6511fb2`, deployed by the manual `deploy.yml` run 47903975619 (reviewed SHA, success); live content verified (14 tools, no Gemini, Ictavo custom-domain link, FutureMe wording) and `check:browser` passed against the live site. Before: 2026-12-05.
 
