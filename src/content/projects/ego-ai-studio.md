@@ -18,20 +18,20 @@ evidence:
   - state: by-design
     text: "Sending, applying, publishing, buying and pushing stay with me."
   - state: private
-    text: "The program and its data are private. The picture shows the real start page with invented tasks."
+    text: "The program and its data are private. The preview recreates my Turkish dashboard in English with fictional tasks."
   - state: limit
     text: "One user: me. It has no customers, and I have not measured how much time it saves."
 cover: "../../assets/work/ai-studio-desk.png"
-coverAlt: "The start page “Masam” in Turkish: the next step in large letters with the button Done, a list of jobs for Claude with Copy buttons, one open task for the owner, a field for a new job, and three project cards with progress bars."
-coverCaption: "“Masam” (my desk), the start page. The interface is Turkish; the tasks are invented."
+coverAlt: "The next task is to print and check the Gatehouse PDF. Claude has three tasks, while I need to check the weekly view on a phone."
+coverCaption: "My desk · English preview of the Turkish interface with sample tasks."
 ---
 ## What it is for
 
 I work on several projects at once, together with AI agents. EGO AI Studio answers three questions on one page: What do I have to do next? What can the AI do now? Where does each project stand?
 
-- **My next step** stands at the top, one at a time.
-- **Jobs for Claude** come with a ready brief to copy: the task, the folder and the rules that always apply.
-- **Projects** show how many of their tasks are done.
+- **Your next task** shows the one thing I should do first.
+- **Tasks for Claude** come with a ready brief to copy: the task, the folder and the rules that always apply.
+- **Your projects** shows how many tasks I have completed for each project.
 
 The page reads and writes one plain note, so I can also edit it by hand. If the note has changed in the meantime, the program refuses to overwrite it.
 

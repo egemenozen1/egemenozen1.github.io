@@ -2,6 +2,10 @@
 
 Current technical state. Update it when a work session ends. Commands: README. Design: [docs/DESIGN.md](docs/DESIGN.md).
 
+## 2026-12-23: English previews for EGO AI Studio
+
+The wide and phone images in `src/assets/work/ai-studio-desk{,-phone}.png` are English recreations of the Turkish desk shown in PR #33, with the same fictional tasks. The private app remains in Turkish. The case study labels the preview and includes a shared description for both layouts. The portfolio owner approved the PR, merge and Pages publication on 23 December. Visually checked both renders at 1280 and 390 CSS pixels. See the PR and Pages workflow for build and deployment status.
+
 ## 2026-12-23: showcase pass (branch `feat/showcase-20261223`, published on the owner's approval of 2026-12-23)
 Owner's task of 2026-12-23 plus the audit findings of the same night. Contains `origin/main` `a5546a7` (tool releases).
 - **Gatehouse (new name of Quote Desk, owner's decision of 2026-12-23):** the visible name changed everywhere; the address `/projects/quote-desk/` and the file names stay, because the page is live and linked. Five numbered steps with real captures of its guided demo (invented customer, rule-based provider, no model), wide and phone size; cover and home picture come from the same run (220 m², 65.45 euros a visit, 567.24 euros a month). Numbers of 23 December: 704 tests, 28 of 30 unseen messy e-mails read right by Claude Haiku 5.5.
