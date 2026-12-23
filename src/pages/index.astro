@@ -45,7 +45,7 @@ const flagships = [
     limit: 'For research only. The demo shows results calculated in advance; you cannot upload data.' },
 ] as const;
 
-// Fifteen tools, grouped by what they are for (LangGraph added 2026-12-22: Quote Desk).
+// Fifteen tools, grouped by what they are for (LangGraph added 2026-12-22: Gatehouse).
 const kit = [
   ['Languages', ['Python', 'TypeScript', 'SQL', 'R']],
   ['Models & data', ['PyTorch Forecasting', 'pandas', 'SQLite']],
@@ -125,11 +125,11 @@ const rules = [
         <p class="door-label"><b>B</b>Automation in small firms · n8n, APIs, LLM workflows</p>
         <h3>From customer e-mail to finished quote.</h3>
         <figure class="door-fig">
-          <div class="mount"><div class="door-shot"><Image src={quoteShot} widths={[480, 800, 1200]} sizes="(max-width: 720px) 92vw, 44vw" quality={76} loading="lazy" alt="Quote Desk: a German cleaning offer for 749.70 euros is marked “Needs approval”, with the buttons Approve, Edit and Reject." /></div></div>
+          <div class="mount"><div class="door-shot"><Image src={quoteShot} widths={[480, 800, 1200]} sizes="(max-width: 720px) 92vw, 44vw" quality={76} loading="lazy" alt="Gatehouse: a German cleaning offer for 567.24 euros a month is marked “Needs approval”, with the buttons Approve, Edit and Reject." /></div></div>
           <figcaption class="fig-cap"><span>Fig. 02</span>A quote waiting for approval. Invented customer and prices.</figcaption>
         </figure>
-        <p>Quote Desk reads a request in German or English, asks for what is missing and writes the offer. The price comes from fixed rules, not from the AI. Nothing is sent before a person approves it.</p>
-        <p class="door-note">Prototype. 523 automated tests pass, with synthetic data only. No company uses it yet, and no real mailbox is connected.</p>
+        <p>Gatehouse reads a request in German or English, asks for what is missing and writes the offer. The price comes from fixed rules, not from the AI. Nothing is sent before a person approves it.</p>
+        <p class="door-note">Prototype, tested with invented data only. Claude Haiku read 28 of 30 messy e-mails completely right, and all 30 prices were right. 704 automated tests pass. No company uses it yet, and no real mailbox is connected.</p>
         <div class="door-acts"><a class="btn btn-ghost" href="/projects/quote-desk/">Follow one quote →</a></div>
       </article>
     </div>

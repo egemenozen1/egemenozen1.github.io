@@ -1,45 +1,48 @@
 ---
 title: "EGO AI Studio"
 category: "Agent systems / AI automation"
-thesis: "An AI office for my own work: one director, nine specialist agents, and nothing irreversible happens without my approval."
-summary: "The personal AI operations system I designed and run for my own work. Specialist agents research, build, review and verify work through a mission log with quality gates — and nothing is sent, published, bought or pushed without me."
+thesis: "My own AI office. It shows what I have to do next, hands work to AI agents and stops before anything that cannot be undone."
+summary: "A local program I built for my own work. One page shows the next step for me and the jobs for the AI. A Director passes each job to the fitting specialist agent. Sending, publishing, buying and pushing stay with me."
 year: "2026 — ongoing"
-role: "Creator and solo developer · system design, engineering, operations"
-status: "Running locally · private source"
+role: "Creator and solo developer, with AI-assisted development"
+status: "In daily use on my computer · private source"
 order: 6
 flagship: true
 disciplines: ["AI Engineering", "AI Automation", "Product Development"]
-technologies: ["Claude Code subagents", "Node.js", "Claude Code hooks", "Obsidian knowledge layer", "Notion", "Local Control Center"]
+technologies: ["Claude Code subagents", "Claude API", "Node.js", "Claude Code hooks", "Obsidian", "n8n"]
 evidence:
   - state: verified
-    text: "All nine specialists were invoked on real assignments between 17 and 30 November 2026: 100 recorded specialist calls, most for independent review and research, with two specialists used only once or twice. Tool use, output and flaws were recorded in the mission log."
+    text: "1,228 automated tests on 22 December 2026, without a paid model call. 1,225 passed in the full run; three hit their time limit on the busy computer and passed when run alone. After the start page was added, every test file passed again on 23 December."
   - state: verified
-    text: "36 offline test files, 467 tests, run in isolation from real data (30 November 2026). An earlier recorded coordination run passed 118 tests across seven suites."
+    text: "One agent or a team? Twelve synthetic requests with Claude Haiku 5.5, 44 runs, 22 December 2026: the team scored 98.6 of 100, a single specialist 95.3. That difference could be chance (p = 0.5), and the team cost 2.4 times as much. One specialist stays the default."
   - state: by-design
-    text: "Specialists never call each other; every hand-off goes through the Director, who runs the commands and tests."
-  - state: by-design
-    text: "Sending, applying, publishing, buying and pushing stay with the owner."
+    text: "Sending, applying, publishing, buying and pushing stay with me."
   - state: private
-    text: "The repository and its data are private. This page describes the architecture; it does not link to source."
+    text: "The program and its data are private. The picture shows the real start page with invented tasks."
+  - state: limit
+    text: "One user: me. It has no customers, and I have not measured how much time it saves."
+cover: "../../assets/work/ai-studio-desk.png"
+coverAlt: "The start page “Masam” in Turkish: the next step in large letters with the button Done, a list of jobs for Claude with Copy buttons, one open task for the owner, a field for a new job, and three project cards with progress bars."
+coverCaption: "“Masam” (my desk), the start page. The interface is Turkish; the tasks are invented."
 ---
-## What it is
+## What it is for
 
-EGO AI Studio is the personal operations system I built for my own work: planning, projects, research, engineering and career. A Director — the main Claude Code session — receives an objective, breaks it into stages and assigns them to nine specialists: executive assistance, research and product analysis, software engineering, data and automation, product and UX, finance, business strategy, career, and quality and security review. Each specialist is a subagent with its own role, instructions and a deliberately narrow tool set: reviewers read and search, but cannot edit.
+I work on several projects at once, together with AI agents. EGO AI Studio answers three questions on one page: What do I have to do next? What can the AI do now? Where does each project stand?
 
-## How a mission runs
+- **My next step** stands at the top, one at a time.
+- **Jobs for Claude** come with a ready brief to copy: the task, the folder and the rules that always apply.
+- **Projects** show how many of their tasks are done.
 
-Every objective becomes a mission in a log. Stages can depend on each other, carry quality gates that must pass before the next stage starts, and record disagreements between specialists instead of hiding them. A hook stores each specialist's report against its stage, so the history shows who read what, who changed what and what was left unverified.
+The page reads and writes one plain note, so I can also edit it by hand. If the note has changed in the meantime, the program refuses to overwrite it.
 
-In one recorded coordination test, run with the earlier six-specialist roster, the objective was an integrity check for the office's own status command. Research gathered sourced facts with a "verify first" list; the Director checked the key claim against the official documentation; the engineer implemented the check; the Director ran all seven suites (118 tests passed); and the QA reviewer — read-only, running nothing — returned three minor findings, which were fixed with a new test.
+## How a job runs
 
-## Knowledge and operations
+A Director reads the request. It answers a short question itself or gives the job to one of nine specialists, for example research, software, finance or quality review. A second specialist joins only when a part needs different skills. Code compares figures and web addresses in an answer with the sources.
 
-The office reads a curated Obsidian vault as its long-term memory and writes its own notes to a dedicated folder. Project planning modules — estimates, proposals, milestones — use a locked, atomic, backed-up JSON store; none has handled a real client. A local Control Center shows today's work, projects and knowledge in one place.
+## What I measured
 
-## Why it matters for automation work
+Does a team of agents beat a single one? On twelve requests I could not show a clear benefit, but the team cost 2.4 times as much and took about a third longer. I had written down the rule for the decision before I saw any result, so the simpler setup stayed. The requests were easy enough for both, and I tested only one model.
 
-The same patterns — narrow agent roles, explicit gates, human approval for irreversible actions, recorded evidence — are how I would approach automation work for others; I have not delivered a client project yet. An agent is only added where it adds value; plain sequential work stays in a workflow tool such as n8n.
+## An earlier run, step by step
 
-## Limits
-
-This is a single-owner system that runs on my machine. Its source and data are private, its agents are tested on my own objectives, it has no clients yet, and no client-facing uptime or business result is claimed here. It is built with AI-assisted development; the architecture, permission design and evaluation are mine.
+This is a shortened replay of a coordination test from November 2026, when the office had six specialists.

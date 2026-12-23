@@ -49,7 +49,7 @@ for(const file of pages){
     const text = html.replace(/https:\/\/ictavo\.mitoric\.com\/?/g, '');
     if (/data analyst|\bfounder\b|for businesses|hire \/ automate|MITORIC|impressum|garden leave|geburtsdatum|date of birth|\+49/i.test(text)) fail(`${rel}: copy that contradicts the final CVs or exposes private data`);
   }
-  if(!/<html\s+lang="en"/i.test(html))fail(`${rel}: missing HTML language`);
+  if(!new RegExp('<html\\s+lang="'+(rel.split(path.sep)[0]==='de'?'de':'en')+'"','i').test(html))fail(`${rel}: missing HTML language`);
   if(!/<meta\s+name="viewport"/i.test(html))fail(`${rel}: missing responsive viewport`);
   if(production && !/<meta\s+name="description"\s+content="[^"]+"/i.test(html))fail(`${rel}: missing search description`);
   if(production && !/<meta\s+property="og:title"\s+content="[^"]+"/i.test(html))fail(`${rel}: missing social title`);

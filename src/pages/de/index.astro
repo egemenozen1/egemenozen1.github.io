@@ -1,0 +1,43 @@
+---
+// German page for small firms that could employ Egemen (owner's request, 2026-12-23). A job application, not a service offer:
+// services and prices were removed from this site on 2026-12-18 and stay out.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuoteSteps from '../../components/QuoteSteps.astro';
+import { site } from '../../config/site';
+import cover from '../../assets/work/quote-desk-approval.png';
+const product = 'Gatehouse';
+---
+<BaseLayout lang="de" title="Automatisierung im kleinen Betrieb — Egemen Özen, Berlin" description="Ich suche eine feste Stelle in einem kleinen Betrieb und automatisiere dort wiederkehrende Arbeit. Ein Beispiel in fünf Schritten: aus einer E-Mail wird ein Angebot, und ein Mensch gibt es frei." image={cover}>
+  <article class="wrap page-simple page-de">
+    <p class="eyebrow marker"><b>Für kleine Betriebe</b>Berlin · ab sofort</p>
+    <h1 class="case-title long">Aus einer E-Mail wird ein fertiges Angebot.</h1>
+    <p class="case-thesis">Ich heiße Egemen Özen und suche eine feste Stelle in einem kleinen Betrieb. Dort möchte ich Arbeit automatisieren, die jede Woche gleich ist: mit n8n, Python und KI. Am Ende entscheidet immer ein Mensch.</p>
+    <div class="intro-acts de-acts">
+      <a class="btn" href={`mailto:${site.email}`}>E-Mail schreiben</a>
+      <a class="btn btn-ghost" href={site.cv.de}>Lebenslauf <span class="sr-only">(Deutsch, PDF)</span><small aria-hidden="true">PDF</small></a>
+    </div>
+    <div class="prose">
+      <h2>Ein Beispiel in fünf Schritten</h2>
+      <p>{product} ist mein eigenes Projekt. Hier fragt eine erfundene Kundin eine erfundene Reinigungsfirma nach einem Preis, und eine wichtige Angabe fehlt.</p>
+      <QuoteSteps lang="de" />
+      <p>Den Ablauf habe ich am 23. Dezember 2026 aufgenommen. In dieser Vorführung liest ein festes Regelwerk die E-Mail, keine KI.</p>
+      <h2>Was geprüft ist und was nicht</h2>
+      <ul>
+        <li>30 unordentliche E-Mails, alle erfunden und für die KI neu: 28 hat Claude Haiku ganz richtig gelesen, und alle 30 Preise stimmten.</li>
+        <li>704 automatische Tests sind am 23. Dezember 2026 bestanden, alle mit erfundenen Daten.</li>
+        <li>Der Ablauf mit n8n lief auf meinem Rechner von Anfang bis Ende durch: 44 von 44 Prüfungen.</li>
+        <li>Es ist ein Prototyp. Noch kein Betrieb arbeitet damit, und ein echtes Postfach war nicht angeschlossen. Wie viel Zeit er spart, habe ich nicht gemessen.</li>
+      </ul>
+      <h2>Was ich mitbringe</h2>
+      <ul>
+        <li><strong>Gespräche mit Kunden:</strong> Ich war freiberuflicher Finanzberater bei der Deutschen Vermögensberatung in Berlin.</li>
+        <li><strong>Sorgfalt nach festen Regeln:</strong> Eineinhalb Jahre lang habe ich bei Teleperformance Nutzerinhalte geprüft.</li>
+        <li><strong>Technik:</strong> n8n, Python, Schnittstellen und Sprachmodelle. Beim Programmieren arbeite ich mit Claude Code und Codex.</li>
+        <li><strong>Sprachen:</strong> Deutsch C1, Englisch fließend, Türkisch als Muttersprache.</li>
+      </ul>
+      <h2>Kontakt</h2>
+      <p>Welche Arbeit kostet bei Ihnen jede Woche Zeit? Schreiben Sie mir: <a href={`mailto:${site.email}`}>{site.email}</a>. Ich bin sofort verfügbar, in Berlin vor Ort oder aus der Ferne in Deutschland. Eine Arbeitserlaubnis habe ich.</p>
+      <p>Mehr Projekte zeigt die <a href="/" hreflang="en">englische Startseite</a>.</p>
+    </div>
+  </article>
+</BaseLayout>

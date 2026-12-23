@@ -117,7 +117,7 @@ try {
     await send('Input.dispatchKeyEvent', { ...event, type: 'keyUp' });
   };
 
-  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/genomics-study-intelligence/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/', '/projects/quote-desk/', '/projects/ai-security-evaluation/'];
+  const routes = ['/', '/projects/futureme-ai/', '/projects/pytorch-forecasting-tft/', '/projects/ego-ai-studio/', '/projects/ictavo/', '/projects/genomics-study-intelligence/', '/projects/recommendation-systems/', '/projects/antidepressant-binding-mechanisms/', '/projects/prepublic/', '/projects/ai-session-doctor/', '/projects/ai-config-inspector/', '/projects/quote-desk/', '/projects/ai-security-evaluation/', '/de/'];
   const widths = [320, 360, 390, 721, 768, 1280, 1440];
   let viewportChecks = 0;
   for (const route of routes) {
@@ -325,6 +325,29 @@ try {
   }
   await csp();
   console.log('Home chart hit area, anchor landing and bench pause passed.');
+
+  // Gatehouse: five numbered steps, each with a loaded picture and a description; phones get the narrow capture.
+  for (const [route, width, variant] of [['/projects/quote-desk/', 1440, false], ['/projects/quote-desk/', 390, true], ['/de/', 1440, false], ['/de/', 390, true]]) {
+    await visit(route, width);
+    const steps = await evaluate(`(async () => Promise.all([...document.querySelectorAll('.steps li')].map(async (li) => {
+      const img = li.querySelector('img');
+      img.loading = 'eager';
+      await img.decode();
+      const box = img.getBoundingClientRect();
+      return { title: li.querySelector('h3').textContent, alt: img.alt.length, ratio: Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight), narrow: img.currentSrc.includes('-phone') };
+    })))()`);
+    assert(steps.length === 5 && steps.every((s, i) => s.title.startsWith(String(i + 1)) && s.alt > 40 && s.ratio < 0.02 && s.narrow === (variant && i < 4)), `Gatehouse steps on ${route} at ${width}px: ${JSON.stringify(steps)}`);
+  }
+  // EGO AI Studio: the start page is shown, in its narrow capture on phones. German page: German language and a way to write.
+  await visit('/projects/ego-ai-studio/', 390);
+  assert(await evaluate("(async () => { const img = document.querySelector('.case-band .shot img'); await img.decode(); return img.currentSrc.includes('-phone') && img.naturalWidth > 0; })()"), 'AI Studio desk picture on phones');
+  await visit('/de/', 1280);
+  assert(await evaluate("document.documentElement.lang === 'de' && !!document.querySelector('.de-acts a[href^=\"mailto:\"]') && !!document.querySelector('.de-acts a[href$=\"_DE.pdf\"]') && !!document.querySelector('.nav-links a[href=\"/de/\"]')"), 'German page: language, email and CV link');
+  // The home page stays short on phones (25 screens before 2026-12-23).
+  await visit('/', 390, 844);
+  const screens = await evaluate('document.documentElement.scrollHeight / innerHeight');
+  assert(screens <= 18, 'Home page on a phone: ' + screens.toFixed(1) + ' screens');
+  console.log('Gatehouse steps, AI Studio desk, German page and home length (' + screens.toFixed(1) + ' phone screens) passed.');
 
   // Case pages: readable chart labels on phones, spaced lists, phone screenshots at phone size, a readable sidebar.
   await visit('/projects/pytorch-forecasting-tft/', 375, 812);

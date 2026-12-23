@@ -1,7 +1,7 @@
 ---
 import { nav, site } from '../config/site';
 const cvLinks = [{ href: site.cv.en, label: 'CV', lang: undefined }, { href: site.cv.de, label: 'Lebenslauf', lang: 'de' }];
-const links = [...nav, ...cvLinks, { href: '/#contact', label: 'Contact', lang: undefined }];
+const links: { href: string; label: string; lang?: string }[] = [...nav, ...cvLinks, { href: '/#contact', label: 'Contact', lang: undefined }];
 ---
 <a href="#main" class="skip">Skip to content</a>
 <header class="site-header">
@@ -9,7 +9,7 @@ const links = [...nav, ...cvLinks, { href: '/#contact', label: 'Contact', lang: 
   <div class="wrap">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">EÖ</span><span class="brand-name">Egemen Özen</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {nav.map((item) => <a href={item.href} lang={'lang' in item ? item.lang : undefined}>{item.label}</a>)}
       {cvLinks.map(({ href, label, lang }) => <a class="nav-cv" href={href} lang={lang} hreflang={lang}>{label}<span class="sr-only"> (PDF)</span></a>)}
       <a class="nav-cta" href="/#contact">Contact</a>
     </nav>
