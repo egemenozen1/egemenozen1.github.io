@@ -8,7 +8,7 @@ Owner's task of 2026-12-23 plus the audit findings of the same night. Contains `
 - **AI Studio:** short page, start page "Masam" with an invented note, numbers of 22 and 23 December (1,228 tests; one agent against a team), the November figures are gone.
 - **German page `/de/`** (in the navigation): for small firms as employers. A job application, no service offer (`check:source` guards this).
 - **Home on phones:** shortened, styles only (docs/DESIGN.md, "Phones").
-- **Ictavo and FutureMe:** unchanged. Their new versions were not in their local `main` branches yet (checked 2026-12-23 at 04:25).
+- **Ictavo and FutureMe:** pages unchanged. Their new versions entered their local `main` branches only at the end of this pass (2026-12-23, about 04:00 to 04:30) and are not released; the pages link to the live demos, so update pictures and text together with those releases.
 - **CVs:** drafts outside this repository: the German one now matches the English one, both with the new name and 704 tests. The published files still say Quote Desk and are unchanged until the owner approves the drafts.
 VERIFIED (Windows, headless Edge, local build, 2026-12-23 04:25): `check:source` 0 failures, `npm test` 3/3, `build` 18 pages, `check:dist` 0 failures, `check:browser` passed (98 viewport checks, new checks for the steps, the desk picture, the German page and the home length: 17.7 phone screens, 25 before). NOT TESTED: Safari/WebKit, Firefox, physical phones, live site.
 Owner: review the texts, approve the CV, then `release-approval.json`, push, PR and deploy. After that merge the profile README branch `content/showcase-20261223`.
