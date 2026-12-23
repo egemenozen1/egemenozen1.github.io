@@ -5,27 +5,27 @@ thesis: "Find out why your Claude Code and Codex sessions burn context, not only
 summary: "A local command-line tool that reads the session logs Claude Code and the Codex CLI already write to disk and turns them into a single-file dashboard of evidence-backed diagnostics."
 year: "2026"
 role: "Product direction, diagnostic rules and release, with AI-assisted development"
-status: "Open source (MIT) · v0.1.0 on npm"
+status: "Open source (MIT) · v0.1.2"
 sourceUrl: "https://github.com/egemenozen1/ai-session-doctor"
 order: 8
 flagship: false
 disciplines: ["Developer Tooling", "AI Engineering", "Data Analytics"]
 technologies: ["Node.js", "JavaScript", "JSONL log parsing", "Self-contained HTML dashboard", "SVG charts", "esbuild", "node:test", "GitHub Actions", "npm"]
 tool:
-  version: "0.1.0"
+  version: "0.1.2"
   command: "npx ai-session-doctor --demo --open"
   runtime: "Node.js 18.17+"
   packageUrl: "https://www.npmjs.com/package/ai-session-doctor"
-  releaseUrl: "https://github.com/egemenozen1/ai-session-doctor/releases/tag/v0.1.0"
+  releaseUrl: "https://github.com/egemenozen1/ai-session-doctor/releases/tag/v0.1.2"
   highlights:
     - "Context growth, cache rebuilds, repeated reads, retry loops"
     - "Each finding labelled measured, heuristic or mixed"
     - "Prompts and responses are never stored or exported"
 evidence:
   - state: verified
-    text: "53 tests pass in CI on Linux, Windows and macOS with Node 18 to 24, on the release preparation commit (30 November 2026)."
+    text: "55 tests pass in CI on Linux, Windows and macOS with Node 18 to 24 (23 December 2026)."
   - state: live
-    text: "Version 0.1.0 is released on GitHub and npm under the MIT license, with a bundled demo on synthetic sessions."
+    text: "Version 0.1.2 is released on GitHub under the MIT license, and the package is on npm, with a bundled demo on synthetic sessions."
   - state: by-design
     text: "One static HTML file with no server, account or telemetry. Its Content Security Policy blocks network requests, and a share mode pseudonymises paths, projects, branches and commands."
   - state: limit

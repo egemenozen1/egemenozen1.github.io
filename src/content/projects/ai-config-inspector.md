@@ -5,27 +5,27 @@ thesis: "See what your Claude Code and Codex configuration actually does."
 summary: "A local, read-only inspector for coding-agent configuration: instructions, permissions, hooks, MCP servers and context overhead, with sanitized evidence and a fix for every finding."
 year: "2026"
 role: "Product direction, rule design and release, with AI-assisted development"
-status: "Open source (MIT) · v0.1.0 on npm"
+status: "Open source (MIT) · v0.1.1"
 sourceUrl: "https://github.com/egemenozen1/ai-config-inspector"
 order: 9
 flagship: false
 disciplines: ["Developer Tooling", "AI Engineering"]
 technologies: ["Node.js", "JavaScript", "TOML and JSON parsing", "Model Context Protocol", "Self-contained HTML report", "Content Security Policy", "node:test", "GitHub Actions", "npm"]
 tool:
-  version: "0.1.0"
+  version: "0.1.1"
   command: "npx ai-config-inspector demo"
   runtime: "Node.js 22+"
   packageUrl: "https://www.npmjs.com/package/ai-config-inspector"
-  releaseUrl: "https://github.com/egemenozen1/ai-config-inspector/releases/tag/v0.1.0"
+  releaseUrl: "https://github.com/egemenozen1/ai-config-inspector/releases/tag/v0.1.1"
   highlights:
     - "92 rules across settings, permissions, hooks, MCP and instructions"
     - "Shows what each agent loads, and where the two drift apart"
     - "Read-only, offline, credentials redacted"
 evidence:
   - state: verified
-    text: "43 unit tests pass in CI on Linux, Windows and macOS with Node 22 and 24, on the release preparation commit (30 November 2026)."
+    text: "45 unit tests pass in CI on Linux, Windows and macOS with Node 22 and 24 (23 December 2026)."
   - state: live
-    text: "Version 0.1.0 is released on GitHub and npm under the MIT license, with an interactive demo on a synthetic project."
+    text: "Version 0.1.1 is released on GitHub under the MIT license, and the package is on npm, with an interactive demo on a synthetic project."
   - state: by-design
     text: "Files are only read. User-level configuration is inspected only on request, credentials are redacted at ingest, and there is no telemetry."
   - state: limit
